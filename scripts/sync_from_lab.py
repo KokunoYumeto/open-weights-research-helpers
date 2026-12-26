@@ -1,46 +1,54 @@
-"""Deterministic, copyright-safe synchronizer from C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225
-into C:\\Users\\Floris\\Documents\\historical-math-ocr-models.
+"""Deterministic, copyright- and privacy-safe synchronizer from the local lab into
+KokunoYumeto/open-weights-research-helpers.
 
-Copies ONLY:
-  - LOGBOOK.md
-  - scripts/*.py (secret-scanned)
-  - results/*.json and results/*.md (aggregate metrics only; verified zero Hecke/copyrighted text)
-  - results/corpus_ocr/QUEUE_4LANG_PRODUCTION.json
-  - models/<adapter>/{adapter_config.json, train_summary.json, README.md, SHA256.txt}
+Copies ONLY public-safe artifacts into ocr/:
+  - ocr/LOGBOOK.md
+  - ocr/scripts/*.py (secret-, local-path-, and anti-TDM-scanned)
+  - ocr/results/*.json and ocr/results/*.md (aggregate metrics only; verified zero Hecke/copyrighted text)
+  - ocr/results/QUEUE_4LANG_PRODUCTION.json
+  - ocr/models/<adapter>/{adapter_config.json, train_summary.json, README.md, SHA256.txt}
   - LICENSES/ (verbatim upstream base-model licenses)
 
-Optional --package-releases writes release ZIPs (adapter weights + config + summary + upstream license)
-into _release_staging/ (gitignored) for upload via `gh release upload`.
+Hard guards enforced on every synced file:
+  - Zero API tokens / secrets / HF tokens
+  - Zero Circulation.tsv privacy-held leaf excerpts
+  - Zero Vincent Liu CC BY-NC-ND / anti-TDM content
+  - Zero raw Hecke (d. 1947) text or scans
+  - Strict separation of Modified OpenRAIL-M (chandra-ocr-2) from MIT/Apache-2.0/CC0 assets
+  - Zero tracked files > 25 MB (weights travel strictly via GitHub Releases)
 """
 import argparse
 import hashlib
-import json
 import pathlib
 import re
 import shutil
 import zipfile
 
-LAB = pathlib.Path(r"C:\Users\Floris\Documents\local_math_ocr_lab_20261225")
-REPO = pathlib.Path(r"C:\Users\Floris\Documents\historical-math-ocr-models")
+HOME = pathlib.Path.home()
+LAB = HOME / "Documents" / "local_math_ocr_lab_20261225"
+REPO = HOME / "Documents" / "open-weights-research-helpers"
 
-SECRET_RE = re.compile(r"(ghp_[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9-]{20,}|AIza[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})")
-FORBIDDEN_TEXT_MARKERS = ("de_HE_p",)  # guard against accidentally leaking Hecke (d. 1947) raw text into results/
+SECRET_RE = re.compile(
+    r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9-]{20,}|"
+    r"AIza[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})"
+)
+ANTI_TDM_RE = re.compile(r"vincent_liu_corpus_20261225", re.I)
 
 ADAPTERS = [
     ("expI3a_dots_4lang_lora", "best", "rednote-hilab/dots.mocr", "MIT", "DOTS_MOCR_MIT.txt",
      "4-language (DE+IT+EN+FR) BF16 ViT+LLM LoRA (r=32, 1,696 leak-free pages). Recommended single-model workhorse (~17.5-20.7 s/pg in 2bands)."),
     ("expI3b_chandra_4lang_qlora", "best", "datalab-to/chandra-ocr-2", "Modified AI PUBS OpenRAIL-M", "CHANDRA_OCR_2_OPENRAIL_M.txt",
-     "4-language (DE+IT+EN+FR) 4-bit NF4 QLoRA (r=32, 1,696 leak-free pages). Unseen German val_hecke20 = 0.95 diffs/pg (12/20 at 0 diffs). Subject to Modified OpenRAIL-M (Section 8 Share-Alike & Attachment A commercial restrictions)."),
+     "4-language (DE+IT+EN+FR) 4-bit NF4 QLoRA (r=32, 1,696 leak-free pages). Unseen German val_hecke20 = 0.95 diffs/pg (12/20 at 0 diffs). Subject to Modified OpenRAIL-M (Section 8 Share-Alike & Attachment A commercial restrictions) — isolated from CC0 text pipelines."),
     ("expJ_tier0_crop_verifier_qlora", "best", "Qwen/Qwen3-VL-8B-Instruct", "Apache-2.0", "QWEN3_VL_APACHE_2.0.txt",
      "Tier-0 local disagreement crop escalation filter (4-bit QLoRA, 1,157 crops, 0 benchmark_18p/Cauchy overlap). Cuts 1/2-union flags by 61-66% while preserving 73-76% recall. Use strictly as an escalation filter — never for silent auto-editing."),
     ("expI1_dots_multiauthor_19c_lora", "best", "rednote-hilab/dots.mocr", "MIT", "DOTS_MOCR_MIT.txt",
      "3-language (DE+IT+EN) BF16 ViT+LLM LoRA (r=32, 1,300 leak-free pages). Best native German Sperrdruck detector: 7/7 exact phrases, 0 FPs across all 18 benchmark pages."),
     ("expI2_chandra2_multiauthor_19c_qlora", "best", "datalab-to/chandra-ocr-2", "Modified AI PUBS OpenRAIL-M", "CHANDRA_OCR_2_OPENRAIL_M.txt",
-     "3-language (DE+IT+EN) 4-bit NF4 QLoRA (r=32, 1,300 leak-free pages). Subject to Modified OpenRAIL-M."),
+     "3-language (DE+IT+EN) 4-bit NF4 QLoRA (r=32, 1,300 leak-free pages). Subject to Modified OpenRAIL-M — isolated from CC0 text pipelines."),
     ("expC1_dots_cayley_lora", "best", "rednote-hilab/dots.mocr", "MIT", "DOTS_MOCR_MIT.txt",
      "Single-author English Cayley Vol. I (200 pp.) ViT+LLM LoRA pilot."),
     ("expC2_chandra2_cayley_lora", "best", "datalab-to/chandra-ocr-2", "Modified AI PUBS OpenRAIL-M", "CHANDRA_OCR_2_OPENRAIL_M.txt",
-     "Single-author English Cayley Vol. I (200 pp.) BF16 LoRA pilot. Subject to Modified OpenRAIL-M."),
+     "Single-author English Cayley Vol. I (200 pp.) BF16 LoRA pilot. Subject to Modified OpenRAIL-M — isolated from CC0 text pipelines."),
 ]
 
 
@@ -60,20 +68,18 @@ def check_clean_text(p: pathlib.Path, check_hecke: bool = False):
     m = SECRET_RE.search(txt)
     if m:
         raise RuntimeError(f"SECRET DETECTED in {p}: {m.group(0)[:12]}...")
-    if check_hecke:
-        # Allow short page IDs in eval tables? Only forbid raw Hecke prose blocks (>200 chars of German text near de_HE_)
-        if '"tex"' in txt and "de_HE_p" in txt:
-            raise RuntimeError(f"POSSIBLE HECKE RAW TEXT in {p}")
+    if ANTI_TDM_RE.search(txt) and p.name != "sync_from_lab.py":
+        raise RuntimeError(f"ANTI-TDM CORPUS REFERENCE in {p}")
+    if check_hecke and '"tex"' in txt and "de_HE_p" in txt:
+        raise RuntimeError(f"POSSIBLE HECKE RAW TEXT in {p}")
 
 
 def write_licenses():
     ldir = REPO / "LICENSES"
     ldir.mkdir(parents=True, exist_ok=True)
-    # 1. Verbatim Chandra OCR 2 Modified OpenRAIL-M
     ch_lic = LAB / "hf_models" / "datalab-to__chandra-ocr-2" / "LICENSE"
     if ch_lic.exists():
         shutil.copy2(ch_lic, ldir / "CHANDRA_OCR_2_OPENRAIL_M.txt")
-    # 2. dots.mocr MIT notice
     (ldir / "DOTS_MOCR_MIT.txt").write_text(
         "Upstream base model: rednote-hilab/dots.mocr (https://huggingface.co/rednote-hilab/dots.mocr)\n"
         "Upstream license: MIT License (declared in rednote-hilab/dots.mocr README.md YAML frontmatter).\n\n"
@@ -83,7 +89,6 @@ def write_licenses():
         "copies of the Software, subject to preserving the upstream copyright and permission notice.\n",
         encoding="utf-8",
     )
-    # 3. Qwen3-VL-8B Apache-2.0 notice
     (ldir / "QWEN3_VL_APACHE_2.0.txt").write_text(
         "Upstream base model: Qwen/Qwen3-VL-8B-Instruct (https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)\n"
         "Upstream license: Apache License, Version 2.0 (declared in Qwen/Qwen3-VL-8B-Instruct README.md).\n"
@@ -94,13 +99,15 @@ def write_licenses():
 
 def sync_files(package_releases: bool = False):
     write_licenses()
+    ocr_root = REPO / "ocr"
+    ocr_root.mkdir(exist_ok=True)
 
-    # 1. LOGBOOK.md
-    shutil.copy2(LAB / "LOGBOOK.md", REPO / "LOGBOOK.md")
-    check_clean_text(REPO / "LOGBOOK.md")
+    # 1. ocr/LOGBOOK.md
+    shutil.copy2(LAB / "LOGBOOK.md", ocr_root / "LOGBOOK.md")
+    check_clean_text(ocr_root / "LOGBOOK.md")
 
-    # 2. scripts/
-    sdir = REPO / "scripts"
+    # 2. ocr/scripts/
+    sdir = ocr_root / "scripts"
     sdir.mkdir(exist_ok=True)
     copied_scripts = 0
     for f in sorted((LAB / "scripts").glob("*.py")):
@@ -108,8 +115,8 @@ def sync_files(package_releases: bool = False):
         shutil.copy2(f, sdir / f.name)
         copied_scripts += 1
 
-    # 3. results/ (aggregate JSON/MD only)
-    rdir = REPO / "results"
+    # 3. ocr/results/ (aggregate JSON/MD only)
+    rdir = ocr_root / "results"
     rdir.mkdir(exist_ok=True)
     copied_res = 0
     for f in sorted((LAB / "results").iterdir()):
@@ -123,8 +130,8 @@ def sync_files(package_releases: bool = False):
         shutil.copy2(q4, rdir / "QUEUE_4LANG_PRODUCTION.json")
         copied_res += 1
 
-    # 4. models/ metadata + optional release zips
-    mdir = REPO / "models"
+    # 4. ocr/models/ metadata + optional release zips
+    mdir = ocr_root / "models"
     mdir.mkdir(exist_ok=True)
     stg = REPO / "_release_staging"
     if package_releases:
@@ -151,7 +158,7 @@ def sync_files(package_releases: bool = False):
         card = (
             f"# `{name}`\n\n"
             f"- **Base model:** `{base_id}`\n"
-            f"- **License:** `{lic_name}` (see `../../LICENSES/{lic_file}`)\n"
+            f"- **License:** `{lic_name}` (see `../../../LICENSES/{lic_file}`)\n"
             f"- **Weights file:** `adapter_model.safetensors` ({sz_mb:.1f} MB, SHA-256: `{sha_st}`)\n"
             f"- **Summary:** {desc}\n"
             f"- **Download:** GitHub Releases (`{name}.zip`)\n"
@@ -178,13 +185,16 @@ def sync_files(package_releases: bool = False):
         (stg / "SHA256SUMS.txt").write_text(cs_txt, encoding="utf-8")
         (mdir / "SHA256SUMS.txt").write_text(cs_txt, encoding="utf-8")
 
-    # 5. Final guard: verify NO file tracked/staged in REPO (excluding .git and _release_staging) is > 25 MB
+    # 5. Final repo-wide secret & size guard
     oversized = []
     for p in REPO.rglob("*"):
         if ".git" in p.parts or "_release_staging" in p.parts:
             continue
-        if p.is_file() and p.stat().st_size > 25_000_000:
-            oversized.append((str(p), p.stat().st_size))
+        if p.is_file():
+            if p.stat().st_size > 25_000_000:
+                oversized.append((str(p), p.stat().st_size))
+            if p.suffix.lower() in (".md", ".json", ".py", ".txt", ".tsv"):
+                check_clean_text(p)
     if oversized:
         raise RuntimeError(f"OVERSIZED FILES IN REPO TREE: {oversized}")
 

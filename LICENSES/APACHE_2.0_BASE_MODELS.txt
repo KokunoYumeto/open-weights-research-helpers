@@ -1,0 +1,14 @@
+Upstream base models covered by Apache License, Version 2.0:
+- Qwen/Qwen3-VL-8B-Instruct (https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)
+- Qwen/Qwen3.5-4B (https://huggingface.co/Qwen/Qwen3.5-4B)
+- Qwen/Qwen3-14B (https://huggingface.co/Qwen/Qwen3-14B)
+- phxember/Uni-MuMER-Qwen3.5-4B (https://huggingface.co/phxember/Uni-MuMER-Qwen3.5-4B)
+- lightonai/LightOnOCR-3-4B (https://huggingface.co/lightonai/LightOnOCR-3-4B)
+
+License: Apache License, Version 2.0
+Full license text: https://www.apache.org/licenses/LICENSE-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use these base models
+except in compliance with the License. Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied.

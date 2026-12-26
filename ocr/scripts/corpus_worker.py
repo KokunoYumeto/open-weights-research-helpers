@@ -35,6 +35,7 @@ QUARANTINE_SUBSTRINGS = (
     "fourier1822chaleur.pdf",
     "lagranges mathematische werke",
     "euler",
+    "germain",
 )
 
 

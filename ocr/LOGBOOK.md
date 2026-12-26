@@ -620,3 +620,16 @@ Measured on **completely unseen Cayley Vol. II** (`12` pages, `7,002` tokens, `2
   - **Direct 1:1 visual audit of `Cauchy_S1_V02/dots_i3a_2bands/pages/p0150.tex` vs JP2 scan (`p. 136`, *Mémoire sur la Polarisation Rectiligne*):** **`0` substantive prose or math errors** across all `7` displayed equations `(125)–(131)`, cleanly stripping the running header and accurately distinguishing Fraktur `\mathfrak{A}, \mathfrak{B}, \mathfrak{C}`, Greek `\Omega^2`, `2 \frac{QR}{P}` in `(126)` vs `\frac{2QR}{P}` in `(127)` (only minor diff: omitted trailing comma at end of `(125)` and `(131)`).
   - **Bug fix applied for Volume `2/59+`:** `p0138`'s `\qquad` loop bypassed our period-1 identical-token stopper because `\qquad` spans multiple BPE tokens; upgraded `generate_one` in `scripts/expC_finetune_cayley_ocr.py` to detect period `1..4` repeating token loops (`16×` consecutive) — takes effect automatically starting `Cauchy_S1_V03` without interrupting `S1_V02`.
 - **Disk check:** `C:` `142.7 GB` free (down ~`27 GB` over 2h from external system/sibling activity; our `.tex` outputs are `< 2 MB`), `F:` `259.0 GB` free. Keep bulk downloads off `C:`.
+
+
+---
+
+## Standing Governance, License & Repo Sync Update (`2026-12-26 21:20Z`, synced with `d144e497`)
+
+1. **Public GitHub Repo Live:** `https://github.com/KokunoYumeto/historical-math-ocr-models` (local clone: `C:\Users\Floris\Documents\historical-math-ocr-models`), Release `v0.1.0-models` carrying all 7 trained adapters (`expI3a`, `expI3b`, `expJ`, `expI1`, `expI2`, `expC1`, `expC2`) with `SHA256SUMS.txt` and verbatim upstream licenses.
+   - **Sync protocol:** After every major milestone / new adapter / completed batch of corpus volumes, run `python C:\Users\Floris\Documents\historical-math-ocr-models\scripts\sync_from_lab.py` (`--package-releases` when new adapters exist), update `STATUS.md`, commit, and `git push origin main`. NEVER commit raw scans, `data/`, `.safetensors`, base HF weights, or Hecke (`d. 1947`) raw text/crops.
+2. **CRITICAL LICENSE ISOLATION — `chandra-ocr-2` (`Modified AI PUBS OpenRAIL-M`):**
+   - Section 8 applies Share-Alike to both **Derivatives AND Outputs**; Attachment A restricts commercial use (`>\$2M` revenue/funding or competing services; personal/research use permitted).
+   - **Safe & permissive assets:** Bulk production queue `QUEUE_4LANG_PRODUCTION.json` runs **`dots_i3a_2bands` (`dots.mocr` = MIT)** and Tier-0 verifier **`expJ`** runs **`Qwen3-VL-8B-Instruct` (Apache-2.0)** — zero OpenRAIL-M contamination.
+   - **Isolation rule:** Keep `chandra-ocr-2` (`expI2`, `expI3b`) strictly isolated from `CC0-1.0` text release pipelines (use only for internal research / diff-flagging where its text is not copied into `CC0-1.0` outputs). Next research target after `Cauchy_S1_V02` completes: train a **100% permissive (`MIT`/`Apache-2.0`) 2nd OCR architecture (`expI3c`)** so the full 2-architecture + Tier-0 stack is `MIT + Apache-2.0` end-to-end!
+3. **Strict Ex-Euler AND Ex-Germain Rule:** Added `"germain"` to `QUARANTINE_SUBSTRINGS` in `scripts/corpus_worker.py` (`Commutator-IO/euler-project` covers 855 Euler works `CC0-1.0` and `Commutator-IO/germain-project` covers Sophie Germain `CC0-1.0`).

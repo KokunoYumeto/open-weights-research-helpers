@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.1.0",
+  "extends": "Fable Hunch Lineages tags_schema.json v2.0.0",
+  "description": "Controlled orthogonal 8-axis + mandatory two-axis rights/visibility vocabulary for continuous local open-weight sorting, tagging, and training-data curation across collaborative research corpora.",
+  "axes": {
+    "stage": [
+      "stage:0_archive_origin",
+      "stage:1_first_pass_notes",
+      "stage:2_conference_debate",
+      "stage:3_hunch_proposal",
+      "stage:4_prompt_routing",
+      "stage:5_pro_grind",
+      "stage:6_audit_catch",
+      "stage:7_tome_resolution"
+    ],
+    "role": [
+      "role:hunch_generator",
+      "role:conference_debater",
+      "role:orchestrator_router",
+      "role:prover_grinder",
+      "role:independent_referee",
+      "role:adversarial_bug_hunter",
+      "role:self_supervised_ml_builder",
+      "role:cross_tome_synthesizer",
+      "role:corpus_curator_tagger",
+      "role:human_steerer"
+    ],
+    "actor": [
+      "actor:anthropic_fable_5_2",
+      "actor:anthropic_opus_5_5",
+      "actor:anthropic_opus_5_6",
+      "actor:anthropic_haiku_5_5",
+      "actor:openai_gpt6_astra",
+      "actor:openai_gpt6_sol",
+      "actor:google_gemini_neon",
+      "actor:google_gemini_carbon",
+      "actor:google_gemini_helium",
+      "actor:google_gemini_hydrogen",
+      "actor:local_dots_mocr_lora",
+      "actor:local_chandra_qlora_openrail",
+      "actor:local_unimumer_qlora",
+      "actor:local_qwen3_vl_tier0",
+      "actor:local_qwen3_5_4b_tagger",
+      "actor:local_qwen3_14b_tagger",
+      "actor:local_digit_cnn",
+      "actor:human",
+      "actor:deterministic_script",
+      "actor:multi_model"
+    ],
+    "epistemic": [
+      "epistemic:believe",
+      "epistemic:guess",
+      "epistemic:falsifiable_speculation",
+      "epistemic:open_disagreement",
+      "epistemic:working_question",
+      "epistemic:theorem_claim",
+      "epistemic:counterexample_refutation",
+      "epistemic:repaired_statement",
+      "epistemic:calibration_failure",
+      "epistemic:policy_block",
+      "epistemic:status_or_inventory_record"
+    ],
+    "verdict": [
+      "verdict:proved_as_stated",
+      "verdict:proved_modified",
+      "verdict:split_partial",
+      "verdict:refuted_counterexample",
+      "verdict:refuted_repaired",
+      "verdict:open_after_run",
+      "verdict:routed_pending_claim_audit",
+      "verdict:untested_open",
+      "verdict:not_applicable_ops_record"
+    ],
+    "check": [
+      "check:T1_targeted_proof_check",
+      "check:T2_independent_reproof",
+      "check:T3_computation_certificate",
+      "check:T4_checked_in_use",
+      "check:T5_in_run_self_audit",
+      "check:T6_exposure_only",
+      "check:T7_refuted_or_bug_caught",
+      "check:T0_unchecked"
+    ],
+    "domain": [
+      "domain:gt_teichmuller",
+      "domain:anabelian_sections",
+      "domain:fermat_selmer",
+      "domain:derivateurs_localizers",
+      "domain:finite_monoids_homotopy",
+      "domain:tame_topology_exit",
+      "domain:motives_hodge_cycles",
+      "domain:crystalline_derham",
+      "domain:s6_complex_geometry",
+      "domain:moonshine_l_functions",
+      "domain:complexity_gct",
+      "domain:ocr_vision_tooling",
+      "domain:classical_analysis_pde",
+      "domain:algebraic_geometry_general",
+      "domain:number_theory_forms",
+      "domain:differential_geometry",
+      "domain:translation_glossary_tooling",
+      "domain:project_ops_governance"
+    ],
+    "training": [
+      "training:abductive_hunch_generation",
+      "training:hunch_to_proof_trajectory",
+      "training:refutation_and_repair",
+      "training:multi_agent_debate",
+      "training:cross_model_verification",
+      "training:antisycophancy_calibration",
+      "training:tool_ml_synthesis",
+      "training:corpus_sorting_and_routing",
+      "training:negative_failure_mode"
+    ],
+    "rights_source": [
+      "rights_source:cc0_original_verified_0span",
+      "rights_source:public_domain_source",
+      "rights_source:third_party_copyrighted_excluded",
+      "rights_source:cc_by_nc_nd_antitdm_excluded",
+      "rights_source:privacy_circulation_held_excluded",
+      "rights_source:openrail_m_isolated",
+      "rights_source:frontier_tos_local_only"
+    ],
+    "visibility": [
+      "visibility:public_cc0_safe",
+      "visibility:local_research_only",
+      "visibility:quarantined_do_not_train"
+    ]
+  },
+  "public_release_predicate": {
+    "required_rights_source": [
+      "rights_source:cc0_original_verified_0span",
+      "rights_source:public_domain_source"
+    ],
+    "required_visibility": "visibility:public_cc0_safe",
+    "required_zero_checks": [
+      "prose_index_spans == 0",
+      "circulation_held_leaf_hits == 0",
+      "vincent_liu_antitdm_hits == 0",
+      "pii_or_local_path_or_secret_hits == 0",
+      "openrail_m_output_taint == false"
+    ]
+  },
+  "required_axes_by_record_type": {
+    "hunch_lineage": ["stage", "role", "actor", "epistemic", "verdict", "check", "domain", "training", "rights_source", "visibility"],
+    "argument_chain": ["role", "actor", "verdict", "check", "domain", "training", "rights_source", "visibility"],
+    "training_view_item": ["role", "actor", "verdict", "check", "domain", "training", "rights_source", "visibility"],
+    "corpus_doc_chunk": ["stage", "role", "actor", "epistemic", "verdict", "check", "domain", "training", "rights_source", "visibility"],
+    "policy_blocker": ["stage", "actor", "epistemic", "domain", "training", "rights_source", "visibility"]
+  }
+}
