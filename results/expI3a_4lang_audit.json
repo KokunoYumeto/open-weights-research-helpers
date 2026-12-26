@@ -1,0 +1,6701 @@
+{
+  "brace_balanced_sperr_audits": {
+    "dots_i1_1x": {
+      "min_ratio": [
+        "B2_p485",
+        470,
+        589,
+        0.797962648556876
+      ],
+      "max_ratio": [
+        "B2_p232",
+        517,
+        513,
+        1.0077972709551657
+      ],
+      "outliers": [
+        [
+          "B2_p485",
+          470,
+          589,
+          0.798
+        ]
+      ],
+      "sperr_exact": "7/7",
+      "sperr_fps": 0,
+      "sperr_details": {
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "exact_hits": 3,
+          "fps": 0
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 3,
+          "fps": 0
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [
+            "endlichen"
+          ],
+          "exact_hits": 1,
+          "fps": 0
+        }
+      }
+    },
+    "dots_i1_2bands": {
+      "min_ratio": [
+        "M7_p126",
+        537,
+        542,
+        0.9907749077490775
+      ],
+      "max_ratio": [
+        "B2_p485",
+        625,
+        589,
+        1.061120543293718
+      ],
+      "outliers": [],
+      "sperr_exact": "7/7",
+      "sperr_fps": 0,
+      "sperr_details": {
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "exact_hits": 3,
+          "fps": 0
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 3,
+          "fps": 0
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [
+            "endlichen"
+          ],
+          "exact_hits": 1,
+          "fps": 0
+        }
+      }
+    },
+    "chandra_i2_1x_4bit": {
+      "min_ratio": [
+        "B2_p044",
+        411,
+        554,
+        0.7418772563176895
+      ],
+      "max_ratio": [
+        "M3_p312",
+        590,
+        587,
+        1.0051107325383304
+      ],
+      "outliers": [
+        [
+          "M2_p051",
+          697,
+          910,
+          0.766
+        ],
+        [
+          "B2_p485",
+          488,
+          589,
+          0.829
+        ],
+        [
+          "B2_p044",
+          411,
+          554,
+          0.742
+        ],
+        [
+          "B2_p115",
+          442,
+          560,
+          0.789
+        ],
+        [
+          "M3_p313",
+          495,
+          612,
+          0.809
+        ]
+      ],
+      "sperr_exact": "3/7",
+      "sperr_fps": 3,
+      "sperr_details": {
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen",
+            "unendlich"
+          ],
+          "exact_hits": 0,
+          "fps": 2
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "S. Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 2,
+          "fps": 1
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [
+            "endlichen"
+          ],
+          "exact_hits": 1,
+          "fps": 0
+        }
+      }
+    },
+    "chandra_i2_2bands_4bit": {
+      "min_ratio": [
+        "B2_p573",
+        330,
+        356,
+        0.9269662921348315
+      ],
+      "max_ratio": [
+        "B2_p115",
+        565,
+        560,
+        1.0089285714285714
+      ],
+      "outliers": [],
+      "sperr_exact": "4/7",
+      "sperr_fps": 3,
+      "sperr_details": {
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen",
+            "unendlich",
+            "eines"
+          ],
+          "exact_hits": 1,
+          "fps": 2
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "S. Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 2,
+          "fps": 1
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [
+            "endlichen"
+          ],
+          "exact_hits": 1,
+          "fps": 0
+        }
+      }
+    },
+    "chandra_i2_2bands_bf16": {
+      "min_ratio": [
+        "B2_p573",
+        331,
+        356,
+        0.9297752808988764
+      ],
+      "max_ratio": [
+        "B2_p485",
+        594,
+        589,
+        1.0084889643463497
+      ],
+      "outliers": [],
+      "sperr_exact": "4/7",
+      "sperr_fps": 6,
+      "sperr_details": {
+        "M2_p051": {
+          "gold": [],
+          "pred": [
+            "Eine zerlegbare Bilinearform der Variabelensysteme \\(v'\\) und \\(v''\\) ist das Produkt aus einer linearen Form der \\(v'\\) und einer linearen Form der \\(v''\\); diese Formen sind bis auf einen konstanten Faktor bestimmt. Es stelle",
+            "die Zerlegung von \\(u_{11}\\) dar, dergestalt, daß \\(u'_1\\) Linearform der \\(v'\\), \\(u''_1\\) Linearform der \\(v''\\) wird. Aus \\(u'_1 \\cdot u''_1 \\cdot u_{22} = u_{11} \\cdot u_{22} = u_{12} \\cdot u_{21}\\) folgt, daß von den beiden Linearformen \\(u'_1\\), \\(u''_1\\) die eine in \\(u_{12}\\), die andere in \\(u_{21}\\) aufgehen muß. Es sind also zwei Fälle möglich:",
+            "wo \\(u''_2\\) und \\(u'_2\\) lineare Formen der \\(v''\\) bzw. \\(v'\\) und von \\(u''_1\\) bzw. \\(u'_1\\) wesentlich verschieden sind, weil \\(u_{11}\\) von \\(u_{12}\\) und \\(u_{21}\\) wesentlich verschieden ist. Aus den letzten beiden Gleichungen und aus \\(u_{11} = u'_1 \\cdot u''_1\\) folgt alsdann noch"
+          ],
+          "exact_hits": 0,
+          "fps": 3
+        },
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen",
+            "unendlich ausgedehnte",
+            "eines"
+          ],
+          "exact_hits": 1,
+          "fps": 2
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "S. Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 2,
+          "fps": 1
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [
+            "endlichen"
+          ],
+          "exact_hits": 1,
+          "fps": 0
+        }
+      }
+    },
+    "dots_i3a_1x": {
+      "min_ratio": [
+        "M7_p126",
+        318,
+        542,
+        0.5867158671586716
+      ],
+      "max_ratio": [
+        "B2_p232",
+        518,
+        513,
+        1.0097465886939572
+      ],
+      "outliers": [
+        [
+          "M7_p126",
+          318,
+          542,
+          0.587
+        ],
+        [
+          "B2_p485",
+          471,
+          589,
+          0.8
+        ]
+      ],
+      "sperr_exact": "6/7",
+      "sperr_fps": 5,
+      "sperr_details": {
+        "M2_p051": {
+          "gold": [],
+          "pred": [
+            "die Zerlegung von \\(u_{11}\\) dar, dergestalt, daß \\(u_1'\\) Linearform der \\(v'\\), \\(u_1''\\) Linearform der \\(v''\\) wird. Aus \\(u_1' \\cdot u_1'' \\cdot u_{22} = u_{11} \\cdot u_{22} = u_{12} \\cdot u_{21}\\) folgt, daß von den beiden Linearformen \\(u_1'\\), \\(u_1''\\) die eine in \\(u_{12}\\), die andere in \\(u_{21}\\) aufgehen muß. Es sind also zwei Fälle möglich:"
+          ],
+          "exact_hits": 0,
+          "fps": 1
+        },
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "daß \\(\\lim_{t=0} \\frac{\\psi(t)-\\psi(0)}{t}\\) existiert und gleich \\(\\int dm\\left(\\left(\\frac{\\partial \\frac{1}{r_2}}{\\partial t}\\right)_{t=0}-\\left(\\frac{\\partial \\frac{1}{r_1}}{\\partial t}\\right)_{t=0}\\right)\\) ist, vorausgesetzt, daß \\(P_1\\) und \\(P_2\\) nicht auf \\(F_0\\) liegen. Ferner können wir uns auf die Betrachtung nur \\Sperr{eines} nicht in \\(F_0\\) gelegenen Punktes \\(P\\) beschränken und haben dann den Nachweis zu führen, daß der Ausdruck",
+            "für \\(t\\neq 0\\) als endlicher Wert existiert und für \\(\\lim t=0\\) den limes \\(\\int \\left(\\frac{\\partial \\frac{1}{r(t)}}{\\partial t}\\right)_{t=0}\\,dm\\) hat. Dabei bedeutet \\(r(t)\\) den Abstand des Punktes \\(P\\) von dem Element \\(dm_t\\) der Fläche \\(F_t\\), welches dem Element \\(dm\\) der Fläche \\(F_0\\) entspricht. Ist dieser Nachweis geführt, so brauchen wir ihn nur auf die Punkte \\(P_1\\) und \\(P_2\\) anzuwenden, um das gewünschte Resultat zu haben. Nun ist aber, wenn \\(a,b,c\\) die Koordinaten von \\(P\\), \\(x,y,z\\) die Koordinaten von \\(dm\\), \\(x_t,y_t,z_t\\) die Koordinaten von \\(dm_t\\) sind, unter Berücksichtigung von (2.)",
+            "ferner nach dem \\emph{Taylorschen} Satze",
+            "wo \\(A\\), \\(B\\), \\(I'\\) stetige Funktionen von \\(t\\) sind und für \\(t=0\\)"
+          ],
+          "exact_hits": 2,
+          "fps": 4
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 3,
+          "fps": 0
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [
+            "endlichen"
+          ],
+          "exact_hits": 1,
+          "fps": 0
+        }
+      }
+    },
+    "dots_i3a_2bands": {
+      "min_ratio": [
+        "B2_p417",
+        373,
+        375,
+        0.9946666666666667
+      ],
+      "max_ratio": [
+        "B2_p485",
+        682,
+        589,
+        1.1578947368421053
+      ],
+      "outliers": [],
+      "sperr_exact": "5/7",
+      "sperr_fps": 1,
+      "sperr_details": {
+        "M2_p051": {
+          "gold": [],
+          "pred": [
+            "die Zerlegung von \\(u_{11}\\) dar, dergestalt, daß \\(u_1'\\) Linearform der \\(v'\\), \\(u_1''\\) Linearform der \\(v''\\) wird. Aus \\(u_1' \\cdot u_1'' \\cdot u_{22} = u_{11} \\cdot u_{22} = u_{12} \\cdot u_{21}\\) folgt, daß von den beiden Linearformen \\(u_1'\\), \\(u_1''\\) die eine in \\(u_{12}\\), die andere in \\(u_{21}\\) aufgehen muß. Es sind also zwei Fälle möglich:"
+          ],
+          "exact_hits": 0,
+          "fps": 1
+        },
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen"
+          ],
+          "exact_hits": 2,
+          "fps": 0
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 3,
+          "fps": 0
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [],
+          "exact_hits": 0,
+          "fps": 0
+        }
+      }
+    }
+  },
+  "expI3a_2bands_run_meta": {
+    "model": "dots_multiauthor_lora_2bands",
+    "avg_sec_per_page": 20.7,
+    "peak_vram_alloc_gb": 7.39,
+    "peak_vram_res_gb": 8.69,
+    "pages": [
+      {
+        "page": "B2_p232",
+        "sec": 19.58,
+        "tok": 782,
+        "chars": 2029
+      },
+      {
+        "page": "B2_p246",
+        "sec": 16.36,
+        "tok": 639,
+        "chars": 1395
+      },
+      {
+        "page": "B2_p417",
+        "sec": 18.16,
+        "tok": 711,
+        "chars": 2020
+      },
+      {
+        "page": "M2_p051",
+        "sec": 30.64,
+        "tok": 1260,
+        "chars": 2827
+      },
+      {
+        "page": "M3_p312",
+        "sec": 25.04,
+        "tok": 1001,
+        "chars": 2531
+      },
+      {
+        "page": "M7_p126",
+        "sec": 21.75,
+        "tok": 869,
+        "chars": 2265
+      },
+      {
+        "page": "B2_p271",
+        "sec": 16.27,
+        "tok": 627,
+        "chars": 1882
+      },
+      {
+        "page": "B2_p274",
+        "sec": 16.79,
+        "tok": 659,
+        "chars": 1723
+      },
+      {
+        "page": "B2_p446",
+        "sec": 19.1,
+        "tok": 742,
+        "chars": 1736
+      },
+      {
+        "page": "B2_p485",
+        "sec": 27.47,
+        "tok": 1110,
+        "chars": 2923
+      },
+      {
+        "page": "B2_p548",
+        "sec": 19.27,
+        "tok": 713,
+        "chars": 2259
+      },
+      {
+        "page": "B2_p573",
+        "sec": 16.68,
+        "tok": 585,
+        "chars": 1792
+      },
+      {
+        "page": "B2_p004",
+        "sec": 17.21,
+        "tok": 649,
+        "chars": 1861
+      },
+      {
+        "page": "B2_p044",
+        "sec": 26.32,
+        "tok": 1014,
+        "chars": 2760
+      },
+      {
+        "page": "B2_p094",
+        "sec": 22.06,
+        "tok": 807,
+        "chars": 1910
+      },
+      {
+        "page": "B2_p115",
+        "sec": 24.18,
+        "tok": 955,
+        "chars": 2259
+      },
+      {
+        "page": "M2_p052",
+        "sec": 12.46,
+        "tok": 494,
+        "chars": 1242
+      },
+      {
+        "page": "M3_p313",
+        "sec": 23.22,
+        "tok": 923,
+        "chars": 2452
+      }
+    ]
+  },
+  "witness_a_eval": {
+    "helium_low_1_P1": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 33,
+        "flags_per_pg": 1.83,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.5,
+        "per_page": {
+          "B2_p232": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 230,
+                "b": 231,
+                "v_a": ",",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p485": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 179,
+                "b": 180,
+                "v_a": "sistema",
+                "v_gold": "sistemo"
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 247,
+                "b": 247,
+                "v_a": "",
+                "v_gold": "\\sigma"
+              },
+              {
+                "a": 249,
+                "b": 250,
+                "v_a": "\\sigma",
+                "v_gold": ""
+              }
+            ]
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 45,
+        "flags_per_pg": 2.5,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.5,
+        "per_page": {
+          "B2_p232": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 184,
+                "b": 185,
+                "v_a": "^",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p417": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 230,
+                "b": 231,
+                "v_a": ",",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 8,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 5,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_1x (4lang)": {
+        "flags_total": 28,
+        "flags_per_pg": 1.56,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 1,
+        "gold_err_recall": 0.125,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 184,
+                "b": 185,
+                "v_a": "^",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p417": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 230,
+                "b": 231,
+                "v_a": ",",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 4,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 246,
+                "b": 248,
+                "v_a": "u d",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 0,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 247,
+                "b": 247,
+                "v_a": "",
+                "v_gold": "\\sigma"
+              },
+              {
+                "a": 249,
+                "b": 250,
+                "v_a": "\\sigma",
+                "v_gold": ""
+              }
+            ]
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 48,
+        "flags_per_pg": 2.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.625,
+        "per_page": {
+          "B2_p232": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 230,
+                "b": 231,
+                "v_a": ",",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 6,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i3a_2b+ch2b_4b": {
+        "flags_total": 70,
+        "flags_per_pg": 3.89,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.75,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 6,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 8,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i1_2b+ch2b_4b": {
+        "flags_total": 66,
+        "flags_per_pg": 3.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.625,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 184,
+                "b": 185,
+                "v_a": "^",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p417": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 6,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 7,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "2/2-agr: i3a_2b+ch2b_4b": {
+        "flags_total": 14,
+        "flags_per_pg": 0.78,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 3,
+        "gold_err_recall": 0.375,
+        "per_page": {
+          "B2_p232": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 184,
+                "b": 185,
+                "v_a": "^",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p417": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 230,
+                "b": 231,
+                "v_a": ",",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 179,
+                "b": 180,
+                "v_a": "sistema",
+                "v_gold": "sistemo"
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 3,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      }
+    },
+    "hydrogen_low_2_P1": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 38,
+        "flags_per_pg": 2.11,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.6923,
+        "per_page": {
+          "B2_p232": {
+            "flags": 4,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 3,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 322,
+                "b": 323,
+                "v_a": "\\tg",
+                "v_gold": "tang"
+              },
+              {
+                "a": 353,
+                "b": 354,
+                "v_a": "\\tg",
+                "v_gold": "tang"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 4,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p485": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 179,
+                "b": 180,
+                "v_a": "sistema",
+                "v_gold": "sistemo"
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 50,
+        "flags_per_pg": 2.78,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.6923,
+        "per_page": {
+          "B2_p232": {
+            "flags": 5,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 184,
+                "b": 185,
+                "v_a": "^",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p417": {
+            "flags": 4,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 8,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_1x (4lang)": {
+        "flags_total": 37,
+        "flags_per_pg": 2.06,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 8,
+        "gold_err_recall": 0.6154,
+        "per_page": {
+          "B2_p232": {
+            "flags": 9,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 184,
+                "b": 185,
+                "v_a": "^",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p417": {
+            "flags": 5,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 4,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 246,
+                "b": 248,
+                "v_a": "u d",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 53,
+        "flags_per_pg": 2.94,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 10,
+        "gold_err_recall": 0.7692,
+        "per_page": {
+          "B2_p232": {
+            "flags": 5,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 5,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 5,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i3a_2b+ch2b_4b": {
+        "flags_total": 74,
+        "flags_per_pg": 4.11,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 10,
+        "gold_err_recall": 0.7692,
+        "per_page": {
+          "B2_p232": {
+            "flags": 9,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 5,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 6,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 7,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i1_2b+ch2b_4b": {
+        "flags_total": 70,
+        "flags_per_pg": 3.89,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.6923,
+        "per_page": {
+          "B2_p232": {
+            "flags": 9,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 184,
+                "b": 185,
+                "v_a": "^",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p417": {
+            "flags": 4,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 6,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 6,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "2/2-agr: i3a_2b+ch2b_4b": {
+        "flags_total": 18,
+        "flags_per_pg": 1.0,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 8,
+        "gold_err_recall": 0.6154,
+        "per_page": {
+          "B2_p232": {
+            "flags": 3,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 184,
+                "b": 185,
+                "v_a": "^",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p417": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 179,
+                "b": 180,
+                "v_a": "sistema",
+                "v_gold": "sistemo"
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      }
+    },
+    "neon_low_1_P1": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 39,
+        "flags_per_pg": 2.17,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 8,
+        "gold_err_recall": 0.8,
+        "per_page": {
+          "B2_p232": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 7,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 4,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p485": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 179,
+                "b": 180,
+                "v_a": "sistema",
+                "v_gold": "sistemo"
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 45,
+        "flags_per_pg": 2.5,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.5,
+        "per_page": {
+          "B2_p232": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 0,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 8,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_1x (4lang)": {
+        "flags_total": 30,
+        "flags_per_pg": 1.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 2,
+        "gold_err_recall": 0.2,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 227,
+                "b": 228,
+                "v_a": "F",
+                "v_gold": "\\Gamma"
+              }
+            ]
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 4,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 246,
+                "b": 248,
+                "v_a": "u d",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 381,
+                "b": 382,
+                "v_a": "=",
+                "v_gold": ""
+              }
+            ]
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 46,
+        "flags_per_pg": 2.56,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.4,
+        "per_page": {
+          "B2_p232": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 5,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 381,
+                "b": 382,
+                "v_a": "=",
+                "v_gold": ""
+              }
+            ]
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i3a_2b+ch2b_4b": {
+        "flags_total": 70,
+        "flags_per_pg": 3.89,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.6,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 4,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 6,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 7,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 381,
+                "b": 382,
+                "v_a": "=",
+                "v_gold": ""
+              }
+            ]
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i1_2b+ch2b_4b": {
+        "flags_total": 67,
+        "flags_per_pg": 3.72,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 7,
+        "gold_err_recall": 0.7,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 3,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 6,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 6,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "2/2-agr: i3a_2b+ch2b_4b": {
+        "flags_total": 13,
+        "flags_per_pg": 0.72,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 2,
+        "gold_err_recall": 0.2,
+        "per_page": {
+          "B2_p232": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 0,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 227,
+                "b": 228,
+                "v_a": "F",
+                "v_gold": "\\Gamma"
+              }
+            ]
+          },
+          "B2_p274": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 179,
+                "b": 180,
+                "v_a": "sistema",
+                "v_gold": "sistemo"
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 381,
+                "b": 382,
+                "v_a": "=",
+                "v_gold": ""
+              }
+            ]
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      }
+    },
+    "neon_low_2_P1": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 40,
+        "flags_per_pg": 2.22,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.8182,
+        "per_page": {
+          "B2_p232": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 7,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 4,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p485": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 179,
+                "b": 180,
+                "v_a": "sistema",
+                "v_gold": "sistemo"
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 46,
+        "flags_per_pg": 2.56,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.5455,
+        "per_page": {
+          "B2_p232": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 0,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 6,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 9,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_1x (4lang)": {
+        "flags_total": 33,
+        "flags_per_pg": 1.83,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.4545,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 5,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 246,
+                "b": 248,
+                "v_a": "u d",
+                "v_gold": ""
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 47,
+        "flags_per_pg": 2.61,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.5455,
+        "per_page": {
+          "B2_p232": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 7,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 8,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 5,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i3a_2b+ch2b_4b": {
+        "flags_total": 72,
+        "flags_per_pg": 4.0,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 8,
+        "gold_err_recall": 0.7273,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 4,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 8,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 11,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 6,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 7,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i1_2b+ch2b_4b": {
+        "flags_total": 69,
+        "flags_per_pg": 3.83,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 8,
+        "gold_err_recall": 0.7273,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 3,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 7,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 11,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 6,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 6,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "2/2-agr: i3a_2b+ch2b_4b": {
+        "flags_total": 15,
+        "flags_per_pg": 0.83,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.4545,
+        "per_page": {
+          "B2_p232": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 0,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 111,
+                "b": 112,
+                "v_a": "è",
+                "v_gold": "e"
+              }
+            ]
+          },
+          "B2_p446": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 179,
+                "b": 180,
+                "v_a": "sistema",
+                "v_gold": "sistemo"
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      }
+    },
+    "carbon_low_2": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 37,
+        "flags_per_pg": 2.06,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.8571,
+        "per_page": {
+          "B2_p232": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 5,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p485": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 179,
+                "b": 180,
+                "v_a": "sistema",
+                "v_gold": "sistemo"
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 47,
+        "flags_per_pg": 2.61,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.7143,
+        "per_page": {
+          "B2_p232": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 6,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 8,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_1x (4lang)": {
+        "flags_total": 36,
+        "flags_per_pg": 2.0,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.7143,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 4,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 48,
+        "flags_per_pg": 2.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.7143,
+        "per_page": {
+          "B2_p232": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 7,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 5,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i3a_2b+ch2b_4b": {
+        "flags_total": 70,
+        "flags_per_pg": 3.89,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.7143,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 8,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 5,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 7,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i1_2b+ch2b_4b": {
+        "flags_total": 67,
+        "flags_per_pg": 3.72,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.7143,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 7,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 5,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 6,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "2/2-agr: i3a_2b+ch2b_4b": {
+        "flags_total": 14,
+        "flags_per_pg": 0.78,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.5714,
+        "per_page": {
+          "B2_p232": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 179,
+                "b": 180,
+                "v_a": "sistema",
+                "v_gold": "sistemo"
+              }
+            ]
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      }
+    },
+    "claude_opus_low_1": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 46,
+        "flags_per_pg": 2.56,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 14,
+        "gold_err_recall": 1.0,
+        "per_page": {
+          "B2_p232": {
+            "flags": 4,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 7,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 5,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p485": {
+            "flags": 4,
+            "gold_errs": 4,
+            "caught": 4,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 50,
+        "flags_per_pg": 2.78,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 10,
+        "gold_err_recall": 0.7143,
+        "per_page": {
+          "B2_p232": {
+            "flags": 5,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 0,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 11,
+            "gold_errs": 4,
+            "caught": 4,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 4,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_1x (4lang)": {
+        "flags_total": 37,
+        "flags_per_pg": 2.06,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.6429,
+        "per_page": {
+          "B2_p232": {
+            "flags": 9,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 227,
+                "b": 228,
+                "v_a": "F",
+                "v_gold": "\\Gamma"
+              }
+            ]
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 7,
+            "gold_errs": 4,
+            "caught": 4,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 2,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 51,
+        "flags_per_pg": 2.83,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 10,
+        "gold_err_recall": 0.7143,
+        "per_page": {
+          "B2_p232": {
+            "flags": 5,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 1,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 4,
+            "caught": 4,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 4,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i3a_2b+ch2b_4b": {
+        "flags_total": 69,
+        "flags_per_pg": 3.83,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 12,
+        "gold_err_recall": 0.8571,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 4,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 7,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 4,
+            "caught": 4,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "1/2-union: i1_2b+ch2b_4b": {
+        "flags_total": 66,
+        "flags_per_pg": 3.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 12,
+        "gold_err_recall": 0.8571,
+        "per_page": {
+          "B2_p232": {
+            "flags": 6,
+            "gold_errs": 3,
+            "caught": 3,
+            "missed": []
+          },
+          "B2_p246": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 3,
+            "gold_errs": 2,
+            "caught": 2,
+            "missed": []
+          },
+          "M2_p051": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 6,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 1,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p274": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 10,
+            "gold_errs": 4,
+            "caught": 4,
+            "missed": []
+          },
+          "B2_p548": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p573": {
+            "flags": 3,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 5,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      },
+      "2/2-agr: i3a_2b+ch2b_4b": {
+        "flags_total": 12,
+        "flags_per_pg": 0.67,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 2,
+        "gold_err_recall": 0.1429,
+        "per_page": {
+          "B2_p232": {
+            "flags": 0,
+            "gold_errs": 3,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 24,
+                "b": 24,
+                "v_a": "",
+                "v_gold": "'"
+              },
+              {
+                "a": 66,
+                "b": 66,
+                "v_a": "",
+                "v_gold": "'"
+              },
+              {
+                "a": 92,
+                "b": 92,
+                "v_a": "",
+                "v_gold": "'"
+              }
+            ]
+          },
+          "B2_p246": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p417": {
+            "flags": 0,
+            "gold_errs": 2,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 231,
+                "b": 231,
+                "v_a": "",
+                "v_gold": "_"
+              },
+              {
+                "a": 298,
+                "b": 298,
+                "v_a": "",
+                "v_gold": "_"
+              }
+            ]
+          },
+          "M2_p051": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p312": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M7_p126": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p271": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 227,
+                "b": 228,
+                "v_a": "F",
+                "v_gold": "\\Gamma"
+              }
+            ]
+          },
+          "B2_p274": {
+            "flags": 2,
+            "gold_errs": 1,
+            "caught": 1,
+            "missed": []
+          },
+          "B2_p446": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 25,
+                "b": 26,
+                "v_a": "2",
+                "v_gold": "3"
+              }
+            ]
+          },
+          "B2_p485": {
+            "flags": 2,
+            "gold_errs": 4,
+            "caught": 1,
+            "missed": [
+              {
+                "a": 439,
+                "b": 440,
+                "v_a": "h",
+                "v_gold": "k"
+              },
+              {
+                "a": 449,
+                "b": 450,
+                "v_a": "h",
+                "v_gold": "k"
+              },
+              {
+                "a": 457,
+                "b": 458,
+                "v_a": "h",
+                "v_gold": "k"
+              }
+            ]
+          },
+          "B2_p548": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 56,
+                "b": 57,
+                "v_a": "3",
+                "v_gold": "2"
+              }
+            ]
+          },
+          "B2_p573": {
+            "flags": 0,
+            "gold_errs": 1,
+            "caught": 0,
+            "missed": [
+              {
+                "a": 260,
+                "b": 261,
+                "v_a": "indichiamo",
+                "v_gold": "iudichiamo"
+              }
+            ]
+          },
+          "B2_p004": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p044": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p094": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "B2_p115": {
+            "flags": 1,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M2_p052": {
+            "flags": 0,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          },
+          "M3_p313": {
+            "flags": 3,
+            "gold_errs": 0,
+            "caught": 0,
+            "missed": []
+          }
+        }
+      }
+    }
+  }
+}

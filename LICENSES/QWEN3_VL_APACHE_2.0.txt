@@ -1,0 +1,3 @@
+Upstream base model: Qwen/Qwen3-VL-8B-Instruct (https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)
+Upstream license: Apache License, Version 2.0 (declared in Qwen/Qwen3-VL-8B-Instruct README.md).
+Full text: https://www.apache.org/licenses/LICENSE-2.0

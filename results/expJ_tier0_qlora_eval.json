@@ -1,0 +1,3617 @@
+{
+  "n_train": 1157,
+  "n_val": 128,
+  "total_train_sec": 3129.7,
+  "peak_vram_alloc_gb": 10.81,
+  "history": [
+    {
+      "epoch": 0,
+      "val_loss": 1.2629,
+      "pos_sym_acc": 0.5664,
+      "pos_ok": 64,
+      "pos_tot": 113,
+      "q_acc": 0.5333,
+      "q_ok": 8,
+      "q_tot": 15
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.7487,
+      "ooms": 0,
+      "val_loss": 0.6425,
+      "pos_sym_acc": 0.7257,
+      "pos_ok": 82,
+      "pos_tot": 113,
+      "q_acc": 0.8667,
+      "q_ok": 13,
+      "q_tot": 15
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5077,
+      "ooms": 0,
+      "val_loss": 0.6801,
+      "pos_sym_acc": 0.7611,
+      "pos_ok": 86,
+      "pos_tot": 113,
+      "q_acc": 0.7333,
+      "q_ok": 11,
+      "q_tot": 15
+    }
+  ],
+  "zero_shot_i3a2b_i3b1x": {
+    "by_wa": {
+      "helium_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.89
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.28,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.72
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.06,
+          "p004": 1,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 2.63
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.78,
+          "p004": 1,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 2.51
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.28,
+          "p004": 1,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 2.29
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.67,
+          "p004": 0,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 2.03
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.17,
+          "p004": 0,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.81
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 1.89,
+          "p004": 0,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.69
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.44,
+          "p004": 0,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.93
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 1.94,
+          "p004": 0,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.71
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.89,
+          "p004": 0,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 2.12
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.17,
+          "p004": 0,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.81
+        }
+      },
+      "carbon_low_2": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.28,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.38
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.11,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.31
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.89,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.21
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.39,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.0
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.83,
+          "p004": 0,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.76
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.28,
+          "p004": 0,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.52
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.0,
+          "p004": 0,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.4
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.56,
+          "p004": 0,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.64
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.0,
+          "p004": 0,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.4
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.0,
+          "p004": 0,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.83
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.28,
+          "p004": 0,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.52
+        }
+      },
+      "neon_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 4.08
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.17,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.91
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.0,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.84
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.78,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.75
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.28,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.53
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.83,
+          "p004": 0,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.34
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.28,
+          "p004": 0,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.1
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 1.94,
+          "p004": 0,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.95
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.56,
+          "p004": 0,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.22
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.0,
+          "p004": 0,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.98
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.89,
+          "p004": 0,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.36
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.11,
+          "p004": 0,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.03
+        }
+      },
+      "neon_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.85
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.17,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.68
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.0,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.61
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.78,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.52
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.28,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.3
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.83,
+          "p004": 0,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.11
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.22,
+          "p004": 0,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.84
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 1.94,
+          "p004": 0,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.72
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.5,
+          "p004": 0,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.96
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.0,
+          "p004": 0,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.75
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.89,
+          "p004": 0,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.13
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.17,
+          "p004": 0,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 2.82
+        }
+      },
+      "hydrogen_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.89,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.5,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.33,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.11,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.61,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.0,
+          "p004": 0,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.39,
+          "p004": 0,
+          "caught": 8,
+          "total": 13,
+          "recall": 0.6154,
+          "batch_cpg": null
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.0,
+          "p004": 0,
+          "caught": 6,
+          "total": 13,
+          "recall": 0.4615,
+          "batch_cpg": null
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.72,
+          "p004": 0,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.06,
+          "p004": 0,
+          "caught": 6,
+          "total": 13,
+          "recall": 0.4615,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.17,
+          "p004": 0,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.44,
+          "p004": 0,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        }
+      },
+      "claude_opus_low_1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.78,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.39,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.22,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.0,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.61,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.0,
+          "p004": 0,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.5,
+          "p004": 0,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.17,
+          "p004": 0,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.72,
+          "p004": 0,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.28,
+          "p004": 0,
+          "caught": 9,
+          "total": 14,
+          "recall": 0.6429,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.06,
+          "p004": 0,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.33,
+          "p004": 0,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        }
+      }
+    },
+    "aggregate": {
+      "ALL_RAW": {
+        "avg_flags_per_pg": 4.69,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.89,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.55
+      },
+      "p_a < 0.98": {
+        "avg_flags_per_pg": 4.3,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.72,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.38
+      },
+      "p_a < 0.95": {
+        "avg_flags_per_pg": 4.12,
+        "caught": 47,
+        "total": 63,
+        "recall": 0.746,
+        "helium_caught": 6,
+        "helium_batch_cpg": 2.63,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.31
+      },
+      "p_a < 0.90": {
+        "avg_flags_per_pg": 3.89,
+        "caught": 46,
+        "total": 63,
+        "recall": 0.7302,
+        "helium_caught": 5,
+        "helium_batch_cpg": 2.51,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.21
+      },
+      "p_a < 0.80": {
+        "avg_flags_per_pg": 3.41,
+        "caught": 46,
+        "total": 63,
+        "recall": 0.7302,
+        "helium_caught": 5,
+        "helium_batch_cpg": 2.29,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.0
+      },
+      "p_a < 0.70": {
+        "avg_flags_per_pg": 2.86,
+        "caught": 44,
+        "total": 63,
+        "recall": 0.6984,
+        "helium_caught": 4,
+        "helium_batch_cpg": 2.03,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.76
+      },
+      "p_a < 0.60": {
+        "avg_flags_per_pg": 2.31,
+        "caught": 37,
+        "total": 63,
+        "recall": 0.5873,
+        "helium_caught": 4,
+        "helium_batch_cpg": 1.81,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.52
+      },
+      "p_a < 0.50": {
+        "avg_flags_per_pg": 1.99,
+        "caught": 34,
+        "total": 63,
+        "recall": 0.5397,
+        "helium_caught": 4,
+        "helium_batch_cpg": 1.69,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.4
+      },
+      "not agree_a": {
+        "avg_flags_per_pg": 2.58,
+        "caught": 44,
+        "total": 63,
+        "recall": 0.6984,
+        "helium_caught": 5,
+        "helium_batch_cpg": 1.93,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.64
+      },
+      "p_b >= 0.40": {
+        "avg_flags_per_pg": 2.05,
+        "caught": 32,
+        "total": 63,
+        "recall": 0.5079,
+        "helium_caught": 4,
+        "helium_batch_cpg": 1.71,
+        "carbon_caught": 4,
+        "carbon_batch_cpg": 2.4
+      },
+      "2/2 OR p_a<0.70": {
+        "avg_flags_per_pg": 2.98,
+        "caught": 45,
+        "total": 63,
+        "recall": 0.7143,
+        "helium_caught": 5,
+        "helium_batch_cpg": 2.12,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.83
+      },
+      "2/2 OR p_a<0.50": {
+        "avg_flags_per_pg": 2.25,
+        "caught": 44,
+        "total": 63,
+        "recall": 0.6984,
+        "helium_caught": 5,
+        "helium_batch_cpg": 1.81,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.52
+      }
+    },
+    "n_unique_crops": 113
+  },
+  "zero_shot_i3a2b_i3b1x_tess_crop": {
+    "by_wa": {
+      "helium_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.89
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.5,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.81
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.33,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.74
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.78,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.51
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.33,
+          "p004": 1,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 2.31
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.78,
+          "p004": 1,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 2.08
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.33,
+          "p004": 0,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.88
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.0,
+          "p004": 0,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.74
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.56,
+          "p004": 1,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.98
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.22,
+          "p004": 0,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.83
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.94,
+          "p004": 1,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 2.14
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.33,
+          "p004": 0,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.88
+        }
+      },
+      "carbon_low_2": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.5,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.48
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.33,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.4
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.78,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.17
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.44,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.02
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.89,
+          "p004": 1,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.78
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.44,
+          "p004": 0,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.59
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.06,
+          "p004": 0,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.43
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.61,
+          "p004": 1,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.66
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.28,
+          "p004": 0,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.52
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.06,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.86
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.44,
+          "p004": 0,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.59
+        }
+      },
+      "neon_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 4.08
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.39,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 4.01
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.22,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.93
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.67,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.7
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.33,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.83,
+          "p004": 1,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.34
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.44,
+          "p004": 0,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.17
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.06,
+          "p004": 0,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 3.01
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.61,
+          "p004": 1,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.24
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.22,
+          "p004": 0,
+          "caught": 4,
+          "total": 11,
+          "recall": 0.3636,
+          "batch_cpg": 3.07
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.94,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.38
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.33,
+          "p004": 0,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.12
+        }
+      },
+      "neon_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.85
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.39,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.78
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.22,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.7
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.47
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.33,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.32
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.83,
+          "p004": 1,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 3.11
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.44,
+          "p004": 0,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.94
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.11,
+          "p004": 0,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.8
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.61,
+          "p004": 1,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 3.01
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.33,
+          "p004": 0,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.89
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.94,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.15
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.33,
+          "p004": 0,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 2.89
+        }
+      },
+      "hydrogen_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.89,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.72,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.0,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.67,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.06,
+          "p004": 1,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.56,
+          "p004": 0,
+          "caught": 8,
+          "total": 13,
+          "recall": 0.6154,
+          "batch_cpg": null
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.06,
+          "p004": 0,
+          "caught": 5,
+          "total": 13,
+          "recall": 0.3846,
+          "batch_cpg": null
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.78,
+          "p004": 1,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.39,
+          "p004": 0,
+          "caught": 7,
+          "total": 13,
+          "recall": 0.5385,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.22,
+          "p004": 1,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.61,
+          "p004": 0,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        }
+      },
+      "claude_opus_low_1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.78,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.61,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.44,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.94,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.5,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.11,
+          "p004": 1,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.67,
+          "p004": 0,
+          "caught": 9,
+          "total": 14,
+          "recall": 0.6429,
+          "batch_cpg": null
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.28,
+          "p004": 0,
+          "caught": 8,
+          "total": 14,
+          "recall": 0.5714,
+          "batch_cpg": null
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.89,
+          "p004": 1,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.5,
+          "p004": 0,
+          "caught": 8,
+          "total": 14,
+          "recall": 0.5714,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.22,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.61,
+          "p004": 0,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        }
+      }
+    },
+    "aggregate": {
+      "ALL_RAW": {
+        "avg_flags_per_pg": 4.69,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.89,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.55
+      },
+      "p_a < 0.98": {
+        "avg_flags_per_pg": 4.52,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.81,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.48
+      },
+      "p_a < 0.95": {
+        "avg_flags_per_pg": 4.35,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.74,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.4
+      },
+      "p_a < 0.90": {
+        "avg_flags_per_pg": 3.81,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.51,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.17
+      },
+      "p_a < 0.80": {
+        "avg_flags_per_pg": 3.43,
+        "caught": 46,
+        "total": 63,
+        "recall": 0.7302,
+        "helium_caught": 5,
+        "helium_batch_cpg": 2.31,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.02
+      },
+      "p_a < 0.70": {
+        "avg_flags_per_pg": 2.92,
+        "caught": 39,
+        "total": 63,
+        "recall": 0.619,
+        "helium_caught": 4,
+        "helium_batch_cpg": 2.08,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.78
+      },
+      "p_a < 0.60": {
+        "avg_flags_per_pg": 2.48,
+        "caught": 37,
+        "total": 63,
+        "recall": 0.5873,
+        "helium_caught": 4,
+        "helium_batch_cpg": 1.88,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.59
+      },
+      "p_a < 0.50": {
+        "avg_flags_per_pg": 2.1,
+        "caught": 31,
+        "total": 63,
+        "recall": 0.4921,
+        "helium_caught": 4,
+        "helium_batch_cpg": 1.74,
+        "carbon_caught": 4,
+        "carbon_batch_cpg": 2.43
+      },
+      "not agree_a": {
+        "avg_flags_per_pg": 2.68,
+        "caught": 40,
+        "total": 63,
+        "recall": 0.6349,
+        "helium_caught": 5,
+        "helium_batch_cpg": 1.98,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.66
+      },
+      "p_b >= 0.40": {
+        "avg_flags_per_pg": 2.32,
+        "caught": 32,
+        "total": 63,
+        "recall": 0.5079,
+        "helium_caught": 4,
+        "helium_batch_cpg": 1.83,
+        "carbon_caught": 4,
+        "carbon_batch_cpg": 2.52
+      },
+      "2/2 OR p_a<0.70": {
+        "avg_flags_per_pg": 3.05,
+        "caught": 45,
+        "total": 63,
+        "recall": 0.7143,
+        "helium_caught": 5,
+        "helium_batch_cpg": 2.14,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.86
+      },
+      "2/2 OR p_a<0.50": {
+        "avg_flags_per_pg": 2.44,
+        "caught": 45,
+        "total": 63,
+        "recall": 0.7143,
+        "helium_caught": 5,
+        "helium_batch_cpg": 1.88,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.59
+      }
+    },
+    "n_unique_crops": 113
+  },
+  "expJ_i3a2b_i3b1x_chandra_bbox": {
+    "by_wa": {
+      "helium_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.89
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.89
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.89
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.28,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.72
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.67,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.46
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.06,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.2
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.61,
+          "p004": 1,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 2.0
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.28,
+          "p004": 1,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 1.86
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.44,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 1.93
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.28,
+          "p004": 1,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 1.86
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.06,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.2
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.39,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 1.91
+        }
+      },
+      "carbon_low_2": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.22,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.35
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.61,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.09
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.94,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.8
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.64
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.11,
+          "p004": 1,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.45
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.28,
+          "p004": 1,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.52
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.17,
+          "p004": 1,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.47
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.94,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.8
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.28,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.52
+        }
+      },
+      "neon_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 4.08
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 4.08
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 4.08
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.11,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.89
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.5,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.62
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.83,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.34
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.39,
+          "p004": 1,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.15
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.0,
+          "p004": 1,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.98
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.11,
+          "p004": 1,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 3.03
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.0,
+          "p004": 1,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.98
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.83,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.34
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.11,
+          "p004": 1,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.03
+        }
+      },
+      "neon_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.85
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.85
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.85
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.11,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.66
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.5,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.39
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.83,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.11
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.44,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 2.94
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.06,
+          "p004": 1,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.78
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.17,
+          "p004": 1,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.82
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.11,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 2.8
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.83,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.11
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.17,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 2.82
+        }
+      },
+      "hydrogen_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.89,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.89,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.89,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.44,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.83,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.22,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.83,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.44,
+          "p004": 1,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.56,
+          "p004": 1,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.39,
+          "p004": 1,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.22,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.56,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        }
+      },
+      "claude_opus_low_1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.78,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.78,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.78,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.33,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.72,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.06,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.61,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.06,
+          "p004": 1,
+          "caught": 6,
+          "total": 14,
+          "recall": 0.4286,
+          "batch_cpg": null
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.39,
+          "p004": 1,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.28,
+          "p004": 1,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.06,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.39,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        }
+      }
+    },
+    "aggregate": {
+      "ALL_RAW": {
+        "avg_flags_per_pg": 4.69,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.89,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.55
+      },
+      "p_a < 0.98": {
+        "avg_flags_per_pg": 4.69,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.89,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.55
+      },
+      "p_a < 0.95": {
+        "avg_flags_per_pg": 4.69,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.89,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.55
+      },
+      "p_a < 0.90": {
+        "avg_flags_per_pg": 4.25,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.72,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.35
+      },
+      "p_a < 0.80": {
+        "avg_flags_per_pg": 3.64,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.46,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.09
+      },
+      "p_a < 0.70": {
+        "avg_flags_per_pg": 2.99,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.2,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.8
+      },
+      "p_a < 0.60": {
+        "avg_flags_per_pg": 2.57,
+        "caught": 46,
+        "total": 63,
+        "recall": 0.7302,
+        "helium_caught": 6,
+        "helium_batch_cpg": 2.0,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.64
+      },
+      "p_a < 0.50": {
+        "avg_flags_per_pg": 2.16,
+        "caught": 36,
+        "total": 63,
+        "recall": 0.5714,
+        "helium_caught": 6,
+        "helium_batch_cpg": 1.86,
+        "carbon_caught": 4,
+        "carbon_batch_cpg": 2.45
+      },
+      "not agree_a": {
+        "avg_flags_per_pg": 2.32,
+        "caught": 42,
+        "total": 63,
+        "recall": 0.6667,
+        "helium_caught": 7,
+        "helium_batch_cpg": 1.93,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.52
+      },
+      "p_b >= 0.40": {
+        "avg_flags_per_pg": 2.21,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium_caught": 6,
+        "helium_batch_cpg": 1.86,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.47
+      },
+      "2/2 OR p_a<0.70": {
+        "avg_flags_per_pg": 2.99,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.2,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.8
+      },
+      "2/2 OR p_a<0.50": {
+        "avg_flags_per_pg": 2.32,
+        "caught": 47,
+        "total": 63,
+        "recall": 0.746,
+        "helium_caught": 7,
+        "helium_batch_cpg": 1.91,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.52
+      }
+    },
+    "n_unique_crops": 113
+  },
+  "expJ_i3a2b_i3b1x_tess_crop": {
+    "by_wa": {
+      "helium_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.89
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.89
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.89
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.39,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.77
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.72,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.48
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.39,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.34
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.83,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.1
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.44,
+          "p004": 1,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 1.93
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.78,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.08
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.72,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.05
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.39,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.34
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.61,
+          "p004": 1,
+          "caught": 7,
+          "total": 8,
+          "recall": 0.875,
+          "batch_cpg": 2.0
+        }
+      },
+      "carbon_low_2": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.33,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.4
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 3.12
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.28,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.95
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.78,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.74
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.33,
+          "p004": 1,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.54
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.69
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.69
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.28,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.95
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.5,
+          "p004": 1,
+          "caught": 6,
+          "total": 7,
+          "recall": 0.8571,
+          "batch_cpg": 2.62
+        }
+      },
+      "neon_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 4.08
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 4.08
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 4.08
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.22,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.93
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.56,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.65
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.17,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.48
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.72,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.29
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.22,
+          "p004": 1,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.07
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.61,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.24
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.22
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.17,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.48
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.39,
+          "p004": 1,
+          "caught": 7,
+          "total": 11,
+          "recall": 0.6364,
+          "batch_cpg": 3.15
+        }
+      },
+      "neon_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.85
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.85
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.85
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.22,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.7
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.42
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.17,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.25
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.67,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.04
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.22,
+          "p004": 1,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.84
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 2.99
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.56,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 2.99
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.17,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 3.25
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.39,
+          "p004": 1,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 2.92
+        }
+      },
+      "hydrogen_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.89,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.89,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.89,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.56,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.89,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.56,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 3.06,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.61,
+          "p004": 1,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.94,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.94,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.56,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.78,
+          "p004": 1,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        }
+      },
+      "claude_opus_low_1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.78,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 4.78,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 4.78,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 4.44,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.83,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 3.39,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.78,
+          "p004": 1,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.28,
+          "p004": 1,
+          "caught": 6,
+          "total": 14,
+          "recall": 0.4286,
+          "batch_cpg": null
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.72,
+          "p004": 1,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.67,
+          "p004": 1,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.39,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.67,
+          "p004": 1,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        }
+      }
+    },
+    "aggregate": {
+      "ALL_RAW": {
+        "avg_flags_per_pg": 4.69,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.89,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.55
+      },
+      "p_a < 0.98": {
+        "avg_flags_per_pg": 4.69,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.89,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.55
+      },
+      "p_a < 0.95": {
+        "avg_flags_per_pg": 4.69,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.89,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.55
+      },
+      "p_a < 0.90": {
+        "avg_flags_per_pg": 4.36,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.77,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.4
+      },
+      "p_a < 0.80": {
+        "avg_flags_per_pg": 3.71,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.48,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 3.12
+      },
+      "p_a < 0.70": {
+        "avg_flags_per_pg": 3.33,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.34,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.95
+      },
+      "p_a < 0.60": {
+        "avg_flags_per_pg": 2.81,
+        "caught": 47,
+        "total": 63,
+        "recall": 0.746,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.1,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.74
+      },
+      "p_a < 0.50": {
+        "avg_flags_per_pg": 2.35,
+        "caught": 38,
+        "total": 63,
+        "recall": 0.6032,
+        "helium_caught": 6,
+        "helium_batch_cpg": 1.93,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.54
+      },
+      "not agree_a": {
+        "avg_flags_per_pg": 2.71,
+        "caught": 47,
+        "total": 63,
+        "recall": 0.746,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.08,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.69
+      },
+      "p_b >= 0.40": {
+        "avg_flags_per_pg": 2.69,
+        "caught": 46,
+        "total": 63,
+        "recall": 0.7302,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.05,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.69
+      },
+      "2/2 OR p_a<0.70": {
+        "avg_flags_per_pg": 3.33,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.34,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.95
+      },
+      "2/2 OR p_a<0.50": {
+        "avg_flags_per_pg": 2.56,
+        "caught": 48,
+        "total": 63,
+        "recall": 0.7619,
+        "helium_caught": 7,
+        "helium_batch_cpg": 2.0,
+        "carbon_caught": 6,
+        "carbon_batch_cpg": 2.62
+      }
+    },
+    "n_unique_crops": 113
+  },
+  "expJ_i3a2b_i3b2b_chandra_bbox": {
+    "by_wa": {
+      "helium_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 3.39,
+          "p004": 3,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 2.34
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 3.39,
+          "p004": 3,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 2.34
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 3.39,
+          "p004": 3,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 2.34
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.22,
+          "p004": 3,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 2.26
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.0,
+          "p004": 3,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 2.17
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.78,
+          "p004": 3,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 2.08
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.56,
+          "p004": 3,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.98
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.06,
+          "p004": 1,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.77
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.28,
+          "p004": 2,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 1.86
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.17,
+          "p004": 2,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.81
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.83,
+          "p004": 3,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 2.1
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.28,
+          "p004": 1,
+          "caught": 6,
+          "total": 8,
+          "recall": 0.75,
+          "batch_cpg": 1.86
+        }
+      },
+      "carbon_low_2": {
+        "ALL_RAW": {
+          "flags_per_pg": 3.39,
+          "p004": 3,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 3.0
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 3.39,
+          "p004": 3,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 3.0
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 3.39,
+          "p004": 3,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 3.0
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.17,
+          "p004": 3,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.9
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 2.94,
+          "p004": 3,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.8
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.67,
+          "p004": 3,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.69
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.5,
+          "p004": 3,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.62
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 1.89,
+          "p004": 1,
+          "caught": 3,
+          "total": 7,
+          "recall": 0.4286,
+          "batch_cpg": 2.35
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.11,
+          "p004": 2,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.45
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.06,
+          "p004": 2,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.43
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.72,
+          "p004": 3,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.71
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.17,
+          "p004": 1,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.47
+        }
+      },
+      "neon_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 3.33,
+          "p004": 3,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 3.33,
+          "p004": 3,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 3.33,
+          "p004": 3,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.55
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.11,
+          "p004": 3,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.46
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 2.89,
+          "p004": 3,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.36
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.61,
+          "p004": 3,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.24
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.39,
+          "p004": 3,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 3.15
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 1.83,
+          "p004": 1,
+          "caught": 4,
+          "total": 11,
+          "recall": 0.3636,
+          "batch_cpg": 2.91
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.0,
+          "p004": 2,
+          "caught": 4,
+          "total": 11,
+          "recall": 0.3636,
+          "batch_cpg": 2.98
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 1.94,
+          "p004": 2,
+          "caught": 4,
+          "total": 11,
+          "recall": 0.3636,
+          "batch_cpg": 2.95
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.67,
+          "p004": 3,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.27
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.11,
+          "p004": 1,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.03
+        }
+      },
+      "neon_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 3.22,
+          "p004": 3,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 3.27
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 3.22,
+          "p004": 3,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 3.27
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 3.22,
+          "p004": 3,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 3.27
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.0,
+          "p004": 3,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 3.18
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 2.83,
+          "p004": 3,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 3.11
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.56,
+          "p004": 3,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.99
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.39,
+          "p004": 3,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.92
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 1.83,
+          "p004": 1,
+          "caught": 3,
+          "total": 10,
+          "recall": 0.3,
+          "batch_cpg": 2.68
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.0,
+          "p004": 2,
+          "caught": 3,
+          "total": 10,
+          "recall": 0.3,
+          "batch_cpg": 2.75
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.0,
+          "p004": 2,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.75
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.61,
+          "p004": 3,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 3.01
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.06,
+          "p004": 1,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.78
+        }
+      },
+      "hydrogen_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 3.61,
+          "p004": 3,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 3.61,
+          "p004": 3,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 3.61,
+          "p004": 3,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.39,
+          "p004": 3,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.17,
+          "p004": 3,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.94,
+          "p004": 3,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.78,
+          "p004": 3,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 2.22,
+          "p004": 1,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.39,
+          "p004": 2,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.28,
+          "p004": 2,
+          "caught": 8,
+          "total": 13,
+          "recall": 0.6154,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 3.0,
+          "p004": 3,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.44,
+          "p004": 1,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        }
+      },
+      "claude_opus_low_1": {
+        "ALL_RAW": {
+          "flags_per_pg": 3.56,
+          "p004": 3,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_a < 0.98": {
+          "flags_per_pg": 3.56,
+          "p004": 3,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_a < 0.95": {
+          "flags_per_pg": 3.56,
+          "p004": 3,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_a < 0.90": {
+          "flags_per_pg": 3.33,
+          "p004": 3,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_a < 0.80": {
+          "flags_per_pg": 3.17,
+          "p004": 3,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_a < 0.70": {
+          "flags_per_pg": 2.89,
+          "p004": 3,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_a < 0.60": {
+          "flags_per_pg": 2.67,
+          "p004": 3,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "p_a < 0.50": {
+          "flags_per_pg": 1.94,
+          "p004": 1,
+          "caught": 6,
+          "total": 14,
+          "recall": 0.4286,
+          "batch_cpg": null
+        },
+        "not agree_a": {
+          "flags_per_pg": 2.33,
+          "p004": 2,
+          "caught": 9,
+          "total": 14,
+          "recall": 0.6429,
+          "batch_cpg": null
+        },
+        "p_b >= 0.40": {
+          "flags_per_pg": 2.22,
+          "p004": 2,
+          "caught": 9,
+          "total": 14,
+          "recall": 0.6429,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.70": {
+          "flags_per_pg": 2.94,
+          "p004": 3,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.33,
+          "p004": 1,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        }
+      }
+    },
+    "aggregate": {
+      "ALL_RAW": {
+        "avg_flags_per_pg": 3.42,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium_caught": 6,
+        "helium_batch_cpg": 2.34,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 3.0
+      },
+      "p_a < 0.98": {
+        "avg_flags_per_pg": 3.42,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium_caught": 6,
+        "helium_batch_cpg": 2.34,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 3.0
+      },
+      "p_a < 0.95": {
+        "avg_flags_per_pg": 3.42,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium_caught": 6,
+        "helium_batch_cpg": 2.34,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 3.0
+      },
+      "p_a < 0.90": {
+        "avg_flags_per_pg": 3.2,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium_caught": 6,
+        "helium_batch_cpg": 2.26,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.9
+      },
+      "p_a < 0.80": {
+        "avg_flags_per_pg": 3.0,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium_caught": 6,
+        "helium_batch_cpg": 2.17,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.8
+      },
+      "p_a < 0.70": {
+        "avg_flags_per_pg": 2.74,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium_caught": 6,
+        "helium_batch_cpg": 2.08,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.69
+      },
+      "p_a < 0.60": {
+        "avg_flags_per_pg": 2.55,
+        "caught": 39,
+        "total": 63,
+        "recall": 0.619,
+        "helium_caught": 5,
+        "helium_batch_cpg": 1.98,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.62
+      },
+      "p_a < 0.50": {
+        "avg_flags_per_pg": 1.96,
+        "caught": 30,
+        "total": 63,
+        "recall": 0.4762,
+        "helium_caught": 5,
+        "helium_batch_cpg": 1.77,
+        "carbon_caught": 3,
+        "carbon_batch_cpg": 2.35
+      },
+      "not agree_a": {
+        "avg_flags_per_pg": 2.19,
+        "caught": 35,
+        "total": 63,
+        "recall": 0.5556,
+        "helium_caught": 6,
+        "helium_batch_cpg": 1.86,
+        "carbon_caught": 4,
+        "carbon_batch_cpg": 2.45
+      },
+      "p_b >= 0.40": {
+        "avg_flags_per_pg": 2.11,
+        "caught": 34,
+        "total": 63,
+        "recall": 0.5397,
+        "helium_caught": 5,
+        "helium_batch_cpg": 1.81,
+        "carbon_caught": 4,
+        "carbon_batch_cpg": 2.43
+      },
+      "2/2 OR p_a<0.70": {
+        "avg_flags_per_pg": 2.79,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium_caught": 6,
+        "helium_batch_cpg": 2.1,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.71
+      },
+      "2/2 OR p_a<0.50": {
+        "avg_flags_per_pg": 2.23,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium_caught": 6,
+        "helium_batch_cpg": 1.86,
+        "carbon_caught": 5,
+        "carbon_batch_cpg": 2.47
+      }
+    },
+    "n_unique_crops": 85
+  }
+}

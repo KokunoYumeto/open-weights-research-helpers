@@ -1,0 +1,613 @@
+{
+  "model_a": "dots_mocr_zs",
+  "model_b": "glm_ocr_0.9b_zs",
+  "n_pages": 10,
+  "all_tokens": {
+    "total_tokens": 6204,
+    "model_a_err_rate": 0.0738,
+    "model_b_err_rate": 0.1481,
+    "both_right_rate": 0.8345,
+    "disagreement_rate": 0.1441,
+    "silent_shared_err_rate": 0.0214,
+    "silent_shared_count": 133,
+    "oracle_best_of_2_err_rate": 0.0564,
+    "fraction_of_A_errors_flagged_by_B": 0.7096
+  },
+  "math_tokens": {
+    "total_tokens": 2975,
+    "model_a_err_rate": 0.077,
+    "model_b_err_rate": 0.1684,
+    "both_right_rate": 0.8195,
+    "disagreement_rate": 0.1664,
+    "silent_shared_err_rate": 0.0141,
+    "silent_shared_count": 42,
+    "oracle_best_of_2_err_rate": 0.0649,
+    "fraction_of_A_errors_flagged_by_B": 0.8166
+  },
+  "per_page": [
+    {
+      "page": "v01_p001",
+      "tokens": 456,
+      "a_err": 33,
+      "b_err": 46,
+      "disagree": 41,
+      "silent_shared": 8,
+      "math_tokens": 284,
+      "math_silent_shared": 4
+    },
+    {
+      "page": "v01_p002",
+      "tokens": 928,
+      "a_err": 171,
+      "b_err": 483,
+      "disagree": 503,
+      "silent_shared": 2,
+      "math_tokens": 520,
+      "math_silent_shared": 0
+    },
+    {
+      "page": "v01_p003",
+      "tokens": 589,
+      "a_err": 5,
+      "b_err": 29,
+      "disagree": 25,
+      "silent_shared": 4,
+      "math_tokens": 296,
+      "math_silent_shared": 0
+    },
+    {
+      "page": "v01_p005",
+      "tokens": 505,
+      "a_err": 5,
+      "b_err": 5,
+      "disagree": 8,
+      "silent_shared": 1,
+      "math_tokens": 223,
+      "math_silent_shared": 1
+    },
+    {
+      "page": "v01_p008",
+      "tokens": 638,
+      "a_err": 33,
+      "b_err": 22,
+      "disagree": 35,
+      "silent_shared": 7,
+      "math_tokens": 315,
+      "math_silent_shared": 0
+    },
+    {
+      "page": "v01_p010",
+      "tokens": 824,
+      "a_err": 33,
+      "b_err": 93,
+      "disagree": 99,
+      "silent_shared": 6,
+      "math_tokens": 366,
+      "math_silent_shared": 2
+    },
+    {
+      "page": "v01_p013",
+      "tokens": 372,
+      "a_err": 35,
+      "b_err": 23,
+      "disagree": 49,
+      "silent_shared": 1,
+      "math_tokens": 168,
+      "math_silent_shared": 1
+    },
+    {
+      "page": "v01_p028",
+      "tokens": 419,
+      "a_err": 71,
+      "b_err": 89,
+      "disagree": 76,
+      "silent_shared": 33,
+      "math_tokens": 102,
+      "math_silent_shared": 30
+    },
+    {
+      "page": "v01_p032",
+      "tokens": 804,
+      "a_err": 24,
+      "b_err": 81,
+      "disagree": 58,
+      "silent_shared": 23,
+      "math_tokens": 353,
+      "math_silent_shared": 4
+    },
+    {
+      "page": "v01_p038",
+      "tokens": 669,
+      "a_err": 48,
+      "b_err": 48,
+      "disagree": 0,
+      "silent_shared": 48,
+      "math_tokens": 348,
+      "math_silent_shared": 0
+    }
+  ],
+  "silent_math_examples": [
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\tau \\gamma \\ldots \\vdots & \\vdots &"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\ldots \\vdots & \\vdots & \\vdots \\end{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "& \\vdots & \\vdots \\end{vmatrix} = \\begin{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ", \\gamma \\ldots \\vdots , \\vdots ,"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "\\limits",
+      "both_pred": "<DEL>",
+      "ctx": "The series $$ \\limits _ { 0"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "+",
+      "both_pred": "<DEL>",
+      "ctx": "\\beta ^ 2 + \\ldots = 1"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "+",
+      "both_pred": "<DEL>",
+      "ctx": "db ^ 2 + \\ldots ) ^"
+    },
+    {
+      "page": "v01_p013",
+      "gold": "1",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "+ ( _ 1 ^ 2 -"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "; $ Ax _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ Ax _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": ", $ Ay _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ Ay _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": ", $ Az _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ Az _ 1 $ , be"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "$ , $ _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": ", $ _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "$ , $ _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": ", $ _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "$ , $ _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": ", $ _ 1 $ , being"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": ", $ yy _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ yy _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": ", $ zz _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ zz _ 1 $ , by"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "$ Px _ 1 = $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "$ Py _ 1 = $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "$ Pz _ 1 = $ :"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\angle xPx _ 1 = \\angle yPy"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\angle yPy _ 1 = \\angle zPz"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\angle zPz _ 1 = \\theta $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "$ ; $ _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "; $ _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "$ , $ _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": ", $ _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "$ ; $ _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "; $ _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "$ , $ _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": ", $ _ 1 $ , $"
+    },
+    {
+      "page": "v01_p032",
+      "gold": "'",
+      "both_pred": "<DEL>",
+      "ctx": "dp } \\lambda ' + Bq \\frac"
+    },
+    {
+      "page": "v01_p032",
+      "gold": "'",
+      "both_pred": "<DEL>",
+      "ctx": "dq } \\lambda ' + Cr \\frac"
+    }
+  ],
+  "silent_all_examples": [
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\tau \\gamma \\ldots \\vdots & \\vdots &"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "&",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\gamma \\ldots \\vdots & \\vdots & \\vdots"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\ldots \\vdots & \\vdots & \\vdots \\end{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "&",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\vdots & \\vdots & \\vdots \\end{vmatrix} ="
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "& \\vdots & \\vdots \\end{vmatrix} = \\begin{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ", \\gamma \\ldots \\vdots , \\vdots ,"
+    },
+    {
+      "page": "v01_p001",
+      "gold": ".",
+      "both_pred": "$$",
+      "ctx": ", \\vdots \\end{vmatrix} . $ }"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "}",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\end{vmatrix} . $ }"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "}",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\end{vmatrix} . $ } Putting the $"
+    },
+    {
+      "page": "v01_p002",
+      "gold": ".",
+      "both_pred": ",",
+      "ctx": "\\end{vmatrix} = 0 . $$"
+    },
+    {
+      "page": "v01_p003",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "\\alpha \\beta \\gamma & = 0 ,"
+    },
+    {
+      "page": "v01_p003",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "\\alpha \\beta \\gamma & = 0 ,"
+    },
+    {
+      "page": "v01_p003",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "\\alpha \\beta \\gamma & = 0 ,"
+    },
+    {
+      "page": "v01_p003",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "\\alpha \\beta \\gamma & = 0 ;"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "\\limits",
+      "both_pred": "<DEL>",
+      "ctx": "The series $$ \\limits _ { 0"
+    },
+    {
+      "page": "v01_p008",
+      "gold": ",",
+      "both_pred": "<DEL>",
+      "ctx": "2 \\ldots } , $$ multiplied by"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "$$",
+      "ctx": "- \\gamma into & { + \\frac"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "that $$ $$ & \\frac { 1"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "} { $$ & ( + +"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "- 1 ) & - \\frac {"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "- 2 ) & + \\frac {"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "- 3 ) & \\pm \\text {"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "+",
+      "both_pred": "<DEL>",
+      "ctx": "\\beta ^ 2 + \\ldots = 1"
+    },
+    {
+      "page": "v01_p010",
+      "gold": ",",
+      "both_pred": "<DEL>",
+      "ctx": "throughout the integral , to expand the"
+    },
+    {
+      "page": "v01_p010",
+      "gold": ",",
+      "both_pred": "<DEL>",
+      "ctx": "\\phi ( , , \\ldots ) \\iint"
+    },
+    {
+      "page": "v01_p010",
+      "gold": ".",
+      "both_pred": "<DEL>",
+      "ctx": "dx dy \\ldots . $$ Also ,"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "form $$ $$ & \\frac { hh"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "+",
+      "both_pred": "<DEL>",
+      "ctx": "db ^ 2 + \\ldots ) ^"
+    },
+    {
+      "page": "v01_p013",
+      "gold": "1",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "+ ( _ 1 ^ 2 -"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "om",
+      "both_pred": "ometriques",
+      "ctx": "paper Des lois om triques qui gissent"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "triques",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "Des lois om triques qui gissent les"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "placemens",
+      "both_pred": "placements",
+      "ctx": "qui gissent les placemens ' un syst"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "; $ Ax _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ Ax _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": ", $ Ay _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ Ay _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": ", $ Az _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ Az _ 1 $ , be"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "$ , $ _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": ", $ _ 1 $ , $"
+    }
+  ]
+}

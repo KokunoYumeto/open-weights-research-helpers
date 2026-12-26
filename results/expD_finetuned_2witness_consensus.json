@@ -1,0 +1,1164 @@
+{
+  "v2_unseen": {
+    "model_a": "dots_cayley_lora",
+    "model_b": "chandra2_cayley_lora",
+    "n_pages": 12,
+    "all_tokens": {
+      "total_tokens": 7002,
+      "model_a_err_rate": 0.0378,
+      "model_b_err_rate": 0.0463,
+      "both_right_rate": 0.9383,
+      "disagreement_rate": 0.0436,
+      "silent_shared_err_rate": 0.0181,
+      "silent_shared_count": 127,
+      "oracle_best_of_2_err_rate": 0.0224,
+      "fraction_of_A_errors_flagged_by_B": 0.5208
+    },
+    "math_tokens": {
+      "total_tokens": 2707,
+      "model_a_err_rate": 0.0277,
+      "model_b_err_rate": 0.0477,
+      "both_right_rate": 0.9383,
+      "disagreement_rate": 0.051,
+      "silent_shared_err_rate": 0.0107,
+      "silent_shared_count": 29,
+      "oracle_best_of_2_err_rate": 0.0137,
+      "fraction_of_A_errors_flagged_by_B": 0.6133
+    },
+    "per_page": [
+      {
+        "page": "v02_p001",
+        "tokens": 383,
+        "a_err": 16,
+        "b_err": 15,
+        "disagree": 3,
+        "silent_shared": 14,
+        "math_tokens": 120,
+        "math_silent_shared": 2
+      },
+      {
+        "page": "v02_p002",
+        "tokens": 457,
+        "a_err": 27,
+        "b_err": 18,
+        "disagree": 15,
+        "silent_shared": 14,
+        "math_tokens": 144,
+        "math_silent_shared": 2
+      },
+      {
+        "page": "v02_p003",
+        "tokens": 649,
+        "a_err": 25,
+        "b_err": 42,
+        "disagree": 37,
+        "silent_shared": 11,
+        "math_tokens": 199,
+        "math_silent_shared": 0
+      },
+      {
+        "page": "v02_p004",
+        "tokens": 918,
+        "a_err": 35,
+        "b_err": 61,
+        "disagree": 43,
+        "silent_shared": 25,
+        "math_tokens": 486,
+        "math_silent_shared": 1
+      },
+      {
+        "page": "v02_p005",
+        "tokens": 731,
+        "a_err": 31,
+        "b_err": 26,
+        "disagree": 37,
+        "silent_shared": 9,
+        "math_tokens": 313,
+        "math_silent_shared": 2
+      },
+      {
+        "page": "v02_p006",
+        "tokens": 635,
+        "a_err": 18,
+        "b_err": 22,
+        "disagree": 21,
+        "silent_shared": 8,
+        "math_tokens": 220,
+        "math_silent_shared": 2
+      },
+      {
+        "page": "v02_p007",
+        "tokens": 883,
+        "a_err": 19,
+        "b_err": 22,
+        "disagree": 11,
+        "silent_shared": 15,
+        "math_tokens": 260,
+        "math_silent_shared": 2
+      },
+      {
+        "page": "v02_p008",
+        "tokens": 352,
+        "a_err": 15,
+        "b_err": 9,
+        "disagree": 7,
+        "silent_shared": 8,
+        "math_tokens": 107,
+        "math_silent_shared": 6
+      },
+      {
+        "page": "v02_p009",
+        "tokens": 639,
+        "a_err": 12,
+        "b_err": 17,
+        "disagree": 21,
+        "silent_shared": 4,
+        "math_tokens": 304,
+        "math_silent_shared": 2
+      },
+      {
+        "page": "v02_p010",
+        "tokens": 232,
+        "a_err": 5,
+        "b_err": 3,
+        "disagree": 2,
+        "silent_shared": 3,
+        "math_tokens": 83,
+        "math_silent_shared": 2
+      },
+      {
+        "page": "v02_p011",
+        "tokens": 281,
+        "a_err": 4,
+        "b_err": 1,
+        "disagree": 5,
+        "silent_shared": 0,
+        "math_tokens": 79,
+        "math_silent_shared": 0
+      },
+      {
+        "page": "v02_p012",
+        "tokens": 842,
+        "a_err": 58,
+        "b_err": 88,
+        "disagree": 103,
+        "silent_shared": 16,
+        "math_tokens": 392,
+        "math_silent_shared": 8
+      }
+    ],
+    "silent_math_examples": [
+      {
+        "page": "v02_p001",
+        "gold": "\\frac",
+        "both_pred": "<DEL>",
+        "ctx": "- } } \\frac { 1 }"
+      },
+      {
+        "page": "v02_p001",
+        "gold": "1",
+        "both_pred": "<DEL>",
+        "ctx": "} \\frac { 1 } { ["
+      },
+      {
+        "page": "v02_p002",
+        "gold": "\\hbox",
+        "both_pred": "<DEL>",
+        "ctx": ") } ^ \\hbox { and }"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "\\hbox",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "} db } \\hbox { and }"
+      },
+      {
+        "page": "v02_p004",
+        "gold": "\\sum",
+        "both_pred": "\\Sigma",
+        "ctx": ", and $ \\sum $ extends to"
+      },
+      {
+        "page": "v02_p005",
+        "gold": "'",
+        "both_pred": "1",
+        "ctx": "^ { - ' } } ;"
+      },
+      {
+        "page": "v02_p005",
+        "gold": "'",
+        "both_pred": "1",
+        "ctx": "^ { - ' } } ;"
+      },
+      {
+        "page": "v02_p006",
+        "gold": "\\nabla",
+        "both_pred": "} \\Delta",
+        "ctx": "$ \\frac 1 \\nabla $ denote the"
+      },
+      {
+        "page": "v02_p006",
+        "gold": "\\square",
+        "both_pred": "\\Box",
+        "ctx": "$$ where $$ \\square = \\begin{vmatrix} \\delta"
+      },
+      {
+        "page": "v02_p007",
+        "gold": "\\begin{gathered}",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "three variables $$ \\begin{gathered} FFF , \\phi"
+      },
+      {
+        "page": "v02_p007",
+        "gold": "\\end{gathered}",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "\\chi \\theta , \\end{gathered} $$ where it"
+      },
+      {
+        "page": "v02_p008",
+        "gold": "_",
+        "both_pred": "<DEL>",
+        "ctx": "\\Sigma _ \\phi _ $ denote the"
+      },
+      {
+        "page": "v02_p008",
+        "gold": "_",
+        "both_pred": "<DEL>",
+        "ctx": "of $ \\phi _ $ for all"
+      },
+      {
+        "page": "v02_p008",
+        "gold": "\\alpha",
+        "both_pred": "ax",
+        "ctx": "] ^ ( \\alpha ) ^ {"
+      },
+      {
+        "page": "v02_p008",
+        "gold": "\\alpha",
+        "both_pred": "ax",
+        "ctx": "_ ^ { \\alpha } , \\Sigma"
+      },
+      {
+        "page": "v02_p008",
+        "gold": "\\alpha",
+        "both_pred": "ax '",
+        "ctx": "] ^ ( \\alpha ) ^ {"
+      },
+      {
+        "page": "v02_p008",
+        "gold": "'",
+        "both_pred": "<DEL>",
+        "ctx": ") ^ { ' - 1 -"
+      },
+      {
+        "page": "v02_p009",
+        "gold": "\\alpha",
+        "both_pred": "<DEL>",
+        "ctx": "] ^ { \\alpha ( + '"
+      },
+      {
+        "page": "v02_p009",
+        "gold": "\\alpha",
+        "both_pred": "<DEL>",
+        "ctx": "} ^ { \\alpha ( + '"
+      },
+      {
+        "page": "v02_p010",
+        "gold": "\\Sigma",
+        "both_pred": "\\sum",
+        "ctx": "- } } \\Sigma _ { ,"
+      },
+      {
+        "page": "v02_p010",
+        "gold": "\\Sigma",
+        "both_pred": "\\sum",
+        "ctx": "- } } \\Sigma _ [ -"
+      },
+      {
+        "page": "v02_p012",
+        "gold": "\\alpha",
+        "both_pred": "<DEL>",
+        "ctx": "\\int _ { \\alpha + \\epsilon }"
+      },
+      {
+        "page": "v02_p012",
+        "gold": "\\alpha",
+        "both_pred": "<DEL>",
+        "ctx": "0 ^ { \\alpha - \\epsilon }"
+      },
+      {
+        "page": "v02_p012",
+        "gold": "\\alpha",
+        "both_pred": "<DEL>",
+        "ctx": "$$ where $ \\alpha $ , or"
+      },
+      {
+        "page": "v02_p012",
+        "gold": "\\hbox",
+        "both_pred": "<DEL>",
+        "ctx": "\\pm \\psi , \\hbox { or }"
+      },
+      {
+        "page": "v02_p012",
+        "gold": "\\hbox",
+        "both_pred": "<DEL>",
+        "ctx": "= \\cot , \\hbox { or }"
+      },
+      {
+        "page": "v02_p012",
+        "gold": "\\hbox",
+        "both_pred": "<DEL>",
+        "ctx": "= \\psi , \\hbox { even or"
+      },
+      {
+        "page": "v02_p012",
+        "gold": "\\hbox",
+        "both_pred": "<DEL>",
+        "ctx": "- \\psi , \\hbox { even ,"
+      },
+      {
+        "page": "v02_p012",
+        "gold": "\\hbox",
+        "both_pred": "<DEL>",
+        "ctx": "- \\psi , \\hbox { odd ,"
+      }
+    ],
+    "silent_all_examples": [
+      {
+        "page": "v02_p001",
+        "gold": "Notes",
+        "both_pred": "NOTES",
+        "ctx": "101 . Notes on Lagrange '"
+      },
+      {
+        "page": "v02_p001",
+        "gold": "on",
+        "both_pred": "ON",
+        "ctx": "101 . Notes on Lagrange ' Theorem"
+      },
+      {
+        "page": "v02_p001",
+        "gold": "Lagrange",
+        "both_pred": "LAGRANGE",
+        "ctx": ". Notes on Lagrange ' Theorem ."
+      },
+      {
+        "page": "v02_p001",
+        "gold": "Theorem",
+        "both_pred": "THEOREM",
+        "ctx": "on Lagrange ' Theorem . [ From"
+      },
+      {
+        "page": "v02_p001",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": "it becomes $$ { $$ & ="
+      },
+      {
+        "page": "v02_p001",
+        "gold": "&",
+        "both_pred": "<DEL>",
+        "ctx": "$$ { $$ & = ( +"
+      },
+      {
+        "page": "v02_p001",
+        "gold": "&",
+        "both_pred": "<DEL>",
+        "ctx": "( + ) & = Fa +"
+      },
+      {
+        "page": "v02_p001",
+        "gold": ".",
+        "both_pred": "<DEL>",
+        "ctx": "afa + & . $$ . ("
+      },
+      {
+        "page": "v02_p001",
+        "gold": "}",
+        "both_pred": "<DEL>",
+        "ctx": "{ - } } \\frac { 1"
+      },
+      {
+        "page": "v02_p001",
+        "gold": "\\frac",
+        "both_pred": "<DEL>",
+        "ctx": "- } } \\frac { 1 }"
+      },
+      {
+        "page": "v02_p001",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": "} } \\frac { 1 } {"
+      },
+      {
+        "page": "v02_p001",
+        "gold": "1",
+        "both_pred": "<DEL>",
+        "ctx": "} \\frac { 1 } { ["
+      },
+      {
+        "page": "v02_p001",
+        "gold": "}",
+        "both_pred": "<DEL>",
+        "ctx": "\\frac { 1 } { [ -"
+      },
+      {
+        "page": "v02_p001",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": "{ 1 } { [ - ]"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "ON",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "NOTES ON LAGRANGE ' THEOREM"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "LAGRANGE",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "NOTES ON LAGRANGE ' THEOREM ."
+      },
+      {
+        "page": "v02_p002",
+        "gold": "THEOREM",
+        "both_pred": "Theorem",
+        "ctx": "ON LAGRANGE ' THEOREM . [ 101"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "If",
+        "both_pred": "<DEL>",
+        "ctx": "] . $$ If = + hfx"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "\\hbox",
+        "both_pred": "<DEL>",
+        "ctx": ") } ^ \\hbox { and }"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": "} ^ \\hbox { and } ("
+      },
+      {
+        "page": "v02_p002",
+        "gold": "}",
+        "both_pred": "<DEL>",
+        "ctx": "\\hbox { and } ( \\frac {"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "}",
+        "both_pred": "<DEL>",
+        "ctx": "{ } db } ( \\phi )"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "db",
+        "both_pred": "dband",
+        "ctx": "\\frac { } db } \\hbox {"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "}",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "{ } db } \\hbox { and"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "\\hbox",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "} db } \\hbox { and }"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "{",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "db } \\hbox { and } ("
+      },
+      {
+        "page": "v02_p002",
+        "gold": "and",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "} \\hbox { and } ( \\frac"
+      },
+      {
+        "page": "v02_p002",
+        "gold": "}",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "\\hbox { and } ( \\frac {"
+      },
+      {
+        "page": "v02_p003",
+        "gold": "NOTES",
+        "both_pred": "Notes",
+        "ctx": "[ 101 ] NOTES ON LAGRANGE '"
+      },
+      {
+        "page": "v02_p003",
+        "gold": "ON",
+        "both_pred": "on",
+        "ctx": "101 ] NOTES ON LAGRANGE ' THEOREM"
+      },
+      {
+        "page": "v02_p003",
+        "gold": "LAGRANGE",
+        "both_pred": "Lagrange",
+        "ctx": "] NOTES ON LAGRANGE ' THEOREM ."
+      },
+      {
+        "page": "v02_p003",
+        "gold": "THEOREM",
+        "both_pred": "Theorem",
+        "ctx": "ON LAGRANGE ' THEOREM . 3 similar"
+      },
+      {
+        "page": "v02_p003",
+        "gold": "{",
+        "both_pred": "<SPAN_CONT>",
+        "ctx": "$$ $$ & { + \\phi ("
+      },
+      {
+        "page": "v02_p003",
+        "gold": ".",
+        "both_pred": "<DEL>",
+        "ctx": ") ^ \\ldots . $$ the last"
+      },
+      {
+        "page": "v02_p003",
+        "gold": ",",
+        "both_pred": "<DEL>",
+        "ctx": ", \\ldots $ , being always zero"
+      },
+      {
+        "page": "v02_p003",
+        "gold": "}",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots ) ) } = Fx $"
+      },
+      {
+        "page": "v02_p003",
+        "gold": "mF",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots \\delta ^ mF \\cdot \\delta ^"
+      },
+      {
+        "page": "v02_p003",
+        "gold": "mF",
+        "both_pred": "<DEL>",
+        "ctx": "$ \\delta ^ mF $ , $$"
+      },
+      {
+        "page": "v02_p003",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": "the expression $$ { \\frac { \\phi"
+      },
+      {
+        "page": "v02_p004",
+        "gold": "]",
+        "both_pred": "<DEL>",
+        "ctx": ". [ 101 ] this is immediately"
+      }
+    ]
+  },
+  "v1_bench10": {
+    "model_a": "dots_cayley_lora",
+    "model_b": "chandra2_cayley_lora",
+    "n_pages": 10,
+    "all_tokens": {
+      "total_tokens": 6204,
+      "model_a_err_rate": 0.0846,
+      "model_b_err_rate": 0.1657,
+      "both_right_rate": 0.7771,
+      "disagreement_rate": 0.2049,
+      "silent_shared_err_rate": 0.0181,
+      "silent_shared_count": 112,
+      "oracle_best_of_2_err_rate": 0.0274,
+      "fraction_of_A_errors_flagged_by_B": 0.7867
+    },
+    "math_tokens": {
+      "total_tokens": 2975,
+      "model_a_err_rate": 0.084,
+      "model_b_err_rate": 0.1751,
+      "both_right_rate": 0.763,
+      "disagreement_rate": 0.2245,
+      "silent_shared_err_rate": 0.0124,
+      "silent_shared_count": 37,
+      "oracle_best_of_2_err_rate": 0.0222,
+      "fraction_of_A_errors_flagged_by_B": 0.852
+    },
+    "per_page": [
+      {
+        "page": "v01_p001",
+        "tokens": 456,
+        "a_err": 57,
+        "b_err": 62,
+        "disagree": 103,
+        "silent_shared": 6,
+        "math_tokens": 284,
+        "math_silent_shared": 4
+      },
+      {
+        "page": "v01_p002",
+        "tokens": 928,
+        "a_err": 205,
+        "b_err": 218,
+        "disagree": 308,
+        "silent_shared": 46,
+        "math_tokens": 520,
+        "math_silent_shared": 23
+      },
+      {
+        "page": "v01_p003",
+        "tokens": 589,
+        "a_err": 134,
+        "b_err": 34,
+        "disagree": 167,
+        "silent_shared": 0,
+        "math_tokens": 296,
+        "math_silent_shared": 0
+      },
+      {
+        "page": "v01_p005",
+        "tokens": 505,
+        "a_err": 7,
+        "b_err": 16,
+        "disagree": 13,
+        "silent_shared": 4,
+        "math_tokens": 223,
+        "math_silent_shared": 2
+      },
+      {
+        "page": "v01_p008",
+        "tokens": 638,
+        "a_err": 28,
+        "b_err": 16,
+        "disagree": 33,
+        "silent_shared": 4,
+        "math_tokens": 315,
+        "math_silent_shared": 1
+      },
+      {
+        "page": "v01_p010",
+        "tokens": 824,
+        "a_err": 17,
+        "b_err": 38,
+        "disagree": 42,
+        "silent_shared": 5,
+        "math_tokens": 366,
+        "math_silent_shared": 3
+      },
+      {
+        "page": "v01_p013",
+        "tokens": 372,
+        "a_err": 7,
+        "b_err": 3,
+        "disagree": 4,
+        "silent_shared": 3,
+        "math_tokens": 168,
+        "math_silent_shared": 0
+      },
+      {
+        "page": "v01_p028",
+        "tokens": 419,
+        "a_err": 3,
+        "b_err": 18,
+        "disagree": 19,
+        "silent_shared": 1,
+        "math_tokens": 102,
+        "math_silent_shared": 0
+      },
+      {
+        "page": "v01_p032",
+        "tokens": 804,
+        "a_err": 20,
+        "b_err": 22,
+        "disagree": 3,
+        "silent_shared": 19,
+        "math_tokens": 353,
+        "math_silent_shared": 4
+      },
+      {
+        "page": "v01_p038",
+        "tokens": 669,
+        "a_err": 47,
+        "b_err": 601,
+        "disagree": 579,
+        "silent_shared": 24,
+        "math_tokens": 348,
+        "math_silent_shared": 0
+      }
+    ],
+    "silent_math_examples": [
+      {
+        "page": "v01_p001",
+        "gold": "\\vdots",
+        "both_pred": "<DEL>",
+        "ctx": ", \\tau \\ldots \\vdots , \\vdots ,"
+      },
+      {
+        "page": "v01_p001",
+        "gold": "\\vdots",
+        "both_pred": "<DEL>",
+        "ctx": ", \\gamma \\ldots \\vdots , \\vdots ,"
+      },
+      {
+        "page": "v01_p001",
+        "gold": "\\vdots",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots \\vdots , \\vdots , \\vdots \\end{vmatrix}"
+      },
+      {
+        "page": "v01_p001",
+        "gold": "\\vdots",
+        "both_pred": "<DEL>",
+        "ctx": ", \\vdots , \\vdots \\end{vmatrix} . $"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "+",
+        "both_pred": "<DEL>",
+        "ctx": "} ^ 2 + \\ldots , &"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\ldots",
+        "both_pred": "<DEL>",
+        "ctx": "^ 2 + \\ldots , & \\overline"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 1"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 1"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 1"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "^",
+        "both_pred": "<DEL>",
+        "ctx": "_ 5 } ^ 2 + \\ldots"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "2",
+        "both_pred": "<DEL>",
+        "ctx": "5 } ^ 2 + \\ldots ,"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 2"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "+",
+        "both_pred": "<DEL>",
+        "ctx": "} ^ 2 + \\ldots , &"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\ldots",
+        "both_pred": "<DEL>",
+        "ctx": "^ 2 + \\ldots , & \\overline"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 2"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 2"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 2"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "^",
+        "both_pred": "<DEL>",
+        "ctx": "_ 5 } ^ 2 + \\ldots"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "2",
+        "both_pred": "<DEL>",
+        "ctx": "5 } ^ 2 + \\ldots ,"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 5"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "+",
+        "both_pred": "<DEL>",
+        "ctx": "} ^ 2 + \\ldots , &"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\ldots",
+        "both_pred": "<DEL>",
+        "ctx": "^ 2 + \\ldots , & \\overline"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 5"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 5"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 5"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "^",
+        "both_pred": "<DEL>",
+        "ctx": "_ 5 } ^ 2 + \\ldots"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "2",
+        "both_pred": "<DEL>",
+        "ctx": "5 } ^ 2 + \\ldots ,"
+      },
+      {
+        "page": "v01_p005",
+        "gold": "\\psi",
+        "both_pred": "\\Psi",
+        "ctx": "expression $ ( \\psi ) $ is"
+      },
+      {
+        "page": "v01_p005",
+        "gold": "\\frac",
+        "both_pred": "<DEL>",
+        "ctx": "} ^ { \\frac { 1 }"
+      },
+      {
+        "page": "v01_p008",
+        "gold": "\\text",
+        "both_pred": "<DEL>",
+        "ctx": "- \\gamma + \\text { & ."
+      },
+      {
+        "page": "v01_p010",
+        "gold": "\\cdot",
+        "both_pred": ".",
+        "ctx": "2 \\ldots 2 \\cdot 1 . 2"
+      },
+      {
+        "page": "v01_p010",
+        "gold": "\\cdot",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots } } \\cdot \\frac { 1"
+      },
+      {
+        "page": "v01_p010",
+        "gold": "+",
+        "both_pred": "<DEL>",
+        "ctx": "db ^ 2 + \\ldots ) ^"
+      },
+      {
+        "page": "v01_p032",
+        "gold": "'",
+        "both_pred": "<DEL>",
+        "ctx": "dp } \\lambda ' + Bq \\frac"
+      },
+      {
+        "page": "v01_p032",
+        "gold": "'",
+        "both_pred": "<DEL>",
+        "ctx": "dq } \\lambda ' + Cr \\frac"
+      },
+      {
+        "page": "v01_p032",
+        "gold": "'",
+        "both_pred": ",",
+        "ctx": "dr } \\lambda ' = \\frac {"
+      },
+      {
+        "page": "v01_p032",
+        "gold": "\\lambda",
+        "both_pred": "\\mu",
+        "ctx": "{ dV } \\lambda , & \\nu"
+      }
+    ],
+    "silent_all_examples": [
+      {
+        "page": "v01_p001",
+        "gold": "\\vdots",
+        "both_pred": "<DEL>",
+        "ctx": ", \\tau \\ldots \\vdots , \\vdots ,"
+      },
+      {
+        "page": "v01_p001",
+        "gold": "\\vdots",
+        "both_pred": "<DEL>",
+        "ctx": ", \\gamma \\ldots \\vdots , \\vdots ,"
+      },
+      {
+        "page": "v01_p001",
+        "gold": ",",
+        "both_pred": "<DEL>",
+        "ctx": "\\gamma \\ldots \\vdots , \\vdots , \\vdots"
+      },
+      {
+        "page": "v01_p001",
+        "gold": "\\vdots",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots \\vdots , \\vdots , \\vdots \\end{vmatrix}"
+      },
+      {
+        "page": "v01_p001",
+        "gold": ",",
+        "both_pred": "<DEL>",
+        "ctx": "\\vdots , \\vdots , \\vdots \\end{vmatrix} ."
+      },
+      {
+        "page": "v01_p001",
+        "gold": "\\vdots",
+        "both_pred": "<DEL>",
+        "ctx": ", \\vdots , \\vdots \\end{vmatrix} . $"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "+",
+        "both_pred": "<DEL>",
+        "ctx": "} ^ 2 + \\ldots , &"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\ldots",
+        "both_pred": "<DEL>",
+        "ctx": "^ 2 + \\ldots , & \\overline"
+      },
+      {
+        "page": "v01_p002",
+        "gold": ",",
+        "both_pred": "<DEL>",
+        "ctx": "2 + \\ldots , & \\overline {"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "&",
+        "both_pred": "<DEL>",
+        "ctx": "+ \\ldots , & \\overline { _"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 1"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": ", & \\overline { _ 1 -"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 1"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": ", & \\overline { _ 1 -"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 1"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": ", & \\overline { _ 1 -"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "}",
+        "both_pred": "<DEL>",
+        "ctx": "- _ 5 } ^ 2 +"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "^",
+        "both_pred": "<DEL>",
+        "ctx": "_ 5 } ^ 2 + \\ldots"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "2",
+        "both_pred": "<DEL>",
+        "ctx": "5 } ^ 2 + \\ldots ,"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 2"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": ", & \\overline { _ 2 -"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "+",
+        "both_pred": "<DEL>",
+        "ctx": "} ^ 2 + \\ldots , &"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\ldots",
+        "both_pred": "<DEL>",
+        "ctx": "^ 2 + \\ldots , & \\overline"
+      },
+      {
+        "page": "v01_p002",
+        "gold": ",",
+        "both_pred": "<DEL>",
+        "ctx": "2 + \\ldots , & \\overline {"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "&",
+        "both_pred": "<DEL>",
+        "ctx": "+ \\ldots , & \\overline { _"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 2"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": ", & \\overline { _ 2 -"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 2"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": ", & \\overline { _ 2 -"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 2"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": ", & \\overline { _ 2 -"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "}",
+        "both_pred": "<DEL>",
+        "ctx": "- _ 5 } ^ 2 +"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "^",
+        "both_pred": "<DEL>",
+        "ctx": "_ 5 } ^ 2 + \\ldots"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "2",
+        "both_pred": "<DEL>",
+        "ctx": "5 } ^ 2 + \\ldots ,"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\overline",
+        "both_pred": "<DEL>",
+        "ctx": "\\ldots , & \\overline { _ 5"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "{",
+        "both_pred": "<DEL>",
+        "ctx": ", & \\overline { _ 5 -"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "+",
+        "both_pred": "<DEL>",
+        "ctx": "} ^ 2 + \\ldots , &"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "\\ldots",
+        "both_pred": "<DEL>",
+        "ctx": "^ 2 + \\ldots , & \\overline"
+      },
+      {
+        "page": "v01_p002",
+        "gold": ",",
+        "both_pred": "<DEL>",
+        "ctx": "2 + \\ldots , & \\overline {"
+      },
+      {
+        "page": "v01_p002",
+        "gold": "&",
+        "both_pred": "<DEL>",
+        "ctx": "+ \\ldots , & \\overline { _"
+      }
+    ]
+  }
+}

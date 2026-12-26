@@ -1,0 +1,613 @@
+{
+  "model_a": "dots_mocr_zs",
+  "model_b": "glm_ocr_0.9b_zs",
+  "n_pages": 10,
+  "all_tokens": {
+    "total_tokens": 6140,
+    "model_a_err_rate": 0.0863,
+    "model_b_err_rate": 0.1575,
+    "both_right_rate": 0.8249,
+    "disagreement_rate": 0.1463,
+    "silent_shared_err_rate": 0.0288,
+    "silent_shared_count": 177,
+    "oracle_best_of_2_err_rate": 0.0687,
+    "fraction_of_A_errors_flagged_by_B": 0.666
+  },
+  "math_tokens": {
+    "total_tokens": 2963,
+    "model_a_err_rate": 0.0945,
+    "model_b_err_rate": 0.1822,
+    "both_right_rate": 0.8056,
+    "disagreement_rate": 0.1694,
+    "silent_shared_err_rate": 0.025,
+    "silent_shared_count": 74,
+    "oracle_best_of_2_err_rate": 0.0823,
+    "fraction_of_A_errors_flagged_by_B": 0.7357
+  },
+  "per_page": [
+    {
+      "page": "v01_p001",
+      "tokens": 456,
+      "a_err": 33,
+      "b_err": 46,
+      "disagree": 41,
+      "silent_shared": 8,
+      "math_tokens": 284,
+      "math_silent_shared": 4
+    },
+    {
+      "page": "v01_p002",
+      "tokens": 928,
+      "a_err": 171,
+      "b_err": 483,
+      "disagree": 503,
+      "silent_shared": 2,
+      "math_tokens": 520,
+      "math_silent_shared": 0
+    },
+    {
+      "page": "v01_p003",
+      "tokens": 589,
+      "a_err": 5,
+      "b_err": 29,
+      "disagree": 25,
+      "silent_shared": 4,
+      "math_tokens": 296,
+      "math_silent_shared": 0
+    },
+    {
+      "page": "v01_p005",
+      "tokens": 516,
+      "a_err": 20,
+      "b_err": 20,
+      "disagree": 8,
+      "silent_shared": 16,
+      "math_tokens": 228,
+      "math_silent_shared": 8
+    },
+    {
+      "page": "v01_p008",
+      "tokens": 661,
+      "a_err": 56,
+      "b_err": 45,
+      "disagree": 54,
+      "silent_shared": 11,
+      "math_tokens": 326,
+      "math_silent_shared": 1
+    },
+    {
+      "page": "v01_p010",
+      "tokens": 760,
+      "a_err": 53,
+      "b_err": 92,
+      "disagree": 83,
+      "silent_shared": 21,
+      "math_tokens": 348,
+      "math_silent_shared": 16
+    },
+    {
+      "page": "v01_p013",
+      "tokens": 362,
+      "a_err": 41,
+      "b_err": 26,
+      "disagree": 50,
+      "silent_shared": 3,
+      "math_tokens": 166,
+      "math_silent_shared": 3
+    },
+    {
+      "page": "v01_p028",
+      "tokens": 419,
+      "a_err": 71,
+      "b_err": 89,
+      "disagree": 76,
+      "silent_shared": 33,
+      "math_tokens": 102,
+      "math_silent_shared": 30
+    },
+    {
+      "page": "v01_p032",
+      "tokens": 780,
+      "a_err": 32,
+      "b_err": 89,
+      "disagree": 58,
+      "silent_shared": 31,
+      "math_tokens": 345,
+      "math_silent_shared": 12
+    },
+    {
+      "page": "v01_p038",
+      "tokens": 669,
+      "a_err": 48,
+      "b_err": 48,
+      "disagree": 0,
+      "silent_shared": 48,
+      "math_tokens": 348,
+      "math_silent_shared": 0
+    }
+  ],
+  "silent_math_examples": [
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\tau \\gamma \\ldots \\vdots & \\vdots &"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\ldots \\vdots & \\vdots & \\vdots \\end{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "& \\vdots & \\vdots \\end{vmatrix} = \\begin{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ", \\gamma \\ldots \\vdots , \\vdots ,"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "0",
+      "both_pred": "<DEL>",
+      "ctx": "2 . $$ 0 . 55 em"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "55",
+      "both_pred": "<DEL>",
+      "ctx": "$$ 0 . 55 em ] ON"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "0",
+      "both_pred": "<DEL>",
+      "ctx": "EXPRESSION . $$ 0 . 9 em"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "9",
+      "both_pred": "<DEL>",
+      "ctx": "$$ 0 . 9 em ] \\itshape"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "\\itshape",
+      "both_pred": "<DEL>",
+      "ctx": "9 em ] \\itshape [ From the"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "\\mathop",
+      "both_pred": "<DEL>",
+      "ctx": "The series $$ \\mathop { } \\limits"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "\\limits",
+      "both_pred": "<DEL>",
+      "ctx": "\\mathop { } \\limits _ { 0"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "^ { \\frac 12 } } ,"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "25",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "$$ 0 . 25 em ] &"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "+",
+      "both_pred": "<DEL>",
+      "ctx": "\\beta ^ 2 + \\ldots = 1"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "( + \\frac 12 ) \\Gamma ("
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "( + \\frac 12 ) \\ldots }"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "\\ldots + \\frac 12 + 1 )"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "12 ( \\frac 12 + 1 )"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "\\ldots ( \\frac 12 + + \\ldots"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "\\Gamma ( \\frac 12 ) : $$"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "\\frac",
+      "both_pred": "<DEL>",
+      "ctx": "} \\Gamma ( \\frac 12 ) \\frac"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "<DEL>",
+      "ctx": "\\Gamma ( \\frac 12 ) \\frac {"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "12 ( \\frac 12 + 1 )"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "\\ldots ( \\frac 12 + + \\ldots"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "\\Gamma ( \\frac 12 ) \\cdot \\frac"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "\\ldots \\cdot \\frac 12 ( \\frac 12"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "12 ( \\frac 12 + 1 )"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "\\ldots ( \\frac 12 + ) }"
+    },
+    {
+      "page": "v01_p010",
+      "gold": "+",
+      "both_pred": "<DEL>",
+      "ctx": "db ^ 2 + \\ldots ) ^"
+    },
+    {
+      "page": "v01_p013",
+      "gold": "\\bfseries",
+      "both_pred": "<DEL>",
+      "ctx": "\\bfseries 3 . \\bfseries"
+    },
+    {
+      "page": "v01_p013",
+      "gold": "\\bfseries",
+      "both_pred": "<DEL>",
+      "ctx": "\\bfseries 3 . \\bfseries ON CERTAIN DEFINITE"
+    },
+    {
+      "page": "v01_p013",
+      "gold": "1",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "+ ( _ 1 ^ 2 -"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "; $ Ax _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ Ax _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": ", $ Ay _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ Ay _ 1 $ , $"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": ", $ Az _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": "$ Az _ 1 $ , be"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "$ , $ _ 1 $ ,"
+    },
+    {
+      "page": "v01_p028",
+      "gold": "1",
+      "both_pred": "<DEL>",
+      "ctx": ", $ _ 1 $ , $"
+    }
+  ],
+  "silent_all_examples": [
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\tau \\gamma \\ldots \\vdots & \\vdots &"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "&",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\gamma \\ldots \\vdots & \\vdots & \\vdots"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\ldots \\vdots & \\vdots & \\vdots \\end{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "&",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\vdots & \\vdots & \\vdots \\end{vmatrix} ="
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "& \\vdots & \\vdots \\end{vmatrix} = \\begin{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ", \\gamma \\ldots \\vdots , \\vdots ,"
+    },
+    {
+      "page": "v01_p001",
+      "gold": ".",
+      "both_pred": "$$",
+      "ctx": ", \\vdots \\end{vmatrix} . $ }"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "}",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\end{vmatrix} . $ }"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "}",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\end{vmatrix} . $ } Putting the $"
+    },
+    {
+      "page": "v01_p002",
+      "gold": ".",
+      "both_pred": ",",
+      "ctx": "\\end{vmatrix} = 0 . $$"
+    },
+    {
+      "page": "v01_p003",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "\\alpha \\beta \\gamma & = 0 ,"
+    },
+    {
+      "page": "v01_p003",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "\\alpha \\beta \\gamma & = 0 ,"
+    },
+    {
+      "page": "v01_p003",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "\\alpha \\beta \\gamma & = 0 ,"
+    },
+    {
+      "page": "v01_p003",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "\\alpha \\beta \\gamma & = 0 ;"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "0",
+      "both_pred": "<DEL>",
+      "ctx": "2 . $$ 0 . 55 em"
+    },
+    {
+      "page": "v01_p005",
+      "gold": ".",
+      "both_pred": "<DEL>",
+      "ctx": ". $$ 0 . 55 em ]"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "55",
+      "both_pred": "<DEL>",
+      "ctx": "$$ 0 . 55 em ] ON"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "em",
+      "both_pred": "<DEL>",
+      "ctx": "0 . 55 em ] ON THE"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "]",
+      "both_pred": "<DEL>",
+      "ctx": ". 55 em ] ON THE PROPERTIES"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "0",
+      "both_pred": "<DEL>",
+      "ctx": "EXPRESSION . $$ 0 . 9 em"
+    },
+    {
+      "page": "v01_p005",
+      "gold": ".",
+      "both_pred": "<DEL>",
+      "ctx": ". $$ 0 . 9 em ]"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "9",
+      "both_pred": "<DEL>",
+      "ctx": "$$ 0 . 9 em ] \\itshape"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "em",
+      "both_pred": "<DEL>",
+      "ctx": "0 . 9 em ] \\itshape ["
+    },
+    {
+      "page": "v01_p005",
+      "gold": "]",
+      "both_pred": "<DEL>",
+      "ctx": ". 9 em ] \\itshape [ From"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "\\itshape",
+      "both_pred": "<DEL>",
+      "ctx": "9 em ] \\itshape [ From the"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "\\mathop",
+      "both_pred": "<DEL>",
+      "ctx": "The series $$ \\mathop { } \\limits"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "{",
+      "both_pred": "<DEL>",
+      "ctx": "series $$ \\mathop { } \\limits _"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "}",
+      "both_pred": "<DEL>",
+      "ctx": "$$ \\mathop { } \\limits _ {"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "\\limits",
+      "both_pred": "<DEL>",
+      "ctx": "\\mathop { } \\limits _ { 0"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "12",
+      "both_pred": "{ 1 } 2",
+      "ctx": "^ { \\frac 12 } } ,"
+    },
+    {
+      "page": "v01_p008",
+      "gold": ",",
+      "both_pred": "<DEL>",
+      "ctx": "2 \\ldots } , $$ multiplied by"
+    },
+    {
+      "page": "v01_p008",
+      "gold": ".",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "} $$ 0 . 25 em ]"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "25",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "$$ 0 . 25 em ] &"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "em",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "0 . 25 em ] & -"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "]",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ". 25 em ] & - \\frac"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "25 em ] & - \\frac {"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "that $$ $$ & \\frac { 1"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "} { $$ & ( + +"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "- 1 ) & - \\frac {"
+    },
+    {
+      "page": "v01_p008",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "- 2 ) & + \\frac {"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Never commit large model weights, raw scans, datasets, or local environments into git.
+# Model adapter weights (.safetensors) are distributed via GitHub Releases with SHA-256 checksums.
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.npz
+*.zip
+*.tar
+*.gz
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.jp2
+*.tif
+*.tiff
+*.djvu
+*.part
+__pycache__/
+*.pyc
+.venv*/
+hf_models/
+data/
+_release_staging/
+.DS_Store
+Thumbs.db

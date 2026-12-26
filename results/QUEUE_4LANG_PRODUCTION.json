@@ -1,0 +1,592 @@
+[
+  {
+    "name": "Cauchy_S1_V02_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugust102caucrich\\oeuvresdaugust102caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V02\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S1_V03_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugust103caucrich\\oeuvresdaugust103caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V03\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S1_V04_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti104caucrich\\oeuvresdaugusti104caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V04\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S1_V05_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti105caucrich\\oeuvresdaugusti105caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V05\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S1_V06_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti106caucrich\\oeuvresdaugusti106caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V06\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S1_V07_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti107caucrich\\oeuvresdaugusti107caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V07\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S1_V08_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti108caucrich\\oeuvresdaugusti108caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V08\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S1_V09_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugus109caucrich\\oeuvresdaugus109caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V09\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S1_V10_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti110caucrich\\oeuvresdaugusti110caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V10\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S1_V11_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti111caucrich\\oeuvresdaugusti111caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V11\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S1_V12_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti112caucrich\\oeuvresdaugusti112caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S1_V12\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Sylvester_V02_360dpi_dots_i3a_2bands",
+    "source": "F:\\editions_scans\\sylvester\\collectedmathema0002sylv_color_360dpi.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Sylvester\\V02_360dpi\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "en"
+  },
+  {
+    "name": "Mobius_V01_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Mobius_Werke\\e-rara_IIIF_5522926",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Mobius_Werke\\V01\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "de"
+  },
+  {
+    "name": "Mobius_V02_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Mobius_Werke\\e-rara_IIIF_5523592",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Mobius_Werke\\V02\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "de"
+  },
+  {
+    "name": "Mobius_V03_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Mobius_Werke\\e-rara_IIIF_5524320",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Mobius_Werke\\V03\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "de"
+  },
+  {
+    "name": "Mobius_V04_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Mobius_Werke\\e-rara_IIIF_5524916",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Mobius_Werke\\V04\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "de"
+  },
+  {
+    "name": "Steiner_V02_erara_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Steiner_Werke\\e-rara_IIIF_21669078",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Steiner_Werke\\V02\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "de"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti01caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti01caucrich\\oeuvresdaugusti01caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti01caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti202caurich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti202caurich\\oeuvresdaugusti202caurich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti202caurich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti203caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti203caucrich\\oeuvresdaugusti203caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti203caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti204caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti204caucrich\\oeuvresdaugusti204caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti204caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti205caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti205caucrich\\oeuvresdaugusti205caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti205caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti206caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti206caucrich\\oeuvresdaugusti206caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti206caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti207caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti207caucrich\\oeuvresdaugusti207caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti207caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti208caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti208caucrich\\oeuvresdaugusti208caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti208caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti209caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti209caucrich\\oeuvresdaugusti209caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti209caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti210caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti210caucrich\\oeuvresdaugusti210caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti210caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti211caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti211caucrich\\oeuvresdaugusti211caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti211caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti212caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti212caucrich\\oeuvresdaugusti212caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti212caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti213caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti213caucrich\\oeuvresdaugusti213caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti213caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Cauchy_S2_oeuvresdaugusti214caucrich_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Cauchy_Oeuvres\\oeuvresdaugusti214caucrich\\oeuvresdaugusti214caucrich_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Cauchy_Oeuvres\\S2_oeuvresdaugusti214caucrich\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V01_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies01lagruoft\\oeuvrespublies01lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V01\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V02_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies02lagruoft\\oeuvrespublies02lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V02\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V03_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies03lagruoft\\oeuvrespublies03lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V03\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V04_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies04lagruoft\\oeuvrespublies04lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V04\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V05_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies05lagruoft\\oeuvrespublies05lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V05\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V06_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies06lagruoft\\oeuvrespublies06lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V06\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V07_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies07lagruoft\\oeuvrespublies07lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V07\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V08_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies08lagruoft\\oeuvrespublies08lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V08\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V09_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies09lagruoft\\oeuvrespublies09lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V09\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V10_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies10lagruoft\\oeuvrespublies10lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V10\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V11_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies11lagruoft\\oeuvrespublies11lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V11\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V12_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies12lagruoft\\oeuvrespublies12lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V12\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V13_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies13lagruoft\\oeuvrespublies13lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V13\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Lagrange_V14_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Lagrange_Oeuvres\\oeuvrespublies14lagruoft\\oeuvrespublies14lagruoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Lagrange_Oeuvres\\V14\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V01_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte01lapluoft\\oeuvrescomplte01lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V01\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V02_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte02lapluoft\\oeuvrescomplte02lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V02\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V03_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte03lapluoft\\oeuvrescomplte03lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V03\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V04_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte04lapluoft\\oeuvrescomplte04lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V04\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V05_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte05lapluoft\\oeuvrescomplte05lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V05\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V06_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte06lapluoft\\oeuvrescomplte06lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V06\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V07_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte07lapluoft\\oeuvrescomplte07lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V07\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V08_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte08lapluoft\\oeuvrescomplte08lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V08\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V09_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte09lapluoft\\oeuvrescomplte09lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V09\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V10_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\Laplace_Tome10_Lillonum_RGB_467p.pdf",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V10\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V11_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte11lapluoft\\oeuvrescomplte11lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V11\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V12_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte12lapluoft\\oeuvrescomplte12lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V12\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V13_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte13lapluoft\\oeuvrescomplte13lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V13\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  },
+  {
+    "name": "Laplace_V14_dots_i3a_2bands",
+    "source": "C:\\Users\\Floris\\Documents_bulk\\high_dpi_multicopy_scans\\Laplace_Oeuvres\\oeuvrescomplte14lapluoft\\oeuvrescomplte14lapluoft_jp2.zip",
+    "out_dir": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\results\\corpus_ocr\\Laplace_Oeuvres\\V14\\dots_i3a_2bands",
+    "model_kind": "dots",
+    "adapter": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\runs\\expI3a_dots_4lang_lora\\best",
+    "mode": "2bands",
+    "max_side": 1600,
+    "lang": "fr"
+  }
+]

@@ -1,0 +1,920 @@
+{
+  "brace_balanced_audits": {
+    "dots_i3a_1x": {
+      "min_ratio": [
+        "M7_p126",
+        318,
+        542,
+        0.5867158671586716
+      ],
+      "max_ratio": [
+        "B2_p232",
+        518,
+        513,
+        1.0097465886939572
+      ],
+      "outliers": [
+        [
+          "M7_p126",
+          318,
+          542,
+          0.587
+        ],
+        [
+          "B2_p485",
+          471,
+          589,
+          0.8
+        ]
+      ],
+      "sperr_exact": "6/7",
+      "sperr_fps": 5,
+      "sperr_details": {
+        "M2_p051": {
+          "gold": [],
+          "pred": [
+            "die Zerlegung von \\(u_{11}\\) dar, dergestalt, daß \\(u_1'\\) Linearform der \\(v'\\), \\(u_1''\\) Linearform der \\(v''\\) wird. Aus \\(u_1' \\cdot u_1'' \\cdot u_{22} = u_{11} \\cdot u_{22} = u_{12} \\cdot u_{21}\\) folgt, daß von den beiden Linearformen \\(u_1'\\), \\(u_1''\\) die eine in \\(u_{12}\\), die andere in \\(u_{21}\\) aufgehen muß. Es sind also zwei Fälle möglich:"
+          ],
+          "exact_hits": 0,
+          "fps": 1
+        },
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "daß \\(\\lim_{t=0} \\frac{\\psi(t)-\\psi(0)}{t}\\) existiert und gleich \\(\\int dm\\left(\\left(\\frac{\\partial \\frac{1}{r_2}}{\\partial t}\\right)_{t=0}-\\left(\\frac{\\partial \\frac{1}{r_1}}{\\partial t}\\right)_{t=0}\\right)\\) ist, vorausgesetzt, daß \\(P_1\\) und \\(P_2\\) nicht auf \\(F_0\\) liegen. Ferner können wir uns auf die Betrachtung nur \\Sperr{eines} nicht in \\(F_0\\) gelegenen Punktes \\(P\\) beschränken und haben dann den Nachweis zu führen, daß der Ausdruck",
+            "für \\(t\\neq 0\\) als endlicher Wert existiert und für \\(\\lim t=0\\) den limes \\(\\int \\left(\\frac{\\partial \\frac{1}{r(t)}}{\\partial t}\\right)_{t=0}\\,dm\\) hat. Dabei bedeutet \\(r(t)\\) den Abstand des Punktes \\(P\\) von dem Element \\(dm_t\\) der Fläche \\(F_t\\), welches dem Element \\(dm\\) der Fläche \\(F_0\\) entspricht. Ist dieser Nachweis geführt, so brauchen wir ihn nur auf die Punkte \\(P_1\\) und \\(P_2\\) anzuwenden, um das gewünschte Resultat zu haben. Nun ist aber, wenn \\(a,b,c\\) die Koordinaten von \\(P\\), \\(x,y,z\\) die Koordinaten von \\(dm\\), \\(x_t,y_t,z_t\\) die Koordinaten von \\(dm_t\\) sind, unter Berücksichtigung von (2.)",
+            "ferner nach dem \\emph{Taylorschen} Satze",
+            "wo \\(A\\), \\(B\\), \\(I'\\) stetige Funktionen von \\(t\\) sind und für \\(t=0\\)"
+          ],
+          "exact_hits": 2,
+          "fps": 4
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 3,
+          "fps": 0
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [
+            "endlichen"
+          ],
+          "exact_hits": 1,
+          "fps": 0
+        }
+      }
+    },
+    "dots_i3a_2bands": {
+      "min_ratio": [
+        "B2_p417",
+        373,
+        375,
+        0.9946666666666667
+      ],
+      "max_ratio": [
+        "B2_p485",
+        682,
+        589,
+        1.1578947368421053
+      ],
+      "outliers": [],
+      "sperr_exact": "5/7",
+      "sperr_fps": 1,
+      "sperr_details": {
+        "M2_p051": {
+          "gold": [],
+          "pred": [
+            "die Zerlegung von \\(u_{11}\\) dar, dergestalt, daß \\(u_1'\\) Linearform der \\(v'\\), \\(u_1''\\) Linearform der \\(v''\\) wird. Aus \\(u_1' \\cdot u_1'' \\cdot u_{22} = u_{11} \\cdot u_{22} = u_{12} \\cdot u_{21}\\) folgt, daß von den beiden Linearformen \\(u_1'\\), \\(u_1''\\) die eine in \\(u_{12}\\), die andere in \\(u_{21}\\) aufgehen muß. Es sind also zwei Fälle möglich:"
+          ],
+          "exact_hits": 0,
+          "fps": 1
+        },
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen"
+          ],
+          "exact_hits": 2,
+          "fps": 0
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 3,
+          "fps": 0
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [],
+          "exact_hits": 0,
+          "fps": 0
+        }
+      }
+    },
+    "chandra_i3b_1x_4bit": {
+      "min_ratio": [
+        "B2_p485",
+        473,
+        589,
+        0.8030560271646859
+      ],
+      "max_ratio": [
+        "M3_p313",
+        615,
+        612,
+        1.0049019607843137
+      ],
+      "outliers": [
+        [
+          "B2_p485",
+          473,
+          589,
+          0.803
+        ]
+      ],
+      "sperr_exact": "3/7",
+      "sperr_fps": 4,
+      "sperr_details": {
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen",
+            "unendlich",
+            "eines"
+          ],
+          "exact_hits": 1,
+          "fps": 2
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "S. Kantor",
+            "J. Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 1,
+          "fps": 2
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [
+            "endlichen"
+          ],
+          "exact_hits": 1,
+          "fps": 0
+        }
+      }
+    },
+    "chandra_i3b_2bands_4bit": {
+      "min_ratio": [
+        "B2_p573",
+        333,
+        356,
+        0.9353932584269663
+      ],
+      "max_ratio": [
+        "B2_p004",
+        571,
+        391,
+        1.4603580562659846
+      ],
+      "outliers": [
+        [
+          "B2_p004",
+          571,
+          391,
+          1.46
+        ]
+      ],
+      "sperr_exact": "4/7",
+      "sperr_fps": 4,
+      "sperr_details": {
+        "M3_p312": {
+          "gold": [
+            "endlichen Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "pred": [
+            "endlichen",
+            "Flächenbelegung",
+            "unendlich ausgedehnte Flächen",
+            "eines"
+          ],
+          "exact_hits": 2,
+          "fps": 2
+        },
+        "M2_p052": {
+          "gold": [
+            "Kantor",
+            "Schur",
+            "Frobenius"
+          ],
+          "pred": [
+            "S. Kantor",
+            "J. Schur",
+            "Frobenius"
+          ],
+          "exact_hits": 1,
+          "fps": 2
+        },
+        "M3_p313": {
+          "gold": [
+            "endlichen"
+          ],
+          "pred": [
+            "endlichen"
+          ],
+          "exact_hits": 1,
+          "fps": 0
+        }
+      }
+    }
+  },
+  "witness_a_eval": {
+    "helium_low_1_P1": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 33,
+        "flags_per_pg": 1.83,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.5
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 45,
+        "flags_per_pg": 2.5,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.5
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 48,
+        "flags_per_pg": 2.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.625
+      },
+      "chandra_i3b_1x (4lang)": {
+        "flags_total": 51,
+        "flags_per_pg": 2.83,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.625
+      },
+      "chandra_i3b_2bands (4lang)": {
+        "flags_total": 41,
+        "flags_per_pg": 2.28,
+        "b2_p004_flags": 2,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.5
+      },
+      "1/2-union: i3a_2b+i3b_2b": {
+        "flags_total": 61,
+        "flags_per_pg": 3.39,
+        "b2_p004_flags": 3,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.75
+      },
+      "2/2-agr: i3a_2b+i3b_2b": {
+        "flags_total": 14,
+        "flags_per_pg": 0.78,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 3,
+        "gold_err_recall": 0.375
+      },
+      "1/2-union: i3a_2b+i3b_1x": {
+        "flags_total": 84,
+        "flags_per_pg": 4.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 7,
+        "gold_err_recall": 0.875
+      },
+      "1/2-union: i1_2b+i2_2b (3l)": {
+        "flags_total": 66,
+        "flags_per_pg": 3.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 8,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.625
+      }
+    },
+    "hydrogen_low_2_P1": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 38,
+        "flags_per_pg": 2.11,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.6923
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 50,
+        "flags_per_pg": 2.78,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.6923
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 53,
+        "flags_per_pg": 2.94,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 10,
+        "gold_err_recall": 0.7692
+      },
+      "chandra_i3b_1x (4lang)": {
+        "flags_total": 54,
+        "flags_per_pg": 3.0,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.6923
+      },
+      "chandra_i3b_2bands (4lang)": {
+        "flags_total": 44,
+        "flags_per_pg": 2.44,
+        "b2_p004_flags": 2,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 8,
+        "gold_err_recall": 0.6154
+      },
+      "1/2-union: i3a_2b+i3b_2b": {
+        "flags_total": 65,
+        "flags_per_pg": 3.61,
+        "b2_p004_flags": 3,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 10,
+        "gold_err_recall": 0.7692
+      },
+      "2/2-agr: i3a_2b+i3b_2b": {
+        "flags_total": 18,
+        "flags_per_pg": 1.0,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 8,
+        "gold_err_recall": 0.6154
+      },
+      "1/2-union: i3a_2b+i3b_1x": {
+        "flags_total": 88,
+        "flags_per_pg": 4.89,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 11,
+        "gold_err_recall": 0.8462
+      },
+      "1/2-union: i1_2b+i2_2b (3l)": {
+        "flags_total": 70,
+        "flags_per_pg": 3.89,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 13,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.6923
+      }
+    },
+    "neon_low_1_P1": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 39,
+        "flags_per_pg": 2.17,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 8,
+        "gold_err_recall": 0.8
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 45,
+        "flags_per_pg": 2.5,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.5
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 46,
+        "flags_per_pg": 2.56,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.4
+      },
+      "chandra_i3b_1x (4lang)": {
+        "flags_total": 49,
+        "flags_per_pg": 2.72,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.5
+      },
+      "chandra_i3b_2bands (4lang)": {
+        "flags_total": 37,
+        "flags_per_pg": 2.06,
+        "b2_p004_flags": 2,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 2,
+        "gold_err_recall": 0.2
+      },
+      "1/2-union: i3a_2b+i3b_2b": {
+        "flags_total": 58,
+        "flags_per_pg": 3.22,
+        "b2_p004_flags": 3,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.4
+      },
+      "2/2-agr: i3a_2b+i3b_2b": {
+        "flags_total": 11,
+        "flags_per_pg": 0.61,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 2,
+        "gold_err_recall": 0.2
+      },
+      "1/2-union: i3a_2b+i3b_1x": {
+        "flags_total": 82,
+        "flags_per_pg": 4.56,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.6
+      },
+      "1/2-union: i1_2b+i2_2b (3l)": {
+        "flags_total": 67,
+        "flags_per_pg": 3.72,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 10,
+        "gold_errs_caught": 7,
+        "gold_err_recall": 0.7
+      }
+    },
+    "neon_low_2_P1": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 40,
+        "flags_per_pg": 2.22,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.8182
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 46,
+        "flags_per_pg": 2.56,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.5455
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 47,
+        "flags_per_pg": 2.61,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.5455
+      },
+      "chandra_i3b_1x (4lang)": {
+        "flags_total": 48,
+        "flags_per_pg": 2.67,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.4545
+      },
+      "chandra_i3b_2bands (4lang)": {
+        "flags_total": 40,
+        "flags_per_pg": 2.22,
+        "b2_p004_flags": 2,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.4545
+      },
+      "1/2-union: i3a_2b+i3b_2b": {
+        "flags_total": 60,
+        "flags_per_pg": 3.33,
+        "b2_p004_flags": 3,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.5455
+      },
+      "2/2-agr: i3a_2b+i3b_2b": {
+        "flags_total": 13,
+        "flags_per_pg": 0.72,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.4545
+      },
+      "1/2-union: i3a_2b+i3b_1x": {
+        "flags_total": 82,
+        "flags_per_pg": 4.56,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 7,
+        "gold_err_recall": 0.6364
+      },
+      "1/2-union: i1_2b+i2_2b (3l)": {
+        "flags_total": 69,
+        "flags_per_pg": 3.83,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 11,
+        "gold_errs_caught": 8,
+        "gold_err_recall": 0.7273
+      }
+    },
+    "carbon_low_2": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 37,
+        "flags_per_pg": 2.06,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.8571
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 47,
+        "flags_per_pg": 2.61,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.7143
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 48,
+        "flags_per_pg": 2.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.7143
+      },
+      "chandra_i3b_1x (4lang)": {
+        "flags_total": 51,
+        "flags_per_pg": 2.83,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.7143
+      },
+      "chandra_i3b_2bands (4lang)": {
+        "flags_total": 41,
+        "flags_per_pg": 2.28,
+        "b2_p004_flags": 2,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.5714
+      },
+      "1/2-union: i3a_2b+i3b_2b": {
+        "flags_total": 61,
+        "flags_per_pg": 3.39,
+        "b2_p004_flags": 3,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.7143
+      },
+      "2/2-agr: i3a_2b+i3b_2b": {
+        "flags_total": 14,
+        "flags_per_pg": 0.78,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 4,
+        "gold_err_recall": 0.5714
+      },
+      "1/2-union: i3a_2b+i3b_1x": {
+        "flags_total": 84,
+        "flags_per_pg": 4.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 6,
+        "gold_err_recall": 0.8571
+      },
+      "1/2-union: i1_2b+i2_2b (3l)": {
+        "flags_total": 67,
+        "flags_per_pg": 3.72,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 7,
+        "gold_errs_caught": 5,
+        "gold_err_recall": 0.7143
+      }
+    },
+    "claude_opus_low_1": {
+      "REF_HAIKU (paid 2p)": {
+        "flags_total": 46,
+        "flags_per_pg": 2.56,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 14,
+        "gold_err_recall": 1.0
+      },
+      "dots_i1_2bands (3lang)": {
+        "flags_total": 50,
+        "flags_per_pg": 2.78,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 10,
+        "gold_err_recall": 0.7143
+      },
+      "dots_i3a_2bands (4lang)": {
+        "flags_total": 51,
+        "flags_per_pg": 2.83,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 10,
+        "gold_err_recall": 0.7143
+      },
+      "chandra_i3b_1x (4lang)": {
+        "flags_total": 53,
+        "flags_per_pg": 2.94,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 10,
+        "gold_err_recall": 0.7143
+      },
+      "chandra_i3b_2bands (4lang)": {
+        "flags_total": 45,
+        "flags_per_pg": 2.5,
+        "b2_p004_flags": 2,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 9,
+        "gold_err_recall": 0.6429
+      },
+      "1/2-union: i3a_2b+i3b_2b": {
+        "flags_total": 64,
+        "flags_per_pg": 3.56,
+        "b2_p004_flags": 3,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 10,
+        "gold_err_recall": 0.7143
+      },
+      "2/2-agr: i3a_2b+i3b_2b": {
+        "flags_total": 17,
+        "flags_per_pg": 0.94,
+        "b2_p004_flags": 0,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 8,
+        "gold_err_recall": 0.5714
+      },
+      "1/2-union: i3a_2b+i3b_1x": {
+        "flags_total": 86,
+        "flags_per_pg": 4.78,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 11,
+        "gold_err_recall": 0.7857
+      },
+      "1/2-union: i1_2b+i2_2b (3l)": {
+        "flags_total": 66,
+        "flags_per_pg": 3.67,
+        "b2_p004_flags": 1,
+        "gold_errs_total": 14,
+        "gold_errs_caught": 12,
+        "gold_err_recall": 0.8571
+      }
+    }
+  },
+  "aggregate_6_baselines": {
+    "REF_HAIKU (paid 2p)": {
+      "avg_flags_per_pg": 2.16,
+      "caught": 50,
+      "total": 63,
+      "recall": 0.7937
+    },
+    "dots_i1_2bands (3lang)": {
+      "avg_flags_per_pg": 2.62,
+      "caught": 39,
+      "total": 63,
+      "recall": 0.619
+    },
+    "dots_i3a_2bands (4lang)": {
+      "avg_flags_per_pg": 2.71,
+      "caught": 40,
+      "total": 63,
+      "recall": 0.6349
+    },
+    "chandra_i3b_1x (4lang)": {
+      "avg_flags_per_pg": 2.83,
+      "caught": 39,
+      "total": 63,
+      "recall": 0.619
+    },
+    "chandra_i3b_2bands (4lang)": {
+      "avg_flags_per_pg": 2.3,
+      "caught": 32,
+      "total": 63,
+      "recall": 0.5079
+    },
+    "1/2-union: i3a_2b+i3b_2b": {
+      "avg_flags_per_pg": 3.42,
+      "caught": 41,
+      "total": 63,
+      "recall": 0.6508
+    },
+    "2/2-agr: i3a_2b+i3b_2b": {
+      "avg_flags_per_pg": 0.81,
+      "caught": 30,
+      "total": 63,
+      "recall": 0.4762
+    },
+    "1/2-union: i3a_2b+i3b_1x": {
+      "avg_flags_per_pg": 4.69,
+      "caught": 48,
+      "total": 63,
+      "recall": 0.7619
+    },
+    "1/2-union: i1_2b+i2_2b (3l)": {
+      "avg_flags_per_pg": 3.75,
+      "caught": 46,
+      "total": 63,
+      "recall": 0.7302
+    }
+  },
+  "val_hecke20": {
+    "dots_i3a": {
+      "total": 43,
+      "avg": 2.15,
+      "zero_diff": 9,
+      "le1": 14
+    },
+    "chandra_i3b": {
+      "total": 19,
+      "avg": 0.95,
+      "zero_diff": 12,
+      "le1": 16
+    }
+  },
+  "val_abel30": {
+    "dots_i3a": {
+      "total": 64,
+      "avg": 2.13,
+      "zero_diff": 16
+    },
+    "chandra_i3b": {
+      "total": 61,
+      "avg": 2.03,
+      "zero_diff": 15
+    }
+  },
+  "cauchy_p25_45_2arch": {
+    "before_3lang_total": 101,
+    "before_3lang_per_pg": 4.81,
+    "before_3lang_zero_diff": 1,
+    "after_4lang_total": 98,
+    "after_4lang_per_pg": 4.67,
+    "after_4lang_zero_diff": 0,
+    "delta_pct": -3.0,
+    "per_page": [
+      {
+        "page": 25,
+        "diffs_3lang_i1_vs_i2": 3,
+        "diffs_4lang_i3a_vs_i3b": 1
+      },
+      {
+        "page": 26,
+        "diffs_3lang_i1_vs_i2": 16,
+        "diffs_4lang_i3a_vs_i3b": 22
+      },
+      {
+        "page": 27,
+        "diffs_3lang_i1_vs_i2": 11,
+        "diffs_4lang_i3a_vs_i3b": 5
+      },
+      {
+        "page": 28,
+        "diffs_3lang_i1_vs_i2": 7,
+        "diffs_4lang_i3a_vs_i3b": 8
+      },
+      {
+        "page": 29,
+        "diffs_3lang_i1_vs_i2": 2,
+        "diffs_4lang_i3a_vs_i3b": 5
+      },
+      {
+        "page": 30,
+        "diffs_3lang_i1_vs_i2": 10,
+        "diffs_4lang_i3a_vs_i3b": 9
+      },
+      {
+        "page": 31,
+        "diffs_3lang_i1_vs_i2": 1,
+        "diffs_4lang_i3a_vs_i3b": 1
+      },
+      {
+        "page": 32,
+        "diffs_3lang_i1_vs_i2": 3,
+        "diffs_4lang_i3a_vs_i3b": 2
+      },
+      {
+        "page": 33,
+        "diffs_3lang_i1_vs_i2": 1,
+        "diffs_4lang_i3a_vs_i3b": 3
+      },
+      {
+        "page": 34,
+        "diffs_3lang_i1_vs_i2": 5,
+        "diffs_4lang_i3a_vs_i3b": 2
+      },
+      {
+        "page": 35,
+        "diffs_3lang_i1_vs_i2": 2,
+        "diffs_4lang_i3a_vs_i3b": 2
+      },
+      {
+        "page": 36,
+        "diffs_3lang_i1_vs_i2": 2,
+        "diffs_4lang_i3a_vs_i3b": 3
+      },
+      {
+        "page": 37,
+        "diffs_3lang_i1_vs_i2": 5,
+        "diffs_4lang_i3a_vs_i3b": 3
+      },
+      {
+        "page": 38,
+        "diffs_3lang_i1_vs_i2": 0,
+        "diffs_4lang_i3a_vs_i3b": 2
+      },
+      {
+        "page": 39,
+        "diffs_3lang_i1_vs_i2": 6,
+        "diffs_4lang_i3a_vs_i3b": 4
+      },
+      {
+        "page": 40,
+        "diffs_3lang_i1_vs_i2": 1,
+        "diffs_4lang_i3a_vs_i3b": 3
+      },
+      {
+        "page": 41,
+        "diffs_3lang_i1_vs_i2": 5,
+        "diffs_4lang_i3a_vs_i3b": 3
+      },
+      {
+        "page": 42,
+        "diffs_3lang_i1_vs_i2": 6,
+        "diffs_4lang_i3a_vs_i3b": 4
+      },
+      {
+        "page": 43,
+        "diffs_3lang_i1_vs_i2": 5,
+        "diffs_4lang_i3a_vs_i3b": 5
+      },
+      {
+        "page": 44,
+        "diffs_3lang_i1_vs_i2": 3,
+        "diffs_4lang_i3a_vs_i3b": 5
+      },
+      {
+        "page": 45,
+        "diffs_3lang_i1_vs_i2": 7,
+        "diffs_4lang_i3a_vs_i3b": 6
+      }
+    ]
+  }
+}

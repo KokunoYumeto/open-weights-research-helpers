@@ -1,0 +1,613 @@
+{
+  "model_a": "dots_mocr_zs",
+  "model_b": "texocr_rl_zs",
+  "n_pages": 10,
+  "all_tokens": {
+    "total_tokens": 6140,
+    "model_a_err_rate": 0.0863,
+    "model_b_err_rate": 0.1796,
+    "both_right_rate": 0.7914,
+    "disagreement_rate": 0.1772,
+    "silent_shared_err_rate": 0.0314,
+    "silent_shared_count": 193,
+    "oracle_best_of_2_err_rate": 0.0573,
+    "fraction_of_A_errors_flagged_by_B": 0.6358
+  },
+  "math_tokens": {
+    "total_tokens": 2963,
+    "model_a_err_rate": 0.0945,
+    "model_b_err_rate": 0.2133,
+    "both_right_rate": 0.7594,
+    "disagreement_rate": 0.2092,
+    "silent_shared_err_rate": 0.0314,
+    "silent_shared_count": 93,
+    "oracle_best_of_2_err_rate": 0.0672,
+    "fraction_of_A_errors_flagged_by_B": 0.6679
+  },
+  "per_page": [
+    {
+      "page": "v01_p001",
+      "tokens": 456,
+      "a_err": 33,
+      "b_err": 161,
+      "disagree": 153,
+      "silent_shared": 12,
+      "math_tokens": 284,
+      "math_silent_shared": 7
+    },
+    {
+      "page": "v01_p002",
+      "tokens": 928,
+      "a_err": 171,
+      "b_err": 251,
+      "disagree": 307,
+      "silent_shared": 49,
+      "math_tokens": 520,
+      "math_silent_shared": 32
+    },
+    {
+      "page": "v01_p003",
+      "tokens": 589,
+      "a_err": 5,
+      "b_err": 147,
+      "disagree": 143,
+      "silent_shared": 4,
+      "math_tokens": 296,
+      "math_silent_shared": 0
+    },
+    {
+      "page": "v01_p005",
+      "tokens": 516,
+      "a_err": 20,
+      "b_err": 45,
+      "disagree": 44,
+      "silent_shared": 4,
+      "math_tokens": 228,
+      "math_silent_shared": 4
+    },
+    {
+      "page": "v01_p008",
+      "tokens": 661,
+      "a_err": 56,
+      "b_err": 60,
+      "disagree": 61,
+      "silent_shared": 15,
+      "math_tokens": 326,
+      "math_silent_shared": 2
+    },
+    {
+      "page": "v01_p010",
+      "tokens": 760,
+      "a_err": 53,
+      "b_err": 91,
+      "disagree": 85,
+      "silent_shared": 25,
+      "math_tokens": 348,
+      "math_silent_shared": 20
+    },
+    {
+      "page": "v01_p013",
+      "tokens": 362,
+      "a_err": 41,
+      "b_err": 53,
+      "disagree": 40,
+      "silent_shared": 16,
+      "math_tokens": 166,
+      "math_silent_shared": 9
+    },
+    {
+      "page": "v01_p028",
+      "tokens": 419,
+      "a_err": 71,
+      "b_err": 60,
+      "disagree": 75,
+      "silent_shared": 12,
+      "math_tokens": 102,
+      "math_silent_shared": 11
+    },
+    {
+      "page": "v01_p032",
+      "tokens": 780,
+      "a_err": 32,
+      "b_err": 162,
+      "disagree": 139,
+      "silent_shared": 24,
+      "math_tokens": 345,
+      "math_silent_shared": 8
+    },
+    {
+      "page": "v01_p038",
+      "tokens": 669,
+      "a_err": 48,
+      "b_err": 73,
+      "disagree": 41,
+      "silent_shared": 32,
+      "math_tokens": 348,
+      "math_silent_shared": 0
+    }
+  ],
+  "silent_math_examples": [
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\tau \\gamma \\ldots \\vdots & \\vdots &"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\ldots \\vdots & \\vdots & \\vdots \\end{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "& \\vdots & \\vdots \\end{vmatrix} = \\begin{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ", \\tau \\ldots \\vdots , \\vdots ,"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ", \\gamma \\ldots \\vdots , \\vdots ,"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\ldots \\vdots , \\vdots , \\vdots \\end{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ", \\vdots , \\vdots \\end{vmatrix} . $"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "\\overline",
+      "both_pred": "<DEL>",
+      "ctx": "\\ldots , & \\overline { _ 1"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 3 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "3 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "\\overline",
+      "both_pred": "<DEL>",
+      "ctx": "\\ldots , & \\overline { _ 1"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 4 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "4 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 5 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "5 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 1 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "1 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "& \\overline { _ 2 - _"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "\\overline { _ 2 - _ 2"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "_ 2 - _ 2 } ^"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 2 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "2 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "+",
+      "both_pred": "<DEL>",
+      "ctx": "} ^ 2 + \\ldots , &"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "\\ldots",
+      "both_pred": "<DEL>",
+      "ctx": "^ 2 + \\ldots , & \\overline"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "\\overline",
+      "both_pred": "<DEL>",
+      "ctx": "\\ldots , & \\overline { _ 2"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 3 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "3 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 4 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "4 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 5 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "5 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 2 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "2 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 3 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "3 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 4 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "4 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 5 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "5 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p005",
+      "gold": "\\limits",
+      "both_pred": "<DEL>",
+      "ctx": "\\mathop { } \\limits _ { 0"
+    }
+  ],
+  "silent_all_examples": [
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\tau \\gamma \\ldots \\vdots & \\vdots &"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "&",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\gamma \\ldots \\vdots & \\vdots & \\vdots"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\ldots \\vdots & \\vdots & \\vdots \\end{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "&",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\vdots & \\vdots & \\vdots \\end{vmatrix} ="
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "& \\vdots & \\vdots \\end{vmatrix} = \\begin{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ", \\tau \\ldots \\vdots , \\vdots ,"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ", \\gamma \\ldots \\vdots , \\vdots ,"
+    },
+    {
+      "page": "v01_p001",
+      "gold": ",",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\gamma \\ldots \\vdots , \\vdots , \\vdots"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\ldots \\vdots , \\vdots , \\vdots \\end{vmatrix}"
+    },
+    {
+      "page": "v01_p001",
+      "gold": ",",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\vdots , \\vdots , \\vdots \\end{vmatrix} ."
+    },
+    {
+      "page": "v01_p001",
+      "gold": "\\vdots",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": ", \\vdots , \\vdots \\end{vmatrix} . $"
+    },
+    {
+      "page": "v01_p001",
+      "gold": "}",
+      "both_pred": "<SPAN_CONT>",
+      "ctx": "\\end{vmatrix} . $ }"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "\\overline",
+      "both_pred": "<DEL>",
+      "ctx": "\\ldots , & \\overline { _ 1"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "{",
+      "both_pred": "<DEL>",
+      "ctx": ", & \\overline { _ 1 -"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 3 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "3 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "\\overline",
+      "both_pred": "<DEL>",
+      "ctx": "\\ldots , & \\overline { _ 1"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "{",
+      "both_pred": "<DEL>",
+      "ctx": ", & \\overline { _ 1 -"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "}",
+      "both_pred": "<DEL>",
+      "ctx": "- _ 4 } ^ 2 +"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 4 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "4 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "}",
+      "both_pred": "<DEL>",
+      "ctx": "- _ 5 } ^ 2 +"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 5 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "5 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "}",
+      "both_pred": "<DEL>",
+      "ctx": "- _ 1 } ^ 2 +"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 1 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "1 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "& \\overline { _ 2 - _"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "\\overline { _ 2 - _ 2"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "_",
+      "both_pred": "<DEL>",
+      "ctx": "_ 2 - _ 2 } ^"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 2 } ^ 2 + \\ldots"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "2",
+      "both_pred": "<DEL>",
+      "ctx": "2 } ^ 2 + \\ldots ,"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "+",
+      "both_pred": "<DEL>",
+      "ctx": "} ^ 2 + \\ldots , &"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "\\ldots",
+      "both_pred": "<DEL>",
+      "ctx": "^ 2 + \\ldots , & \\overline"
+    },
+    {
+      "page": "v01_p002",
+      "gold": ",",
+      "both_pred": "<DEL>",
+      "ctx": "2 + \\ldots , & \\overline {"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "&",
+      "both_pred": "<DEL>",
+      "ctx": "+ \\ldots , & \\overline { _"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "\\overline",
+      "both_pred": "<DEL>",
+      "ctx": "\\ldots , & \\overline { _ 2"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "{",
+      "both_pred": "<DEL>",
+      "ctx": ", & \\overline { _ 2 -"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "}",
+      "both_pred": "<DEL>",
+      "ctx": "- _ 3 } ^ 2 +"
+    },
+    {
+      "page": "v01_p002",
+      "gold": "^",
+      "both_pred": "<DEL>",
+      "ctx": "_ 3 } ^ 2 + \\ldots"
+    }
+  ]
+}

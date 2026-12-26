@@ -1,0 +1,1573 @@
+{
+  "source_checked_600": {
+    "n_files": 600,
+    "stats": {
+      "matrices_parsed": 484,
+      "square_3to6": 200
+    },
+    "by_check": {
+      "jagged_matrix": 8
+    },
+    "findings": [
+      {
+        "file": "v01_p186.tex",
+        "line": 54,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [6, 9, 9, 9]",
+        "snippet": "lll@{\\qquad}lll@{\\qquad}lll@{}}\nAf,&Bg,&Ch;&A'f,&B'g,&C'h;\\\\[0.18em]\nAA',&Gg,&Hh;&BB',&Hh,&Ff;&CC',&Ff,&Gg;\\\\[0.18em]\nA'f,&BG,&CH;&B'g,&CH,&AF;&C'h,&AF,&BG;\\\\[0"
+      },
+      {
+        "file": "v01_p188.tex",
+        "line": 30,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [6, 3, 3]",
+        "snippet": "r@{\\;}c@{\\;}l@{\\qquad}r@{\\;}c@{\\;}l@{}}\n\\delta&=&-k\\lambda\\mu, & \\gamma&=&-k\\nu\\rho,\\\\[0.16em]\n\\delta-\\beta&=&k\\lambda\\mu(\\nu\\rho+\\nu+\\rho),\\\\[0.16em]\n\\gamma-\\a"
+      },
+      {
+        "file": "v01_p247.tex",
+        "line": 15,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 3, 3]",
+        "snippet": "c@{\\;}l@{\\qquad}r}\nAp_0^2+Bq_0^2+Cr_0^2&=&h,&(48),\\\\\nA^2p_0^2+B^2q_0^2+C^2r_0^2&=&k^2,\\\\\nAp_0a+Bq_0b+Cr_0c&=&2v_0-k^2."
+      },
+      {
+        "file": "v01_p304.tex",
+        "line": 55,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 4, 2]",
+        "snippet": "\\lambda&=lf-mg-nh, & \\mu&=-lf+mg-nh,\\\\\n\\nu&=-lf-mg+nh, & \\omega&=lf+mg+nh,\\\\\n\\nabla&=l^2f^2+m^2g^2+n^2h^2-2mngh-2nlhf-2lmfg,"
+      },
+      {
+        "file": "v01_p358.tex",
+        "line": 35,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 10, 10, 7, 7, 7]",
+        "snippet": "r@{\\ }c@{\\ }l@{\\qquad}r@{\\ }c@{\\ }l@{\\qquad}r@{\\ }c@{\\ }l}\nC.&12.34.56&=&ac,&13.45.62&=&ab,&14.56.23&=&bd,\\\\\n&12.35.64&=&be,&13.46.25&=&cd,&14.52.36&=&ae,\\\\\n&12"
+      },
+      {
+        "file": "v01_p451.tex",
+        "line": 4,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [8, 8, 8, 8, 8, 8, 6, 6, 6]",
+        "snippet": "l@{\\qquad}r@{\\ }l@{\\qquad}r@{\\ }l@{\\qquad}r@{\\ }l}\n(x)&a_1a_4a_5, &(\\bar f)&a_2b_4c_5, &(\\bar l)&a_4b_8c_6, &(\\bar p)&a_3b_6c_9,\\\\\n(y)&b_1b_4b_5, &(\\bar g)&b_2c"
+      },
+      {
+        "file": "v01_p533.tex",
+        "line": 62,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [7, 7, 6, 6]",
+        "snippet": "m,&n,&r,&\\alpha,&\\beta,&g,&h,\\\\[0.15em]\n3(m-2),&m,&2(m-1),&0,&4(m-3),&\n\\frac12(m-1)(m-2),&\\frac12(9m^2-53m+80),\\\\[0.2em]\n&&&&x,&y,\\\\[0.15em]\n&&&&2(m-2)(m-3),&2("
+      },
+      {
+        "file": "v01_p547.tex",
+        "line": 33,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 4, 4, 2, 2, 2, 4, 4, 4, 2]",
+        "snippet": "A&=xY, & A'&=yX,\\\\[0.25em]\nB&=X_iY_i, & B'&=-\\dfrac1k xyX_{ii}Y_{ii},\\\\[0.55em]\nC&=X_{ii}Y_{ii}, & C'&=-kxyX_iY_i,\\\\[0.25em]\nP&=x^{2}-y^{2},\\\\[0.25em]\nQ&=1-\\dfr"
+      }
+    ]
+  },
+  "unverified_drafts_all13": {
+    "n_files": 502,
+    "stats": {
+      "matrices_parsed": 6119,
+      "square_3to6": 2581
+    },
+    "by_check": {
+      "near_symmetric_matrix_slip": 20,
+      "jagged_matrix": 159,
+      "colspec_overflow": 4,
+      "corrupted_overline": 2
+    },
+    "findings": [
+      {
+        "file": "030865581cbb5063__cayley_vol12_pages_001_050.tex",
+        "line": 483,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "3x3 symmetric matrix (2 non-trivial sym pairs) breaks symmetry at: (2,3)='1.2' vs (3,2)='2.1'",
+        "snippet": "12.12, & 1.12, & 2.12 \\\\\n1.12, & 1.1, & 1.2 \\\\\n2.12, & 2.1, & 2.2"
+      },
+      {
+        "file": "031aa9d59424ae71__cayley_vol04_pages_426_450.tex",
+        "line": 100,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 2, 2]",
+        "snippet": "x & y & z\\\\\nKx',\\;Ky',\\;Kz' & A\\xi'+H\\eta'+G\\zeta',\\;H\\xi'+B\\eta'+F\\zeta',\\;G\\xi'+F\\eta'+C\\zeta'\\\\\nm,\\;n & \\nu\\eta'-\\mu\\zeta',\\;\\lambda\\zeta'-\\nu\\xi',\\;\\mu\\xi'-"
+      },
+      {
+        "file": "031aa9d59424ae71__cayley_vol04_pages_426_450.tex",
+        "line": 154,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 1, 1]",
+        "snippet": "\\xi & \\eta & \\zeta\\\\\nax'+hy'+gz',\\;hx'+by'+fz',\\;gx'+fy'+cz'\\\\\nny'-mz',\\;lz'-nx',\\;mx'-ly'"
+      },
+      {
+        "file": "031aa9d59424ae71__cayley_vol04_pages_426_450.tex",
+        "line": 317,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 1, 1]",
+        "snippet": "x & y & z\\\\\nA\\xi'+H\\eta'+G\\zeta',\\;H\\xi'+B\\eta'+F\\zeta',\\;G\\xi'+F\\eta'+C\\zeta'\\\\\nl,\\;m,\\;n"
+      },
+      {
+        "file": "031aa9d59424ae71__cayley_vol04_pages_426_450.tex",
+        "line": 326,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 1]",
+        "snippet": "x & y & z\\\\\nA\\xi'+H\\eta'+G\\zeta',\\;H\\xi'+B\\eta'+F\\zeta',\\;G\\xi'+F\\eta'+C\\zeta'"
+      },
+      {
+        "file": "03362b73102e9115__cayley_vol10_pages_586_600.tex",
+        "line": 704,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [8, 5, 3, 2]",
+        "snippet": "&1,&6,&15,&20,&15,&6,&1,\\\\\n-5&1,&3,&3,&1,\\\\\n+9&1,&1,\\\\\n-5&1,"
+      },
+      {
+        "file": "0831af64735205ea__cayley_vol08_pages_017_066.tex",
+        "line": 1527,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [6, 6, 3, 3]",
+        "snippet": "rcl}\nm'&=&2m+2n, & \\alpha'&=&6n+2\\alpha,\\\\\nn'&=&2n, & 2D'&=&-4m+2+2\\alpha,=-2m+2n+\\alpha,\\\\\n\\iota'&=&2\\alpha-6m,\\\\\n\\kappa'&=&2\\alpha."
+      },
+      {
+        "file": "10088502a7152cb9__cayley_vol09_pages_501_550.tex",
+        "line": 51,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 4, 3, 3, 3, 3]",
+        "snippet": "x^{-m-1} & x^{-m} & x^{-m+1} & x^{-m+2}\\\\\n\\hline\n& (m-1\\,p+m+n-1\\,q)A, & (m-1\\,p+m+n-1\\,q)B, & (m-1)A,\\quad (m-1)B\\\\\n-m(p^2+pq)A, & -(m-1)(p^2+pq)B, & \\\\n-m(2p+"
+      },
+      {
+        "file": "10a6e959f343ec0a__cayley_vol02_pages_053_104.tex",
+        "line": 250,
+        "check": "colspec_overflow",
+        "severity": "ERROR",
+        "msg": "Array row has 9 cols but colspec 'cccc|ccc|c' defines 8",
+        "snippet": ". & 1 & 1 & 1 & . & . & . & . \\\\\n1 & . & c & b & . & 1 & . & 1 \\\\\n1 & c & . & a & . & . & 1 & 1 \\\\\n1 & b & a & . & . & . & . & 1 \\\\\n\\hline\nd & . & . & . & a & ."
+      },
+      {
+        "file": "10a6e959f343ec0a__cayley_vol02_pages_053_104.tex",
+        "line": 250,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [8, 8, 8, 8, 8, 8, 8, 9]",
+        "snippet": ". & 1 & 1 & 1 & . & . & . & . \\\\\n1 & . & c & b & . & 1 & . & 1 \\\\\n1 & c & . & a & . & . & 1 & 1 \\\\\n1 & b & a & . & . & . & . & 1 \\\\\n\\hline\nd & . & . & . & a & ."
+      },
+      {
+        "file": "10a6e959f343ec0a__cayley_vol02_pages_053_104.tex",
+        "line": 2009,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 4, 4, 4]",
+        "snippet": "1 & \\lambda & \\mu & \\nu & \\ldots \\\\\n\\mathfrak{A} & \\mathfrak{H} & \\mathfrak{G} & \\ldots \\\\\n\\lambda & \\mu & \\nu & \\ldots \\\\\n\\mathfrak{H} & \\mathfrak{B} & \\mathfr"
+      },
+      {
+        "file": "10a6e959f343ec0a__cayley_vol02_pages_053_104.tex",
+        "line": 2037,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 4, 4, 4]",
+        "snippet": "1 & \\lambda & \\mu & \\nu & \\ldots \\\\\n\\mathfrak{A} & \\mathfrak{H} & \\mathfrak{G} & \\ldots \\\\\n\\lambda & \\mu & \\nu & \\ldots \\\\\n\\mathfrak{H} & \\mathfrak{B} & \\mathfr"
+      },
+      {
+        "file": "10a6e959f343ec0a__cayley_vol02_pages_053_104.tex",
+        "line": 2049,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 4, 4, 4]",
+        "snippet": "x & y & z & \\ldots & w \\\\\n\\sqrt{\\mathfrak{A}} & \\sqrt{\\mathfrak{B}} & \\sqrt{\\mathfrak{C}} & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\mathfrak{H} & \\mathfrak{G} & \\ldots"
+      },
+      {
+        "file": "10a6e959f343ec0a__cayley_vol02_pages_053_104.tex",
+        "line": 2061,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5, 4, 4]",
+        "snippet": "x & y & z & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\sqrt{\\mathfrak{B}} & \\sqrt{\\mathfrak{C}} & \\ldots \\\\\nX & a & \\mathfrak{H} & \\mathfrak{G} & \\ldots \\\\\n\\sqrt{\\mathfra"
+      },
+      {
+        "file": "10a6e959f343ec0a__cayley_vol02_pages_053_104.tex",
+        "line": 2069,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5, 4, 4]",
+        "snippet": "x & y & z & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\sqrt{\\mathfrak{B}} & \\sqrt{\\mathfrak{C}} & \\ldots \\\\\nY & \\mathfrak{A} & b & \\mathfrak{G} & \\ldots \\\\\n\\sqrt{\\mathfra"
+      },
+      {
+        "file": "10a6e959f343ec0a__cayley_vol02_pages_053_104.tex",
+        "line": 2084,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 4, 4]",
+        "snippet": "1 & X & \\sqrt{\\mathfrak{B}} & \\sqrt{\\mathfrak{C}} & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\mathfrak{H} & \\mathfrak{G} & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\sqrt{\\mathfra"
+      },
+      {
+        "file": "10a6e959f343ec0a__cayley_vol02_pages_053_104.tex",
+        "line": 2090,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 4, 4]",
+        "snippet": "1 & Y & \\sqrt{\\mathfrak{B}} & \\sqrt{\\mathfrak{C}} & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\mathfrak{H} & \\mathfrak{G} & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\sqrt{\\mathfra"
+      },
+      {
+        "file": "124e0fed52fddc33__cayley_vol07_pages_251_275.tex",
+        "line": 220,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 4, 5]",
+        "snippet": "z' & .\\ & x'\\,, & . \\\\ .\\ & z' & y' & . \\\\ y'+w' & x'+w' & .\\ & x' \\\\ . & . & x'+w' & 0 & y'"
+      },
+      {
+        "file": "1a49dda7d0951112__cayley_vol07_pages_001_025.tex",
+        "line": 87,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [1, 2, 1, 2, 1, 2, 2]",
+        "snippet": "r}\n\\text{16 quadruple foci, or intersections of a double} \\\\\n\\text{\\quad tangent by a double tangent} & 16 \\times 4 = 64 \\\\[2pt]\n\\text{16 double foci, or inters"
+      },
+      {
+        "file": "1eeabeb15b9c06f0__cayley_vol07_pages_326_375.tex",
+        "line": 1170,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 5, 5, 4]",
+        "snippet": "\\cdot & 2y - a - c & 2y - f - h & \\cdot & -2y \\\\\n-2y + a + c & \\cdot & a + b + c + f - h & \\cdot & -c \\\\\n-2y + f + h & -a - b - c - f + h & \\cdot & \\cdot & -f -"
+      },
+      {
+        "file": "22ca4763961cc141__cayley_vol05_pages_501_550.tex",
+        "line": 93,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 3]",
+        "snippet": "A & , & H + \\dfrac{K\\zeta}{\\theta}, & G - \\dfrac{K\\eta}{\\theta} \\\\[6pt]\nH - \\dfrac{K\\zeta}{\\theta}, & B & , & F + \\dfrac{K\\xi}{\\theta} \\\\[6pt]\nG + \\dfrac{K\\eta}"
+      },
+      {
+        "file": "22ca4763961cc141__cayley_vol05_pages_501_550.tex",
+        "line": 395,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [6, 5, 4, 5]",
+        "snippet": "d^{2} & , & -3cd & , & -3bd + 6c^{2}, & 2ad - 3bc \\\\[2pt]\n-3cd & , & 12bd - 3c^{2}, & -3ad - 6bc, & -3ac + 6b^{2} \\\\[2pt]\n-3bd + 6c^{2}, & -3ad - 6bc, & 12ac - "
+      },
+      {
+        "file": "2933311f724016e2__cayley_vol06_pages_301_350.tex",
+        "line": 157,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 6, 5, 6]",
+        "snippet": "a, & 4b, & 6c, & 4d, & e \\\\\n  & a, & 4b, & 6c, & 4d, & e \\\\\nb, & 4c, & 6d, & 4e, & f \\\\\n  & b, & 4c, & 6d, & 4e, & f"
+      },
+      {
+        "file": "2bb7d9e3b9def51e__Cayley_Vol01_CODEX_combined_SUSPECT_DRAFT_20260609.tex",
+        "line": 20784,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [6, 9, 9, 9]",
+        "snippet": "lll@{\\qquad}lll@{\\qquad}lll@{}}\nAf,&Bg,&Ch;&A'f,&B'g,&C'h;\\\\[0.18em]\nAA',&Gg,&Hh;&BB',&Hh,&Ff;&CC',&Ff,&Gg;\\\\[0.18em]\nA'f,&BG,&CH;&B'g,&CH,&AF;&C'h,&AF,&BG;\\\\[0"
+      },
+      {
+        "file": "2bb7d9e3b9def51e__Cayley_Vol01_CODEX_combined_SUSPECT_DRAFT_20260609.tex",
+        "line": 20944,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [6, 3, 3]",
+        "snippet": "r@{\\;}c@{\\;}l@{\\qquad}r@{\\;}c@{\\;}l@{}}\n\\delta&=&-k\\lambda\\mu, & \\gamma&=&-k\\nu\\rho,\\\\[0.16em]\n\\delta-\\beta&=&k\\lambda\\mu(\\nu\\rho+\\nu+\\rho),\\\\[0.16em]\n\\gamma-\\a"
+      },
+      {
+        "file": "2bb7d9e3b9def51e__Cayley_Vol01_CODEX_combined_SUSPECT_DRAFT_20260609.tex",
+        "line": 26534,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 3, 3]",
+        "snippet": "c@{\\;}l@{\\qquad}r}\nAp_0^2+Bq_0^2+Cr_0^2&=&h,&(48),\\\\\nA^2p_0^2+B^2q_0^2+C^2r_0^2&=&k^2,\\\\\nAp_0a+Bq_0b+Cr_0c&=&2v_0-k^2."
+      },
+      {
+        "file": "2bb7d9e3b9def51e__Cayley_Vol01_CODEX_combined_SUSPECT_DRAFT_20260609.tex",
+        "line": 31392,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 4, 2]",
+        "snippet": "\\lambda&=lf-mg-nh, & \\mu&=-lf+mg-nh,\\\\\n\\nu&=-lf-mg+nh, & \\omega&=lf+mg+nh,\\\\\n\\nabla&=l^2f^2+m^2g^2+n^2h^2-2mngh-2nlhf-2lmfg,"
+      },
+      {
+        "file": "2bb7d9e3b9def51e__Cayley_Vol01_CODEX_combined_SUSPECT_DRAFT_20260609.tex",
+        "line": 35684,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 10, 10, 7, 7, 7]",
+        "snippet": "r@{\\ }c@{\\ }l@{\\qquad}r@{\\ }c@{\\ }l@{\\qquad}r@{\\ }c@{\\ }l}\nC.&12.34.56&=&ac,&13.45.62&=&ab,&14.56.23&=&bd,\\\\\n&12.35.64&=&be,&13.46.25&=&cd,&14.52.36&=&ae,\\\\\n&12"
+      },
+      {
+        "file": "2bb7d9e3b9def51e__Cayley_Vol01_CODEX_combined_SUSPECT_DRAFT_20260609.tex",
+        "line": 42424,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [8, 8, 8, 8, 8, 8, 6, 6, 6]",
+        "snippet": "l@{\\qquad}r@{\\ }l@{\\qquad}r@{\\ }l@{\\qquad}r@{\\ }l}\n(x)&a_1a_4a_5, &(\\bar f)&a_2b_4c_5, &(\\bar l)&a_4b_8c_6, &(\\bar p)&a_3b_6c_9,\\\\\n(y)&b_1b_4b_5, &(\\bar g)&b_2c"
+      },
+      {
+        "file": "2bb7d9e3b9def51e__Cayley_Vol01_CODEX_combined_SUSPECT_DRAFT_20260609.tex",
+        "line": 48444,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [7, 7, 6, 6]",
+        "snippet": "m,&n,&r,&\\alpha,&\\beta,&g,&h,\\\\[0.15em]\n3(m-2),&m,&2(m-1),&0,&4(m-3),&\n\\frac12(m-1)(m-2),&\\frac12(9m^2-53m+80),\\\\[0.2em]\n&&&&x,&y,\\\\[0.15em]\n&&&&2(m-2)(m-3),&2("
+      },
+      {
+        "file": "2bb7d9e3b9def51e__Cayley_Vol01_CODEX_combined_SUSPECT_DRAFT_20260609.tex",
+        "line": 49406,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 4, 4, 2, 2, 2, 4, 4, 4, 2]",
+        "snippet": "A&=xY, & A'&=yX,\\\\[0.25em]\nB&=X_iY_i, & B'&=-\\dfrac1k xyX_{ii}Y_{ii},\\\\[0.55em]\nC&=X_{ii}Y_{ii}, & C'&=-kxyX_iY_i,\\\\[0.25em]\nP&=x^{2}-y^{2},\\\\[0.25em]\nQ&=1-\\dfr"
+      },
+      {
+        "file": "2be866f889cfc6b2__cayley_vol10_pages_251_300.tex",
+        "line": 1167,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 5, 6, 6, 7, 7, 7]",
+        "snippet": "\\alpha, & w, & -z, & y &\\\\\n\\beta, & & w, & z, & -x\\\\\n\\gamma, & & & w, & -y, & x\\\\\n\\delta, & x, & y, & z, & & \\\\\n& f_{1}, & g_{1}, & h_{1}, & a_{1}, & b_{1}, & c"
+      },
+      {
+        "file": "2be866f889cfc6b2__cayley_vol10_pages_251_300.tex",
+        "line": 1184,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5, 6, 6, 6]",
+        "snippet": "w, & -z, & y &\\\\\n& w, & z, & -x\\\\\n& & w, & -y, & x\\\\\nf_{1}, & g_{1}, & h_{1}, & a_{1}, & b_{1}, & c_{1}\\\\\nf_{2}, & g_{2}, & h_{2}, & a_{2}, & b_{2}, & c_{2}\\\\\nf"
+      },
+      {
+        "file": "32cae71b2d10937b__cayley_vol12_pages_026_050.tex",
+        "line": 151,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "3x3 symmetric matrix (2 non-trivial sym pairs) breaks symmetry at: (2,3)='1.2' vs (3,2)='2.1'",
+        "snippet": "12.12 & 1.12 & 2.12\\\\\n1.12  & 1.1  & 1.2\\\\\n2.12  & 2.1  & 2.2"
+      },
+      {
+        "file": "32cae71b2d10937b__cayley_vol12_pages_026_050.tex",
+        "line": 926,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [14, 14, 14, 14, 14, 13, 13, 12, 12, 11, 11, 11, 11, 14, 14, 14, 13, 13, 13, 12, 11, 11, 11, 11, 11, 14, 14]",
+        "snippet": "w =   & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\\\\\hline\n\\text{Deg.\\ 1} & a & b & c & d & e & f & g & h & i & j & k & l & m\\\\\n\\text{Num.}    & 1 & 1"
+      },
+      {
+        "file": "36ca2df3c259cf07__cayley_vol02_pages_469_520.tex",
+        "line": 735,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (4 non-trivial sym pairs) breaks symmetry at: (1,2)='c' vs (2,1)='b'; (1,3)='b' vs (3,1)='c'",
+        "snippet": "2a, & c, & b, & \\cdot \\\\\nb, & a+d, & \\cdot, & b \\\\\nc, & \\cdot, & a+d, & c \\\\\n\\cdot, & b, & c, & 2d"
+      },
+      {
+        "file": "3e586d0fae6d23f8__cayley_vol10_pages_176_200.tex",
+        "line": 768,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 1, 1, 1, 1]",
+        "snippet": "x, x' & y, y'\\\\\n\\{a\\} = -\\{ae\\},\\\\\n\\{b\\} = -\\{be\\},\\\\\n\\;\\;\\vdots\\\\\n\\{ab\\} = -\\{e\\},"
+      },
+      {
+        "file": "3e586d0fae6d23f8__cayley_vol10_pages_176_200.tex",
+        "line": 941,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 1, 1, 1, 1]",
+        "snippet": "xx' & yy'\\\\\n{[c]} = ac \\cdot bc \\cdot ce \\cdot ef\\,[d],\\\\\n{[d]} = ad \\cdot bd \\cdot de \\cdot df\\,[c],\\\\\n{[e]} = -ce \\cdot de\\,[ab],\\\\\n{[f]} = -cf \\cdot df\\,[cd]"
+      },
+      {
+        "file": "3ed60928284ee0b8__cayley_vol01_pages_001_052.tex",
+        "line": 173,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 5, 5, 3]",
+        "snippet": "x_1, & y_1, & z_1, & w_1, & \\&\\mathrm{c.} \\\\\nx_2, & y_2, & z_2, & w_2, & \\&\\mathrm{c.} \\\\\nx_3, & y_3, & z_3, & w_3, & \\&\\mathrm{c.} \\\\\n\\&\\mathrm{c.} & \\&\\mathrm"
+      },
+      {
+        "file": "3f59a5c2ea8226ff__cayley_vol02_pages_521_572.tex",
+        "line": 146,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (4 non-trivial sym pairs) breaks symmetry at: (1,4)='d-\\lambda' vs (4,1)='d+\\lambda'; (2,3)='d+\\lambda' vs (3,2)='d-\\lambda'",
+        "snippet": "a & b & c & d - \\lambda \\\\\nb & c & d + \\lambda & e \\\\\nc & d - \\lambda & e & f \\\\\nd + \\lambda & e & f & g"
+      },
+      {
+        "file": "3f59a5c2ea8226ff__cayley_vol02_pages_521_572.tex",
+        "line": 685,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (4 non-trivial sym pairs) breaks symmetry at: (1,4)='-3bc+2ad' vs (4,1)='-3bc-12ad'",
+        "snippet": "d^2 & -3cd & -3bd + 6c^2 & -3bc + 2ad \\\\\n-3cd & -3c^2 + 12bd & -3ad - 6bc & -3ac + 6b^2 \\\\\n-3bd + 6c^2 & -3ad - 6bc & -3b^2 + 12ac & -3ab \\\\\n-3bc - 12ad & -3ac + 6b^2 & 3ab & a^2"
+      },
+      {
+        "file": "403672420103a758__cayley_vol08_pages_442_466.tex",
+        "line": 1405,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 5, 5, 5, 5, 5, 5, 1]",
+        "snippet": "& & 1, & & \\\\\n& 1, & & 1, & \\\\\n& & 1, & 1, & 1, \\\\\n1, & 1, & & & \\\\\n& 1, & 2, & 1, & 1, \\\\\n& & 1, & 2, & 1, \\\\\n1, & 3, & 3, & 1, & \\\\\n\\&c."
+      },
+      {
+        "file": "42eebcb54ab4e5b0__cayley_vol02_pages_417_468.tex",
+        "line": 344,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [6, 5, 4, 3, 2, 1]",
+        "snippet": "& e & bd & c^2 & b^2 c & b^4 \\\\ \\hline\n(4) & -4 & +4 & -2 & +1 \\\\\n(31) & +4 & -3 & +1 \\\\\n(2^2) & -2 & +1 \\\\\n(21^2) & +1 \\\\\n(1^4)"
+      },
+      {
+        "file": "42eebcb54ab4e5b0__cayley_vol02_pages_417_468.tex",
+        "line": 373,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [8, 7, 6, 5, 4, 4, 3, 2]",
+        "snippet": "& f & be & cd & b^2 d & bc^2 & b^3 c & b^5 \\\\ \\hline\n(5) & -5 & +5 & -5 & +5 & -5 & +1 \\\\\n(41) & +5 & -5 & +3 & -2 & +1 \\\\\n(32) & -5 & +3 & -1 & +1 \\\\\n(31^2) & "
+      },
+      {
+        "file": "42eebcb54ab4e5b0__cayley_vol02_pages_417_468.tex",
+        "line": 418,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [12, 12, 10, 9, 8, 6, 6, 5, 4, 3, 2, 1]",
+        "snippet": "& g & bf & ce & b^2 e & d^2 & bcd & b^3 d & c^3 & b^2 c^2 & b^4 c & b^6 \\\\ \\hline\n(6) & -6 & +6 & -3 & +6 & -1 & +3 & -2 & +1 & -1 & +1 & -1 \\\\\n(51) & +6 & -5 &"
+      },
+      {
+        "file": "42eebcb54ab4e5b0__cayley_vol02_pages_417_468.tex",
+        "line": 652,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 4, 3, 4]",
+        "snippet": "a & b & c \\\\\n  & a & b & c \\\\\np & q & r \\\\\n  & p & q & r"
+      },
+      {
+        "file": "42eebcb54ab4e5b0__cayley_vol02_pages_417_468.tex",
+        "line": 663,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 2, 4, 4, 4, 3, 2]",
+        "snippet": "& r^2 & qr & q^2 \\\\\n\\hline\na^2 & +1 \\\\\nar & & -2 & +1 \\\\\nac & & & +1 \\\\\nb^2 & & & +1 \\\\\nbc & & \\\\\nc^2 & +1"
+      },
+      {
+        "file": "454a61b530fb2881__cayley_vol05_pages_251_300.tex",
+        "line": 1983,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (5 non-trivial sym pairs) breaks symmetry at: (1,4)='2ad-2bc' vs (4,1)='2ad-3bc'",
+        "snippet": "d^2 & -3cd & -3bd + 6c^2 & 2ad - 2bc \\\\\n-3cd & 12bd - 3c^2 & -3ad - 6bc & -3ac + 6b^2 \\\\\n-3bd + 6c^2 & -3ad - 6bc & 12ac - 3b^2 & -3ab \\\\\n2ad - 3bc & -3ac + 6b^2 & -3ab & a^2"
+      },
+      {
+        "file": "5052f7ed4c5cea0e__cayley_vol07_pages_101_150.tex",
+        "line": 828,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 4]",
+        "snippet": "P, & Q, & R, & S, & T, \\ldots \\\\\n\\partial_x, & \\partial_y, & \\partial_z, & \\partial_w"
+      },
+      {
+        "file": "545fb3ce09624d4b__cayley_vol01_pages_053_104.tex",
+        "line": 1881,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [3, 3, 2]",
+        "snippet": "A &=& \\lambda\\alpha + \\lambda'\\alpha' + \\lambda''\\alpha'' + \\ldots, \\\\\nB &=& \\lambda\\beta + \\lambda'\\beta' + \\lambda''\\beta'' + \\ldots, \\\\\n&\\&\\text{c.} \\\\"
+      },
+      {
+        "file": "5779944bc775a000__cayley_vol05_pages_451_500.tex",
+        "line": 750,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (5 non-trivial sym pairs) breaks symmetry at: (2,3)='f+1' vs (3,2)='f-1'",
+        "snippet": "a, & h, & g, & l \\\\\nh, & b, & f+1, & m \\\\\ng, & f-1, & c, & n \\\\\nl, & m, & n, & d"
+      },
+      {
+        "file": "5cff4ec06493342b__cayley_vol03_pages_201_250.tex",
+        "line": 1338,
+        "check": "colspec_overflow",
+        "severity": "ERROR",
+        "msg": "Array row has 13 cols but colspec 'c|*{11' defines 1",
+        "snippet": "{c}|c}\nA_1 = & (1) & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & (1-x)^{-1}\\\\\nA_2 = & 1 & (1) & 2 & 2 & 3 & 3 & 4 & 4 & 5 & 5 & 6 & (1-x^2)^{-1}\\\\\nA_3 = & 1 & 1 & ("
+      },
+      {
+        "file": "5cff4ec06493342b__cayley_vol03_pages_201_250.tex",
+        "line": 1408,
+        "check": "colspec_overflow",
+        "severity": "ERROR",
+        "msg": "Array row has 16 cols but colspec 'c|*{14' defines 1",
+        "snippet": "{c}|c}\n\\text{Number of} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & \\text{Totals}\\\\\n\\text{partitions} & & & & & & & & & & & & & & &\\\\\n\\hline\n"
+      },
+      {
+        "file": "5df26abfd1a08d7e__cayley_vol05_pages_451_500.tex",
+        "line": 750,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (5 non-trivial sym pairs) breaks symmetry at: (2,3)='f+1' vs (3,2)='f-1'",
+        "snippet": "a, & h, & g, & l \\\\\nh, & b, & f+1, & m \\\\\ng, & f-1, & c, & n \\\\\nl, & m, & n, & d"
+      },
+      {
+        "file": "5fd3f713062e41d6__cayley_vol10_pages_601_640.tex",
+        "line": 625,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [7, 5, 3, 2]",
+        "snippet": "1, & 6, & 15, & 20, & 15, & 6, & 1, \\\\\n-5 & 1, & 3, & 3, & 1, \\\\ \n+9 & 1, & 1, \\\\-5 & 1,"
+      },
+      {
+        "file": "60946fc5147ac83f__cayley_vol12_pages_176_225.tex",
+        "line": 1485,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [2, 1, 2]",
+        "snippet": "(1 + k)\\,x_1y_1, & -(y_1 + y_2)y_1\\\\\n\\xi(y_1) + (\\xi + 1)\\,x_2,\\,(c_0,\\,c_1,\\,x_1)\\\\\ny_1(y_1)\\,x_2, & ,"
+      },
+      {
+        "file": "60946fc5147ac83f__cayley_vol12_pages_176_225.tex",
+        "line": 588,
+        "check": "corrupted_overline",
+        "severity": "HIGH",
+        "msg": "Suspicious bracket/symbol inside \\overline: \\overline{[12]}",
+        "snippet": "ng this in the form \\[ \\overline{012} - \\overline{[12]} + \\overline{021} + \\overline{012} = 0\\,"
+      },
+      {
+        "file": "60946fc5147ac83f__cayley_vol12_pages_176_225.tex",
+        "line": 592,
+        "check": "corrupted_overline",
+        "severity": "HIGH",
+        "msg": "Suspicious bracket/symbol inside \\overline: \\overline{[12]}",
+        "snippet": "oint $1 + d1$; then \\[ \\overline{012} - \\overline{[12]} + \\overline{021} + \\overline{012} = 0 \\"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 204,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [16, 16, 16, 16, 16, 16, 15, 16, 16, 16, 16, 16]",
+        "snippet": "A & B & C & D & E & A & B & C & D & B & F & C & D & E & F & D \\\\\n\\hline\nA & B & C & D & A & B & F & C & D & E & F & D & E & F & E & F \\\\\nB & AB & AC & AD & AE &"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 916,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n8 & 8 & = XX' + YY' & 12 & 4 & 4 & 12 & = XX' - YY' \\\\\n9 & 1 & 1 & 9 & = YX' + XY' & 13 & 5 & 5 & 13 & = -YX' + "
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 927,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n8 & 8 & = ZZ' + WW' & 12 & 4 & 4 & 12 & = ZZ' - WW' \\\\\n9 & 1 & 1 & 9 & = WZ' + ZW' & 13 & 5 & 5 & 13 & = -WZ' + "
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 945,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n12 & 12 & = XX' + WW' & 8 & 4 & 4 & 8 & = XX' - WW' \\\\\n13 & 1 & 1 & 13 & = YX' + ZW' & 9 & 5 & 5 & 9 & = YX' - Z"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 956,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n12 & 12 & = YY' + ZZ' & 8 & 4 & 4 & 8 & = -YY' + ZZ' \\\\\n13 & 1 & 1 & 13 & = XY' + WZ' & 9 & 5 & 5 & 9 & = -XY' +"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 973,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n1 & 1 & = E+G \\cdot E'+G' & 5 & 4 & 4 & 5 & = i(E-G) \\\\\n9 & 8 & 8 & 9 & = E+G & 13 & 12 & 12 & 13 & = i(E-G) \\\\\n"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 984,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n1 & 1 & = E-G \\cdot E'-G' & 5 & 4 & 4 & 5 & = i(E+G) \\\\\n9 & 8 & 8 & 9 & = E-G & 13 & 12 & 12 & 13 & = i(E+G) \\\\\n"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1001,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n5 & 5 & = E-iG \\cdot E'+iG' & 1 & 4 & 4 & 1 & = -i(E+iG) \\\\\n8 & 13 & 13 & 8 & = E-iG & 9 & 12 & 12 & 9 & = -i(E+"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1012,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n5 & 5 & = E+iG \\cdot E'-iG' & 1 & 4 & 4 & 1 & = -i(E-iG) \\\\\n8 & 13 & 13 & 8 & = E+iG & 9 & 12 & 12 & 9 & = -i(E-"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1029,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n9 & 9 & = E+G \\cdot E'+G' & 13 & 4 & 4 & 13 & = i(E-G) \\\\\n1 & 8 & 8 & 1 & = E+G & 5 & 12 & 12 & 5 & = i(E-G) \\\\\n"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1040,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n9 & 9 & = E-G \\cdot E'-G' & 13 & 4 & 4 & 13 & = i(E+G) \\\\\n1 & 8 & 8 & 1 & = E-G & 5 & 12 & 12 & 5 & = i(E+G) \\\\\n"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1057,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n13 & 13 & = E-iG \\cdot E'+iG' & 9 & 4 & 4 & 9 & = -i(E+iG) \\\\\n5 & 8 & 8 & 5 & = E-iG & 1 & 12 & 12 & 1 & = -i(E+"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1068,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n13 & 13 & = E+iG \\cdot E'-iG' & 9 & 4 & 4 & 9 & = -i(E-iG) \\\\\n5 & 8 & 8 & 5 & = E+iG & 1 & 12 & 12 & 1 & = -i(E-"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1086,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n2 & 2 & = I+K \\cdot I'+K' & 6 & 4 & 4 & 6 & = I+K \\\\\n10 & 8 & 8 & 10 & = i(I-K) & 14 & 12 & 12 & 14 & = i(I-K) \\"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1097,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n2 & 2 & = I-K \\cdot I'-K' & 6 & 4 & 4 & 6 & = I-K \\\\\n10 & 8 & 8 & 10 & = i(I+K) & 14 & 12 & 12 & 14 & = i(I+K) \\"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1114,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n6 & 6 & = I+K \\cdot I'+K' & 2 & 4 & 4 & 2 & = I+K \\\\\n14 & 8 & 8 & 14 & = i(I-K) & 10 & 12 & 12 & 10 & = i(I-K) \\"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1125,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n6 & 6 & = I-K \\cdot I'-K' & 2 & 4 & 4 & 2 & = I-K \\\\\n14 & 8 & 8 & 14 & = i(I+K) & 10 & 12 & 12 & 10 & = i(I+K) \\"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1142,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n10 & 10 & = I-iK \\cdot I'+iK' & 14 & 4 & 4 & 14 & = -i(I+iK) \\\\\n2 & 8 & 8 & 2 & = -i(I+iK) & 6 & 12 & 12 & 6 & ="
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1153,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n10 & 10 & = I+iK \\cdot I'-iK' & 14 & 4 & 4 & 14 & = -i(I-iK) \\\\\n2 & 8 & 8 & 2 & = -i(I-iK) & 6 & 12 & 12 & 6 & ="
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1170,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n14 & 14 & = I-iK \\cdot I'+iK' & 10 & 4 & 4 & 10 & = -i(I+iK) \\\\\n6 & 8 & 8 & 6 & = -i(I+iK) & 2 & 12 & 12 & 2 & ="
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1181,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n14 & 14 & = I+iK \\cdot I'-iK' & 10 & 4 & 4 & 10 & = -i(I-iK) \\\\\n6 & 8 & 8 & 6 & = -i(I-iK) & 2 & 12 & 12 & 2 & ="
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1198,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n3 & 3 & = M+Q \\cdot M'+Q' & 7 & 4 & 4 & 7 & = i(M-Q) \\\\\n11 & 8 & 8 & 11 & = i(M-Q) & 15 & 12 & 12 & 15 & = -(M+Q"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1209,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n3 & 3 & = M-Q \\cdot M'-Q' & 7 & 4 & 4 & 7 & = i(M+Q) \\\\\n11 & 8 & 8 & 11 & = i(M+Q) & 15 & 12 & 12 & 15 & = -(M-Q"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1226,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n7 & 7 & = M-iQ \\cdot M'+iQ' & 3 & 4 & 4 & 3 & = -i(M+iQ) \\\\\n15 & 8 & 8 & 15 & = i(M+iQ) & 11 & 12 & 12 & 11 & = "
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1237,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n7 & 7 & = M+iQ \\cdot M'-iQ' & 3 & 4 & 4 & 3 & = -i(M-iQ) \\\\\n15 & 8 & 8 & 15 & = -i(M-iQ) & 11 & 12 & 12 & 11 & ="
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1254,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n11 & 11 & = M-iQ \\cdot M'+iQ' & 15 & 4 & 4 & 15 & = i(M+iQ) \\\\\n3 & 8 & 8 & 3 & = -i(M+iQ) & 7 & 12 & 12 & 7 & = "
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1265,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n11 & 11 & = M+iQ \\cdot M'-iQ' & 15 & 4 & 4 & 15 & = i(M-iQ) \\\\\n3 & 8 & 8 & 3 & = -i(M-iQ) & 7 & 12 & 12 & 7 & = "
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1282,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n15 & 15 & = M-Q \\cdot M'-Q' & 11 & 4 & 4 & 11 & = -i(M+Q) \\\\\n7 & 8 & 8 & 7 & = -i(M+Q) & 3 & 12 & 12 & 3 & = -(M"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1293,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [10, 8, 10, 10, 10]",
+        "snippet": "u+u' & u-u' & & & & u+u' & u-u' & & & \\\\\n\\hline\n15 & 15 & = M+Q \\cdot M'+Q' & 11 & 4 & 4 & 11 & = -i(M-Q) \\\\\n7 & 8 & 8 & 7 & = -i(M-Q) & 3 & 12 & 12 & 3 & = -(M"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1374,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 3]",
+        "snippet": "& 3 & 7 & 11 & 15 \\\\\n\\hline\n& 2(\\alpha\\delta + \\beta\\gamma) & 2(\\alpha\\delta - \\beta\\gamma)"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1528,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [12, 12, 12, 11, 4, 10, 5, 12, 4]",
+        "snippet": "\\text{(Suf. 0)} & & & \\text{(Suf. 1)} & & & \\text{(Suf. 2)} & & & \\text{(Suf. 3)} & & \\\\\n\\hline\n\\uth{3}u & X & Z & \\uth{3}u & X & Z & \\uth{3}u & X & W & \\uth{3}"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1548,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [3, 2, 3, 3, 3]",
+        "snippet": "\\text{(Suf.~0)} & \\uth{3}u & YW \\\\\n\\hline\n4 & = \\gamma \\\\\n13 & 12 & = \\alpha - \\gamma \\\\\n7 & 6 & = \\gamma \\\\\n15 & 14 & = \\gamma - \\alpha"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1557,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [3, 2, 3, 3, 3]",
+        "snippet": "\\text{(Suf.~1)} & \\uth{3}u & YW \\\\\n\\hline\n5 & = \\gamma \\\\\n13 & 8 & = \\alpha - \\delta \\\\\n7 & 2 & = \\gamma \\\\\n15 & 10 & = \\gamma - \\alpha"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1642,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 4, 4, 4, 2]",
+        "snippet": "\\uth{3}u & \\uth{4}u & \\uth{8}u & \\uth{12}u \\\\\n\\hline\n3 & 15 & 7 & 11 \\\\\n\\hline\n- \\delta^2 - \\alpha^2 & \\alpha^2 - \\delta^2 & -\\delta^2 + \\alpha^2 & \\alpha^2 + \\"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1676,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 5, 5, 5, 4]",
+        "snippet": "\\uth{9} & \\uth{4}\\uth{8} & \\uth{0}\\uth{12} & \\uth{3}\\uth{15} & \\uth{7}\\uth{11} \\\\\n\\hline\n\\uth{e} & \\uth{3}\\uth{15} & -\\uth{0}\\uth{12} & \\uth{4}\\uth{8} & -\\uth{3"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1687,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 5, 5, 5, 4]",
+        "snippet": "\\uth{9} & \\uth{5}\\uth{9} & \\uth{1}\\uth{13} & \\uth{2}\\uth{14} & \\uth{6}\\uth{10} \\\\\n\\hline\n\\uth{e} & \\uth{3}\\uth{15} & -\\uth{0}\\uth{12} & \\uth{4}\\uth{8} & -\\uth{3"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1698,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 5, 5, 5, 4]",
+        "snippet": "\\uth{9} & \\uth{7}\\uth{9} & \\uth{3}\\uth{13} & \\uth{0}\\uth{14} & \\uth{4}\\uth{10} \\\\\n\\hline\n\\uth{e} & \\uth{1}\\uth{15} & -\\uth{2}\\uth{12} & \\uth{6}\\uth{8} & -\\uth{1"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1713,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 5, 5, 5, 4]",
+        "snippet": "\\uth{9} & \\uth{0}\\uth{6} & \\uth{2}\\uth{4} & \\uth{9}\\uth{15} & \\uth{11}\\uth{13} \\\\\n\\hline\n\\uth{e} & \\uth{9}\\uth{15} & -\\uth{2}\\uth{4} & \\uth{0}\\uth{6} & -\\uth{9}"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1724,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 5, 5, 5, 4]",
+        "snippet": "\\uth{9} & \\uth{1}\\uth{7} & \\uth{3}\\uth{5} & \\uth{8}\\uth{14} & \\uth{10}\\uth{12} \\\\\n\\hline\n\\uth{e} & \\uth{9}\\uth{15} & -\\uth{2}\\uth{4} & \\uth{0}\\uth{6} & -\\uth{9}"
+      },
+      {
+        "file": "611f25e520f19b04__cayley_vol10_pages_501_550.tex",
+        "line": 1759,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 4, 1]",
+        "snippet": "\\uth{3} & \\uth{2} & \\uth{Q} & \\uth{1} \\\\\n2Q & 1 & 2Q\\cos\\tfrac{1}{2}\\pi u & 1 \\\\\n-2Q & 1 & 2Q\\cos\\tfrac{1}{2}\\pi u & 1 \\\\\n= 0;"
+      },
+      {
+        "file": "7082fce01f7af870__cayley_vol02_pages_053_104.tex",
+        "line": 2023,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 4, 4, 4]",
+        "snippet": "1 & \\lambda & \\mu & \\nu & \\ldots \\\\\n\\mathfrak{A} & \\mathfrak{H} & \\mathfrak{G} & \\ldots \\\\\n\\lambda & \\mu & \\nu & \\ldots \\\\\n\\mathfrak{H} & \\mathfrak{B} & \\mathfr"
+      },
+      {
+        "file": "7082fce01f7af870__cayley_vol02_pages_053_104.tex",
+        "line": 2051,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 4, 4, 4]",
+        "snippet": "1 & \\lambda & \\mu & \\nu & \\ldots \\\\\n\\mathfrak{A} & \\mathfrak{H} & \\mathfrak{G} & \\ldots \\\\\n\\lambda & \\mu & \\nu & \\ldots \\\\\n\\mathfrak{H} & \\mathfrak{B} & \\mathfr"
+      },
+      {
+        "file": "7082fce01f7af870__cayley_vol02_pages_053_104.tex",
+        "line": 2063,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 4, 4, 4]",
+        "snippet": "x & y & z & \\ldots & w \\\\\n\\sqrt{\\mathfrak{A}} & \\sqrt{\\mathfrak{B}} & \\sqrt{\\mathfrak{C}} & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\mathfrak{H} & \\mathfrak{G} & \\ldots"
+      },
+      {
+        "file": "7082fce01f7af870__cayley_vol02_pages_053_104.tex",
+        "line": 2075,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5, 4, 4]",
+        "snippet": "x & y & z & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\sqrt{\\mathfrak{B}} & \\sqrt{\\mathfrak{C}} & \\ldots \\\\\nX & a & \\mathfrak{H} & \\mathfrak{G} & \\ldots \\\\\n\\sqrt{\\mathfra"
+      },
+      {
+        "file": "7082fce01f7af870__cayley_vol02_pages_053_104.tex",
+        "line": 2083,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5, 4, 4]",
+        "snippet": "x & y & z & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\sqrt{\\mathfrak{B}} & \\sqrt{\\mathfrak{C}} & \\ldots \\\\\nY & \\mathfrak{A} & b & \\mathfrak{G} & \\ldots \\\\\n\\sqrt{\\mathfra"
+      },
+      {
+        "file": "7082fce01f7af870__cayley_vol02_pages_053_104.tex",
+        "line": 2098,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 4, 4]",
+        "snippet": "1 & X & \\sqrt{\\mathfrak{B}} & \\sqrt{\\mathfrak{C}} & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\mathfrak{H} & \\mathfrak{G} & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\sqrt{\\mathfra"
+      },
+      {
+        "file": "7082fce01f7af870__cayley_vol02_pages_053_104.tex",
+        "line": 2104,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 4, 4]",
+        "snippet": "1 & Y & \\sqrt{\\mathfrak{B}} & \\sqrt{\\mathfrak{C}} & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\mathfrak{H} & \\mathfrak{G} & \\ldots \\\\\n\\sqrt{\\mathfrak{A}} & \\sqrt{\\mathfra"
+      },
+      {
+        "file": "7495f891ce4606ff__cayley_vol11_pages_351_375.tex",
+        "line": 519,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 4, 5, 5]",
+        "snippet": "a,&a',&\\alpha,&\\alpha',&\\alpha''\\\\ b,&b',&\\beta',&\\beta'',\\\\ c,&c',&\\gamma,&\\gamma',&\\gamma''\\\\ F,&G,&F_{1}-\\tfrac{1}{2}E_{2},&\\tfrac{1}{2}G_{1},&"
+      },
+      {
+        "file": "7495f891ce4606ff__cayley_vol11_pages_351_375.tex",
+        "line": 1397,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 3, 3]",
+        "snippet": "a\\xi^{2}+2l\\eta\\zeta,&\\ldots,&a'\\xi^{2}+2l'\\eta\\zeta,&\\partial_{\\xi}F\\\\ b,\\ldots=2l\\eta\\zeta,&&b\\ldots F\\\\ \\ldots+2l\\eta&&\\ldots+2l'F"
+      },
+      {
+        "file": "781e5b5c1ff1f2b1__cayley_vol04_pages_376_400.tex",
+        "line": 113,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "3x3 symmetric matrix (2 non-trivial sym pairs) breaks symmetry at: (2,3)='l\\lambda' vs (3,2)='l\\nu'",
+        "snippet": "\\lambda, & l\\nu, & l\\mu \\\\\nl\\nu, & \\mu, & l\\lambda \\\\\nl\\mu, & l\\nu, & \\nu"
+      },
+      {
+        "file": "7fa30d042bca88d5__cayley_vol05_pages_301_350.tex",
+        "line": 199,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (5 non-trivial sym pairs) breaks symmetry at: (3,4)='M' vs (4,3)='N'",
+        "snippet": "A, & H, & G, & L, \\\\\nH, & B, & F, & M, \\\\\nG, & F, & C, & M, \\\\\nL, & M, & N, & F,"
+      },
+      {
+        "file": "817f6b78662bda13__cayley_vol02_pages_301_350.tex",
+        "line": 1291,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (4 non-trivial sym pairs) breaks symmetry at: (2,3)='\\frac16\\partial_x\\partial_yU' vs (3,2)='\\frac16\\partial_y\\partial_xU'; (2,4)='\\frac16\\partial_x\\partial_zU' vs (4,2)='\\frac16\\partial_z\\partial_xU'",
+        "snippet": "{} & \\partial_x HU & \\partial_y HU & \\partial_z HU \\\\[2pt]\n\\partial_x HU & \\frac16\\partial_x^2 U & \\frac16\\partial_x\\partial_y U & \\frac16\\partial_x\\partial_z U \\\\[2pt]\n\\partial_y "
+      },
+      {
+        "file": "81d589a75f9b5fb4__cayley_vol09_pages_051_075.tex",
+        "line": 51,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [11, 11, 11, 11, 11, 10]",
+        "snippet": "& 1\\!-\\!3 & 1\\!-\\!5 & 1\\!-\\!7 & 1\\!-\\!9 & 3\\!-\\!5 & 3\\!-\\!7 & 3\\!-\\!9 & 5\\!-\\!7 & 5\\!-\\!9 & 7\\!-\\!9 \\\\\\hline\n            & -\\,- & -\\,+ & -\\,+ & -\\,- & -\\,+ & -\\"
+      },
+      {
+        "file": "8389cdd3e0f105d6__cayley_vol13_pages_126_150.tex",
+        "line": 1380,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]",
+        "snippet": "- & - & - & - & -\\\\\nab, & ab\\,.\\,def, & ad\\,.\\,be\\,.\\,cf, & adbecf,\\\\\nac, & ab\\,.\\,dfe, & ad\\,.\\,bf\\,.\\,ce, & adbfce,\\\\\nbc, & ac\\,.\\,def, & ae\\,.\\,bd\\,.\\,cf, & "
+      },
+      {
+        "file": "877ddb47a09a3c35__cayley_vol04_pages_301_325.tex",
+        "line": 1202,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",
+        "snippet": "C: & {-1}\\cdot c, & \\text{leading term};\\\\\nD: & {+1}\\cdot d, & \\\\\nE: & b d\\ {-}\\,2,\\quad c^2\\ {-}\\,1, & \\\\\nF: & 6\\,a b c d\\ {+}\\,2,\\quad a c^3\\ {+}\\,2, & \\\\\nG: "
+      },
+      {
+        "file": "900c95dbdba4e279__cayley_vol09_pages_501_550.tex",
+        "line": 51,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 4, 3, 3, 3, 3]",
+        "snippet": "x^{-m-1} & x^{-m} & x^{-m+1} & x^{-m+2}\\\\\n\\hline\n& (m-1\\,p+m+n-1\\,q)A, & (m-1\\,p+m+n-1\\,q)B, & (m-1)A,\\quad (m-1)B\\\\\n-m(p^2+pq)A, & -(m-1)(p^2+pq)B, & \\\\n-m(2p+"
+      },
+      {
+        "file": "982712278502bdf0__cayley_vol01_pages_417_468.tex",
+        "line": 1391,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5, 5]",
+        "snippet": "a, & 3b, & 3c, & d \\\\\nb, & 3c, & 3d, & e \\\\\na, & 3b, & 3c, & d, & \\cdot \\\\\nb, & 3c, & 3d, & e, & \\cdot"
+      },
+      {
+        "file": "9a47d0945bb929f6__cayley_vol02_pages_313_364.tex",
+        "line": 938,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 5, 6, 6]",
+        "snippet": "a, & 4b, & 6c, & 4d, & e \\\\\na, & 4b, & 6c, & 4d, & e \\\\\n  & b, & 4c, & 6d, & 4e, & f \\\\\n  & b, & 4c, & 6d, & 4e, & f"
+      },
+      {
+        "file": "9a82397ce28bfeb4__cayley_vol12_pages_151_200.tex",
+        "line": 128,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [2, 3, 6]",
+        "snippet": "(\\rho, \\sigma, \\tau)^2, & H \\\\\n4 \\cdot 1^3 2, & 6 \\cdot 1^2 2^2, & 4 \\cdot 12^3 \\\\\na, & b, & c, & f, & g, & h"
+      },
+      {
+        "file": "9bd8d0dcf53ebbd1__cayley_vol02_pages_417_468.tex",
+        "line": 344,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [6, 5, 4, 3, 2, 1]",
+        "snippet": "& e & bd & c^2 & b^2 c & b^4 \\\\ \\hline\n(4) & -4 & +4 & -2 & +1 \\\\\n(31) & +4 & -3 & +1 \\\\\n(2^2) & -2 & +1 \\\\\n(21^2) & +1 \\\\\n(1^4)"
+      },
+      {
+        "file": "9bd8d0dcf53ebbd1__cayley_vol02_pages_417_468.tex",
+        "line": 373,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [8, 7, 6, 5, 4, 4, 3, 2]",
+        "snippet": "& f & be & cd & b^2 d & bc^2 & b^3 c & b^5 \\\\ \\hline\n(5) & -5 & +5 & -5 & +5 & -5 & +1 \\\\\n(41) & +5 & -5 & +3 & -2 & +1 \\\\\n(32) & -5 & +3 & -1 & +1 \\\\\n(31^2) & "
+      },
+      {
+        "file": "9bd8d0dcf53ebbd1__cayley_vol02_pages_417_468.tex",
+        "line": 418,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [12, 12, 10, 9, 8, 6, 6, 5, 4, 3, 2, 1]",
+        "snippet": "& g & bf & ce & b^2 e & d^2 & bcd & b^3 d & c^3 & b^2 c^2 & b^4 c & b^6 \\\\ \\hline\n(6) & -6 & +6 & -3 & +6 & -1 & +3 & -2 & +1 & -1 & +1 & -1 \\\\\n(51) & +6 & -5 &"
+      },
+      {
+        "file": "9bd8d0dcf53ebbd1__cayley_vol02_pages_417_468.tex",
+        "line": 652,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 4, 3, 4]",
+        "snippet": "a & b & c \\\\\n  & a & b & c \\\\\np & q & r \\\\\n  & p & q & r"
+      },
+      {
+        "file": "9bd8d0dcf53ebbd1__cayley_vol02_pages_417_468.tex",
+        "line": 663,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 2, 4, 4, 4, 3, 2]",
+        "snippet": "& r^2 & qr & q^2 \\\\\n\\hline\na^2 & +1 \\\\\nar & & -2 & +1 \\\\\nac & & & +1 \\\\\nb^2 & & & +1 \\\\\nbc & & \\\\\nc^2 & +1"
+      },
+      {
+        "file": "9cfca1b37b3425ba__cayley_vol01_pages_053_104.tex",
+        "line": 1874,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [3, 3, 2]",
+        "snippet": "A &=& \\lambda\\alpha + \\lambda'\\alpha' + \\lambda''\\alpha'' + \\ldots, \\\\\nB &=& \\lambda\\beta + \\lambda'\\beta' + \\lambda''\\beta'' + \\ldots, \\\\\n&\\&\\text{c.} \\\\"
+      },
+      {
+        "file": "9cfca1b37b3425ba__cayley_vol01_pages_053_104.tex",
+        "line": 3075,
+        "check": "colspec_overflow",
+        "severity": "ERROR",
+        "msg": "Array row has 4 cols but colspec 'ccc' defines 3",
+        "snippet": "a, & d, & g \\\\\n-3 & a, & e, & f \\\\\n-3 & b, & c, & g"
+      },
+      {
+        "file": "a835b447d412722f__cayley_vol04_pages_053_104.tex",
+        "line": 629,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 4, 5, 5, 5]",
+        "snippet": "7ac-6b^2 & -2ab & a^2 & +K \\\\\n2bc & 12ac-16b^2 & 2ab & \\\\\nc^2 & -2bc & 7ac-6b^2 & \\\\\n& a_1 & 7ac-6b^2 & -2ab & a^2 \\\\\n& 2b_1 & 2bc & 12ac-16b^2 & 2ab \\\\\n& c_1 &"
+      },
+      {
+        "file": "a835b447d412722f__cayley_vol04_pages_053_104.tex",
+        "line": 748,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (4 non-trivial sym pairs) breaks symmetry at: (1,4)='d-\\lambda' vs (4,1)='d+\\lambda'; (2,3)='d+\\tfrac12\\lambda' vs (3,2)='d-\\tfrac12\\lambda'",
+        "snippet": "a & b & c & d-\\lambda \\\\\nb & c & d+\\tfrac12\\lambda & e \\\\\nc & d-\\tfrac12\\lambda & e & f \\\\\nd+\\lambda & e & f & g"
+      },
+      {
+        "file": "a835b447d412722f__cayley_vol04_pages_053_104.tex",
+        "line": 1007,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [6, 6, 6, 6, 6, 7]",
+        "snippet": "F, & -a-r, & 0, & 0, & 0, & 0 \\\\\nG, & 0, & -b-s, & 0, & 0, & 0 \\\\\nH, & 0, & 0, & -c-t, & 0, & 0 \\\\\nI, & 0, & 0, & 0, & -r', & 0 \\\\\nJ, & 0, & 0, & 0, & 0, & -s' "
+      },
+      {
+        "file": "a835b447d412722f__cayley_vol04_pages_053_104.tex",
+        "line": 1085,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [6, 6, 6, 6, 6, 7]",
+        "snippet": "f\\alpha+\\text{etc.} & \\alpha'+\\beta'+\\gamma' & 0 & 0 & 0 & 0 \\\\\ng\\alpha+\\text{etc.} & 0 & \\delta'+\\epsilon'+\\zeta' & 0 & 0 & 0 \\\\\nh\\alpha+\\text{etc.} & 0 & 0 & "
+      },
+      {
+        "file": "a9686ec0a494bbcc__cayley_vol10_pages_451_500.tex",
+        "line": 124,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged matrix row lengths: [10, 9]",
+        "snippet": "1, & 2, & 3, & 4, & / & 5, & \\backslash & 6, & 7, & 8 \\\\ & 12, & 13, & 14, & 15, & & 67, & 68, & 78"
+      },
+      {
+        "file": "a9686ec0a494bbcc__cayley_vol10_pages_451_500.tex",
+        "line": 1064,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged matrix row lengths: [2, 1]",
+        "snippet": "u + u' & u - u' \\\\ A \\cdot B - B \\cdot A,"
+      },
+      {
+        "file": "aa079b44551a5437__cayley_vol04_pages_261_312.tex",
+        "line": 479,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]",
+        "snippet": "\\hline\na^{6} & \\theta^{4} \\times \\\\\na^{4}\\surd D & \\theta^{3} \\times \\\\\na^{2} & \\theta^{2} \\times \\\\\n\\surd D & \\theta \\times \\\\\nD & 1 \\times \\\\\n\\hline\n& +1 & \\t"
+      },
+      {
+        "file": "aa079b44551a5437__cayley_vol04_pages_261_312.tex",
+        "line": 538,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]",
+        "snippet": "\\hline\na^{8} & \\theta^{5} \\times \\\\\na^{6}\\surd D & \\theta^{4} \\times \\\\\na^{4} & \\theta^{3} \\times \\\\\na^{2}\\surd D & \\theta^{2} \\times \\\\\n\\surd D & \\theta \\times"
+      },
+      {
+        "file": "aa079b44551a5437__cayley_vol04_pages_261_312.tex",
+        "line": 599,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 2, 2, 3, 3, 3]",
+        "snippet": "\\hline\na^{2} & \\theta^{2} \\times \\\\\n\\surd\\nabla & \\theta \\times \\\\\n\\nabla & 1 \\times \\\\\n\\hline\n& +1 & \\theta^{2}\\quad 0 \\\\\n& & \\theta\\quad 9ac-3b^{2} \\\\\n& & 1\\q"
+      },
+      {
+        "file": "aa079b44551a5437__cayley_vol04_pages_261_312.tex",
+        "line": 615,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]",
+        "snippet": "\\hline\na^{6} & \\theta^{4} \\times \\\\\n96a^{3}\\surd D & \\theta^{3} \\times \\\\\n512D & \\theta^{2} \\times \\\\\n256\\surd D & \\theta \\times \\\\\n256D & 1 \\times \\\\\n\\hline\n& "
+      },
+      {
+        "file": "aa079b44551a5437__cayley_vol04_pages_261_312.tex",
+        "line": 641,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]",
+        "snippet": "\\hline\na^{8} & \\theta^{5} \\times \\\\\n625a^{5}\\surd D & \\theta^{4} \\times \\\\\n12500D & \\theta^{3} \\times \\\\\n15625\\surd D & \\theta^{2} \\times \\\\\n76125a^{3}\\surd D &"
+      },
+      {
+        "file": "ae2308c7900a6258__cayley_vol12_pages_151_175.tex",
+        "line": 94,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 2, 1, 2, 2]",
+        "snippet": "(x,\\,y,\\,z)^{2} & ,\\quad \\Omega'\\\\\n1\\,(x_1,\\,y_1,\\,z_1)^{2} & ,\\quad 4\\,.\\,1^{3}\\,2\\\\\n2\\,(x_1,\\,y_1,\\,z_1\\;\\xi\\,x_2,\\,y_2,\\,z_2),\\;6\\,.\\,1^{2}\\,2^{2}\\\\\n1\\,(x_2,"
+      },
+      {
+        "file": "ae2308c7900a6258__cayley_vol12_pages_151_175.tex",
+        "line": 113,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 2, 1, 2, 2]",
+        "snippet": "(\\rho,\\,\\sigma,\\,\\tau)^{2}     & ,\\quad \\Omega'\\\\\n1\\,(\\rho_1,\\,\\sigma_1,\\,\\tau_1)^{2} & ,\\quad 4\\,.\\,1^{3}\\,2\\\\\n2\\,(\\rho_1,\\,\\sigma_1,\\,\\tau_1\\;\\xi\\,\\rho_2,\\,\\s"
+      },
+      {
+        "file": "ae2308c7900a6258__cayley_vol12_pages_151_175.tex",
+        "line": 188,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 4, 4, 3]",
+        "snippet": "x, & y, & z, & \\Omega'\\\\\nx_1, & y_1, & z_1, & 3\\,.\\,1^{2}\\,2\\\\\nx_2, & y_2, & z_2, & 3\\,.\\,1\\,2^{2}\\\\\nx_3, & y_3, & z_3,"
+      },
+      {
+        "file": "ae2308c7900a6258__cayley_vol12_pages_151_175.tex",
+        "line": 874,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 2, 1, 2, 2, 2, 2]",
+        "snippet": "(x,\\,y,\\,z)^{2} & ,\\quad \\Omega\\\\\n1\\,(x_1,\\,y_1,\\,z_1)^{2} & ,\\quad 4\\,.\\,1^{3}\\,2\\\\\n2\\,(x_1,\\,y_1,\\,z_1\\;\\xi\\,x_2,\\,y_2,\\,z_2),\\;6\\,.\\,1^{2}\\,2^{2}\\\\\n1\\,(x_2,\\"
+      },
+      {
+        "file": "ae568d7c77d74555__cayley_vol05_pages_301_350.tex",
+        "line": 199,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (5 non-trivial sym pairs) breaks symmetry at: (3,4)='M' vs (4,3)='N'",
+        "snippet": "A, & H, & G, & L, \\\\\nH, & B, & F, & M, \\\\\nG, & F, & C, & M, \\\\\nL, & M, & N, & F,"
+      },
+      {
+        "file": "af4882e98a5c90c9__cayley_vol01_pages_076_100.tex",
+        "line": 487,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [3, 3, 3, 3, 2]",
+        "snippet": "A &=& \\lambda\\alpha+\\lambda'\\alpha'+\\lambda''\\alpha''+\\ldots, \\\\\nB &=& \\lambda\\beta+\\lambda'\\beta'+\\lambda''\\beta''+\\ldots, \\\\\nA' &=& \\mu\\alpha+\\mu'\\alpha'+\\mu'"
+      },
+      {
+        "file": "af4882e98a5c90c9__cayley_vol01_pages_076_100.tex",
+        "line": 730,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [3, 3, 2]",
+        "snippet": "{}_1a_{t_1\\ldots},& {}_1'a_{t_1'\\ldots},&\\ldots \\\\\n{}_2a_{t_2\\ldots},& {}_2'a_{t_2'\\ldots},&\\ldots \\\\\n\\partial_{r_\\alpha st\\ldots},&\\ldots"
+      },
+      {
+        "file": "af4882e98a5c90c9__cayley_vol01_pages_076_100.tex",
+        "line": 742,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [3, 3, 2]",
+        "snippet": "{}_1a_{t_1'\\ldots},& {}_1'a_{t_1''\\ldots},&\\ldots\\ (m\\text{ terms}) \\\\\n{}_2a_{t_2'\\ldots},& {}_2'a_{t_2''\\ldots},&\\ldots \\\\\n\\partial_{r_\\alpha st\\ldots},&\\ldots"
+      },
+      {
+        "file": "af5585e477d9c146__cayley_vol07_pages_101_150.tex",
+        "line": 680,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 4]",
+        "snippet": "P, & Q, & R, & S, & T, \\ldots \\\\\n\\partial_x, & \\partial_y, & \\partial_z, & \\partial_w"
+      },
+      {
+        "file": "b140f5c4c2b9a8c5__cayley_vol08_pages_367_416.tex",
+        "line": 969,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [15, 15, 15, 14]",
+        "snippet": "A&=&-10d^2&&B&=&d^4&&C&=&-8d^6&&\\Delta&=&0,\\\\\n &&+15ce&& &&-3cd^2e&& &&+36cd^4e&&&&\\\\\n &&&& &&+c^2e^2&& &&-39c^2d^2e^2&&&&\\\\\n &&&& &&&& &&-8c^3e^3.&&&"
+      },
+      {
+        "file": "b317b2c75ec039de__cayley_vol06_pages_051_100.tex",
+        "line": 561,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 3, 4, 4]",
+        "snippet": "1 & a & h \\\\\n1 & h & b \\\\\n1 & h\\alpha + b\\beta & a\\alpha + h\\beta & h\\gamma \\\\\n& a\\alpha + h\\beta & h\\alpha + b\\beta & \\gamma"
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 164,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 3, 4, 4, 4]",
+        "snippet": "p_1 & p_2 & p_3 \\\\\n1 & 1 & 1 \\\\\n\\alpha & \\alpha_1 & \\alpha_2 & \\alpha_3 \\\\\n\\beta & \\beta_1 & \\beta_2 & \\beta_3 \\\\\n\\gamma & \\gamma_1 & \\gamma_2 & \\gamma_3"
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 175,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 3, 4, 4, 4]",
+        "snippet": "p_1 & p_2 & p_3 \\\\\n1 & 1 & 1 \\\\\n\\alpha & \\alpha_1 & \\alpha_2 & \\alpha_3 \\\\\n\\beta & \\beta_1 & \\beta_2 & \\beta_3 \\\\\n\\gamma & \\gamma_1 & \\gamma_2 & \\gamma_3"
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 843,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2]",
+        "snippet": "213456 = ab \\cdot ac & 564 = ef \\cdot eb & 645 = dc \\cdot df \\\\\n314256 = ea \\cdot ef & 562 = bd \\cdot ba & 625 = cf \\cdot cd \\\\\n214356 = cf \\cdot ca & 563 = db "
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 971,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5]",
+        "snippet": "a & b & c & d \\\\\nX & Y & Z & W \\\\\np_1 & \\alpha_1 & \\beta_1 & \\gamma_1 & \\delta_1"
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 978,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5]",
+        "snippet": "a' & b' & c' & d' \\\\\nX & Y & Z & W \\\\\np_1 & \\alpha_1 & \\beta_1 & \\gamma_1 & \\delta_1"
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 993,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 4, 5]",
+        "snippet": "a & b & c & d \\\\\n\\alpha_1 & \\beta_1 & \\gamma_1 & \\delta_1 \\\\\nX & Y & Z & W \\\\\np_1 & \\alpha_1 & \\beta_1 & \\gamma_1 & \\delta_1"
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 1023,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 4, 5]",
+        "snippet": "a & b & c & d \\\\\na' & b' & c' & d' \\\\\nX & Y & Z & W \\\\\np_1 & \\alpha_1 & \\beta_1 & \\gamma_1 & \\delta_1"
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 1033,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5, 4]",
+        "snippet": "a & b & c & d \\\\\nX & Y & Z & W \\\\\np_1 & \\alpha_1 & \\beta_1 & \\gamma_1 & \\delta_1 \\\\\na' & b' & c' & d'"
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 1044,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5]",
+        "snippet": "a & b & c & d \\\\\nX & Y & Z & W \\\\\np_1 & \\alpha_1 & \\beta_1 & \\gamma_1 & \\delta_1"
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 1086,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5]",
+        "snippet": "a & b & c & d \\\\\nX & Y & Z & W \\\\\np_1 & \\alpha_1 & \\beta_1 & \\gamma_1 & \\delta_1"
+      },
+      {
+        "file": "b5f1c10aa6adfbd7__cayley_vol01_pages_521_572.tex",
+        "line": 1104,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 4, 5]",
+        "snippet": "a & b & c & d \\\\\nX & Y & Z & W \\\\\np_1 & \\alpha_1 & \\beta_1 & \\gamma_1 & \\delta_1"
+      },
+      {
+        "file": "b768a40d12d326a2__cayley_vol06_pages_451_500.tex",
+        "line": 225,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 3]",
+        "snippet": "12 & w-4\\beta & w-4\\beta & 4\\gamma \\\\\nw-4\\beta & 4\\gamma & -12\\delta"
+      },
+      {
+        "file": "b912b158b6fce6cd__cayley_vol10_pages_026_050.tex",
+        "line": 392,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 3, 4, 4, 4]",
+        "snippet": "1 & a^2 & a^4 \\\\\n1 & b^2g^2 + c^2h^2 + a^2f^2 - (b^2 + c^2)g^2h^2 - (g^2 + h^2)b^2c^2 & -(b^2 - c^2)(g^2 - h^2) \\\\\n\\nu = & + (b^2 - h^2)(c^2 - g^2) & -b^2 - c^2"
+      },
+      {
+        "file": "ba47c73acc01aabf__cayley_vol10_pages_301_350.tex",
+        "line": 264,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [6, 4, 4, 4, 5, 5]",
+        "snippet": "01 & 01 & 012 & 012 & 0123 & 0123\\\\\n1\\ 1 & 2\\ 03 & 3\\ 015 & 4\\ 0127\\\\\n1\\ 2 & 1\\ 1\\ 14 & 21\\ 036 & 31\\ 0158\\\\\n& 2\\ 34\\ 12\\ 156 & & 22\\ 0378\\\\\n& & 3\\ 456\\ 13 & & "
+      },
+      {
+        "file": "baf8ce1de91916c0__cayley_vol06_pages_301_350.tex",
+        "line": 157,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 6, 5, 6]",
+        "snippet": "a, & 4b, & 6c, & 4d, & e \\\\\n  & a, & 4b, & 6c, & 4d, & e \\\\\nb, & 4c, & 6d, & 4e, & f \\\\\n  & b, & 4c, & 6d, & 4e, & f"
+      },
+      {
+        "file": "bc1f30ce102f98b7__cayley_vol01_pages_401_425.tex",
+        "line": 814,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 3, 3, 4, 4, 4]",
+        "snippet": "\\cdot & 2bc & na \\\\ b, & a, & \\cdot \\\\ 3d, & 2bc, & b \\\\ c, & cb, & 4e, & n-1\\,b \\\\ d & & 3de, & n-2\\,c \\\\ e d & & &"
+      },
+      {
+        "file": "bfd31a89fa58662e__cayley_vol05_pages_451_475.tex",
+        "line": 574,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (4 non-trivial sym pairs) breaks symmetry at: (1,4)='\\alpha' vs (4,1)='\\delta'; (2,3)='\\beta' vs (3,2)='\\gamma'",
+        "snippet": "\\cdot & \\cdot & \\cdot & \\alpha \\\\ \\cdot & \\cdot & \\beta & \\cdot \\\\ \\cdot & \\gamma & \\cdot & \\cdot \\\\ \\delta & \\cdot & \\cdot & \\cdot"
+      },
+      {
+        "file": "bfd31a89fa58662e__cayley_vol05_pages_451_475.tex",
+        "line": 575,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (4 non-trivial sym pairs) breaks symmetry at: (1,4)='\\delta^{-1}' vs (4,1)='\\alpha^{-1}'; (2,3)='\\gamma^{-1}' vs (3,2)='\\beta^{-1}'",
+        "snippet": "\\cdot & \\cdot & \\cdot & \\delta^{-1} \\\\ \\cdot & \\cdot & \\gamma^{-1} & \\cdot \\\\ \\cdot & \\beta^{-1} & \\cdot & \\cdot \\\\ \\alpha^{-1} & \\cdot & \\cdot & \\cdot"
+      },
+      {
+        "file": "bfd31a89fa58662e__cayley_vol05_pages_451_475.tex",
+        "line": 603,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (4 non-trivial sym pairs) breaks symmetry at: (1,4)='l-1' vs (4,1)='l+1'; (2,3)='f-1' vs (3,2)='f+1'",
+        "snippet": "a & h & g & l - 1 \\\\ h & b & f - 1 & m \\\\ g & f + 1 & c & n \\\\ l + 1 & m & n & d"
+      },
+      {
+        "file": "bfd31a89fa58662e__cayley_vol05_pages_451_475.tex",
+        "line": 625,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (4 non-trivial sym pairs) breaks symmetry at: (1,4)='l+1' vs (4,1)='l-1'; (2,3)='f+1' vs (3,2)='f-1'",
+        "snippet": "a & h & g & l + 1 \\\\ h & b & f + 1 & m \\\\ g & f - 1 & c & n \\\\ l - 1 & m & n & d"
+      },
+      {
+        "file": "c2b5468c495a249a__cayley_vol06_pages_301_350.tex",
+        "line": 157,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 6, 5, 6]",
+        "snippet": "a, & 4b, & 6c, & 4d, & e \\\\\n  & a, & 4b, & 6c, & 4d, & e \\\\\nb, & 4c, & 6d, & 4e, & f \\\\\n  & b, & 4c, & 6d, & 4e, & f"
+      },
+      {
+        "file": "c8d0534705240321__cayley_vol04_pages_157_208.tex",
+        "line": 557,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 4, 3, 2, 1]",
+        "snippet": "1, & \\beta, & \\beta(\\beta-2), & \\beta(\\beta-2)(\\beta-4), & \\beta(\\beta-2)(\\beta-4)(\\beta-6),\\ \\text{etc.}\\ldots\\\\\n1, & \\beta-1, & \\beta^2-4\\beta+1, & \\beta^3-9\\"
+      },
+      {
+        "file": "cc7afafba16f2fd9__cayley_vol02_pages_401_450.tex",
+        "line": 431,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 1, 1, 1]",
+        "snippet": "-3 l \\alpha^2 + (-1 + 4 l^3)\\beta\\gamma, & -3 l \\beta^2 + (-1 + 4 l^3)\\gamma\\alpha, & -3 l \\gamma^2 + (-1 + 4 l^3)\\alpha\\beta \\\\\nx,\\; -2 l \\alpha,\\; \\gamma,\\; \\"
+      },
+      {
+        "file": "ce923f244f3ad81d__cayley_vol02_pages_313_364.tex",
+        "line": 938,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [5, 5, 6, 6]",
+        "snippet": "a, & 4b, & 6c, & 4d, & e \\\\\na, & 4b, & 6c, & 4d, & e \\\\\n  & b, & 4c, & 6d, & 4e, & f \\\\\n  & b, & 4c, & 6d, & 4e, & f"
+      },
+      {
+        "file": "d02e692847a19156__cayley_vol13_pages_451_500.tex",
+        "line": 703,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 5, 6, 5, 6, 7]",
+        "snippet": "A_{0}, & A_{1}, & A_{2}, & A_{3}, \\\\\n& A_{0}, & A_{1}, & A_{2}, & A_{3}, \\\\\n& & A_{0}, & A_{1}, & A_{2}, & A_{3}, \\\\\nB_{0}, & B_{1}, & B_{2}, & B_{3}, & B_{4}, "
+      },
+      {
+        "file": "d02e692847a19156__cayley_vol13_pages_451_500.tex",
+        "line": 716,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged matrix row lengths: [4, 5, 5, 6]",
+        "snippet": "A_{0}, & A_{1}, & A_{2}, & A_{3}, \\\\\n& A_{0}, & A_{1}, & A_{2}, & A_{3}, \\\\\nB_{0}, & B_{1}, & B_{2}, & B_{3}, & B_{4}, \\\\\n& B_{0}, & B_{1}, & B_{2}, & B_{3}, & "
+      },
+      {
+        "file": "d38ce4d215e5c3c0__cayley_vol09_pages_501_525.tex",
+        "line": 153,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [2, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2]",
+        "snippet": "\\hline\n\\text{Partitions.} & \\text{No.} = \\\\\n\\hline\n0 & 1 \\\\\n\\hline\n1 \\\\ 1' & 2 \\\\\n\\hline\n2 \\\\ 1,1 \\\\ 1, 1' \\\\ 1', 1' & 4 \\\\\n\\hline\n3 \\\\ 2, 1 \\\\ 2, 1' \\\\ 1, 1, 1"
+      },
+      {
+        "file": "dc3ae6507847f2bf__cayley_vol13_pages_051_100.tex",
+        "line": 676,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (5 non-trivial sym pairs) breaks symmetry at: (2,3)='a' vs (3,2)='d'",
+        "snippet": "d & c & b & a \\\\\nc & d & a & b \\\\\nb & d & a & c \\\\\na & b & c & d"
+      },
+      {
+        "file": "de9f3411f659c846__cayley_vol12_pages_151_200.tex",
+        "line": 128,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [2, 3, 6]",
+        "snippet": "(\\rho, \\sigma, \\tau)^2, & H \\\\\n4 \\cdot 1^3 2, & 6 \\cdot 1^2 2^2, & 4 \\cdot 12^3 \\\\\na, & b, & c, & f, & g, & h"
+      },
+      {
+        "file": "ed53f423dc9b70ca__cayley_vol06_pages_451_500.tex",
+        "line": 225,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [4, 3]",
+        "snippet": "12 & w-4\\beta & w-4\\beta & 4\\gamma \\\\\nw-4\\beta & 4\\gamma & -12\\delta"
+      },
+      {
+        "file": "f53200878a4859d5__cayley_vol04_pages_026_050.tex",
+        "line": 802,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 4, 3, 4]",
+        "snippet": "x^2, & 2xy, & y^2\\\\\n\\mathfrak{a}, & 7\\mathfrak{a}\\mathfrak{c}-6\\mathfrak{b}^2, & -2\\mathfrak{a}\\mathfrak{b}, & 2\\mathfrak{a}\\mathfrak{b}\\\\\n2\\mathfrak{b}, & -2\\m"
+      },
+      {
+        "file": "f53200878a4859d5__cayley_vol04_pages_026_050.tex",
+        "line": 908,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "4x4 symmetric matrix (4 non-trivial sym pairs) breaks symmetry at: (1,4)='d-\\lambda' vs (4,1)='d+\\lambda'; (2,3)='d+\\tfrac{1}{2}\\lambda' vs (3,2)='d-\\tfrac{1}{2}\\lambda'",
+        "snippet": "a, & b, & c, & d-\\lambda\\\\\nb, & c, & d+\\tfrac{1}{2}\\lambda, & e\\\\\nc, & d-\\tfrac{1}{2}\\lambda, & e, & f\\\\\nd+\\lambda, & e, & f, & g"
+      },
+      {
+        "file": "f564c91ef049de38__cayley_vol04_pages_417_468.tex",
+        "line": 941,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 3, 2]",
+        "snippet": "\\lambda & \\mu & \\nu\\\\\n\\lambda' & \\mu' & \\nu'\\\\\npx+\\sigma y+\\tau z & p'x+\\sigma'y+\\tau'z"
+      },
+      {
+        "file": "f564c91ef049de38__cayley_vol04_pages_417_468.tex",
+        "line": 946,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged vmatrix row lengths: [3, 3, 2]",
+        "snippet": "p & \\sigma & \\tau\\\\\np' & \\sigma' & \\tau'\\\\\n\\lambda x+\\mu y+\\nu z & \\lambda'x+\\mu'y+\\nu'z"
+      },
+      {
+        "file": "fa5b91c00eaf46a2__cayley_vol13_pages_376_400.tex",
+        "line": 434,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4]",
+        "snippet": "& 3H & -2E^2 & =\\\\\\hline\ndf & 3 & & 3\\\\\ne^2 & 0 & -2 & -2\\\\\nbcf & -9 & & -9\\\\\nbde & -15 & +16 & +1\\\\\nc^2e & +30 & -12 & -18\\\\\nb^2f & -9 & & -9\\\\\n& -15 & & -15\\\\"
+      },
+      {
+        "file": "fcedc3442252c0d6__cayley_vol10_pages_566_575.tex",
+        "line": 418,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 4, 3, 3, 2]",
+        "snippet": "AC,&AE,&AF,&AH,\\\\\nBD,&BE,&BG,&BH,\\\\\nCF,&CG,&GH,\\\\\nDE,&DF,&DG,\\\\\nEG,&FH,"
+      },
+      {
+        "file": "fea3adfc11a1858f__cayley_vol04_pages_351_400.tex",
+        "line": 879,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [4, 2, 2, 3, 3, 4, 4]",
+        "snippet": "& B^{2} & BC & C^{2} \\\\\n\\hline\nac & +1 \\\\\nb^{2} & -1 \\\\\nad & & +1 \\\\\nbc & & -1 \\\\\nbd & & & +1 \\\\\nc^{2} & & & -1"
+      },
+      {
+        "file": "fea3adfc11a1858f__cayley_vol04_pages_351_400.tex",
+        "line": 891,
+        "check": "jagged_matrix",
+        "severity": "ERROR",
+        "msg": "Jagged array row lengths: [5, 4, 5, 6, 7]",
+        "snippet": "& B^{3} & B^{2}C & BC^{2} & C^{3} \\\\\n\\hline\nabc & +1 & -3 & +2 \\\\\nabd & & +3 & -6 & +3 \\\\\nac^{2} & & & -3 & +6 & -3 \\\\\nad^{2} & & & & -1 & +3 & -2"
+      },
+      {
+        "file": "fed745829a7a9614__cayley_vol12_pages_001_050.tex",
+        "line": 485,
+        "check": "near_symmetric_matrix_slip",
+        "severity": "HIGH",
+        "msg": "3x3 symmetric matrix (2 non-trivial sym pairs) breaks symmetry at: (2,3)='1.2' vs (3,2)='2.1'",
+        "snippet": "12.12, & 1.12, & 2.12 \\\\\n1.12, & 1.1, & 1.2 \\\\\n2.12, & 2.1, & 2.2"
+      }
+    ]
+  }
+}

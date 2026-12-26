@@ -1,0 +1,53 @@
+{
+  "model_kind": "chandra",
+  "model_path": "C:\\Users\\Floris\\Documents\\local_math_ocr_lab_20261225\\hf_models\\datalab-to__chandra-ocr-2",
+  "quantization": "4-bit NF4",
+  "n_train": 1696,
+  "n_val": 77,
+  "epochs": 2,
+  "lora_r": 32,
+  "max_side": 1280,
+  "tune_vit_top": true,
+  "best_val_loss": 0.0349,
+  "total_train_sec": 12310.7,
+  "peak_vram_alloc_gb": 8.27,
+  "history": [
+    {
+      "epoch": 0,
+      "val_loss": 0.2195
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.0603,
+      "val_loss": 0.0369,
+      "sec": 5827.4,
+      "ooms": 0,
+      "skipped": 4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0208,
+      "val_loss": 0.0349,
+      "sec": 6478.6,
+      "ooms": 0,
+      "skipped": 4
+    }
+  ],
+  "eval_bench18_1x_meta": {
+    "model": "chandra_multiauthor_lora_1x",
+    "avg_sec_per_page": 156.3,
+    "peak_vram_alloc_gb": 5.04,
+    "peak_vram_res_gb": 5.9
+  },
+  "eval_bench18_2bands_meta": {
+    "model": "chandra_multiauthor_lora_2bands",
+    "avg_sec_per_page": 153.82,
+    "peak_vram_alloc_gb": 5.03,
+    "peak_vram_res_gb": 5.74
+  },
+  "eval_hecke20_meta": {
+    "n_pages": 20,
+    "total_diffs": 19,
+    "avg_diffs_per_pg": 0.95
+  }
+}

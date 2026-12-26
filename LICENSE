@@ -1,0 +1,24 @@
+CC0 1.0 Universal (Public Domain Dedication) — Original Scripts, Docs, Benchmarks & Notes
+
+To the extent possible under law, the contributors have waived all copyright and related
+or neighboring rights to the original scripts, documentation, benchmark analyses, and
+status notes in this repository under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+IMPORTANT — UPSTREAM BASE-MODEL LICENSES FOR ADAPTER WEIGHTS:
+Trained LoRA / QLoRA adapter weights distributed via GitHub Releases are derivative works
+of their respective upstream open-weight base models and are governed by those upstream
+licenses (verbatim copies in LICENSES/):
+
+1. dots.mocr adapters (expC1, expI1, expI3a) — Base model: rednote-hilab/dots.mocr
+   License: MIT License (see LICENSES/DOTS_MOCR_MIT.txt)
+
+2. Qwen3-VL-8B-Instruct adapter (expJ) — Base model: Qwen/Qwen3-VL-8B-Instruct
+   License: Apache License 2.0 (see LICENSES/QWEN3_VL_APACHE_2.0.txt)
+
+3. chandra-ocr-2 adapters (expC2, expI2, expI3b) — Base model: datalab-to/chandra-ocr-2
+   License: Modified AI PUBS OpenRAIL-M License (see LICENSES/CHANDRA_OCR_2_OPENRAIL_M.txt)
+   NOTE: Section 8 includes a Share-Alike requirement covering Derivatives and Outputs, and
+   Attachment A restricts commercial use by entities above $2M annual revenue/funding or
+   competing services (personal and research use permitted). Scripts and documentation are
+   explicitly excluded as "Complementary Material" under Section 1(a).

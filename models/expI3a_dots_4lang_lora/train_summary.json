@@ -1,0 +1,53 @@
+{
+  "model_kind": "dots",
+  "model_path": "F:\\user\\Documents\\ag_reader\\gemini\\hf_models\\dots-studio__dots.mocr",
+  "quantization": "bf16",
+  "n_train": 1696,
+  "n_val": 77,
+  "epochs": 2,
+  "lora_r": 32,
+  "max_side": 1280,
+  "tune_vit_top": true,
+  "best_val_loss": 0.0403,
+  "total_train_sec": 6367.8,
+  "peak_vram_alloc_gb": 9.01,
+  "history": [
+    {
+      "epoch": 0,
+      "val_loss": 0.2074
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.0671,
+      "val_loss": 0.0445,
+      "sec": 3236.1,
+      "ooms": 0,
+      "skipped": 16
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0293,
+      "val_loss": 0.0403,
+      "sec": 3131.1,
+      "ooms": 0,
+      "skipped": 15
+    }
+  ],
+  "eval_bench18_1x_meta": {
+    "model": "dots_multiauthor_lora_1x",
+    "avg_sec_per_page": 21.28,
+    "peak_vram_alloc_gb": 7.4,
+    "peak_vram_res_gb": 8.67
+  },
+  "eval_bench18_2bands_meta": {
+    "model": "dots_multiauthor_lora_2bands",
+    "avg_sec_per_page": 20.7,
+    "peak_vram_alloc_gb": 7.39,
+    "peak_vram_res_gb": 8.69
+  },
+  "eval_hecke20_meta": {
+    "n_pages": 20,
+    "total_diffs": 43,
+    "avg_diffs_per_pg": 2.15
+  }
+}
