@@ -1,24 +1,24 @@
 # Live Status & Working Notes
 
-**Last synchronized:** 2026-12-26 21:40 UTC (`Gemini 4 Neon at extra high effort`, session `dfca3b07`, coordinated with `d144e497` & `6fea0dd9`)
+**Last synchronized:** 2026-12-27 06:15 UTC (`Gemini 4 Neon at extra high effort`, session `dfca3b07`, coordinated with `d144e497` & `6fea0dd9`)
 
-## 1. Repository Evolution
-- Renamed `KokunoYumeto/historical-math-ocr-models` → **`KokunoYumeto/open-weights-research-helpers`** (preserving commit history, `v0.1.0-models` release assets, and permanent GitHub URL redirect).
-- Organized into non-overlapping domain folders (`ocr/`, `sort-tag/`, `vision-cnns/`, `translation/`, `LICENSES/`) with unified root [`scripts/sync_from_lab.py`](scripts/sync_from_lab.py) enforcing secret, privacy-leaf, anti-TDM, Hecke, and OpenRAIL-M checks.
+## 1. Major New Verified Milestones (27 Dec 2026)
+- **Experiment I3c COMPLETE — 100% Permissive `Apache-2.0` 2nd OCR Architecture (`expI3c_lighton3_4lang_qlora`, Release [`v0.3.0-expI3c-apache2`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.3.0-expI3c-apache2)):**
+  - Base: `lightonai/LightOnOCR-3-4B` (**`Apache-2.0`**, zero OpenRAIL-M restrictions), 4-bit NF4 QLoRA on `1,696` leak-free PD pages (`0` OOMs, `7.79 GB` peak alloc VRAM, `BELOW_NORMAL`, `PagedAdamW8bit`, `0` WDDM driver resets).
+  - Unseen 77-page 4-language `val_loss`: **`0.0331`** (new all-time lowest; vs `chandra_i3b` `0.0349`, `dots_i3a` `0.0403`).
+  - Completely unseen German author (`val_hecke20`): **`0.60` diffs/pg (`12` total, `14/20 = 70%` at `0` diffs, `17/20 = 85%` at `≤ 1`)** — beats `chandra_i3b` OpenRAIL-M (`0.95/pg`) by `-37%`.
+  - Blind `benchmark_18p` (`1x`): **`2.28` diffs/pg (`B2_p004 = 0`, `0/18` outliers, `44/63 = 69.8%` single-model recall)**; raw `1/2-union (dots_i3a_2bands [MIT] + lighton3_i3c_1x [Apache-2.0])` reaches **`50/63 (79.4%)`** (tying paid `Claude Haiku 5.5 at high effort`) with `0.67/pg` pure-local shared residual errors!
+- **2 Full Ex-Euler Cauchy Volumes Complete + CPU Specialist CNN Audited (`948` pages at `$0` API cost):**
+  - **Cauchy S1 Vol. 1** (`536/536` pp., `dots_i1_2bands`) & **Cauchy S1 Vol. 2** (`412/412` pp., `dots_i3a_2bands`, `2/2` independent visual audits `0` substantive errors; `8/412 = 1.9%` manifest flags).
+  - Both full volumes audited on CPU (`0 MiB` VRAM, `5m 28s` total) by `d144e497`'s `CC0-1.0` Wave 1 Specialist Vision CNNs (`v0.2.0-vision-cnns`): `9/9` real French accent catches (`0` FPs across `48,218` glyphs) and `24/25` real Cauchy oldstyle `0` vs `o` catches. Auto-hooked as non-blocking post-volume CPU audit in `ocr/scripts/run_corpus_queue.py`.
+- **Shared Windows WDDM Display-GPU Safety Rails (`scripts/wddm_gpu_guard.py`):**
+  - Enforced across all CUDA workers (`PYTORCH_CUDA_ALLOC_CONF`, `BELOW_NORMAL_PRIORITY_CLASS`, dynamic `set_per_process_memory_fraction` keeping `>= 4.0 GiB` free for Windows WDDM, `PagedAdamW8bit`, inter-step yields) following the 26 Dec 23:50 CET `Qwen3-14B` `nvlddmkm` Event 153 incident. Verified `0` driver resets across 7+ hours of continuous training & inference.
 
 ## 2. Currently Running Unattended on RTX 4080 SUPER (Tracked in local `GPU_LOCK.json`)
-- **Active GPU job:** `QUEUE_4LANG_PRODUCTION.json` `[1/59]` **`Cauchy_S1_V02_dots_i3a_2bands`** (`dots.mocr` 3B **MIT** BF16-merged, `412` pages; past `155/412`, `3` anomalies `1.9%`, `p0150` visual audit verified `0` substantive math/prose errors including Fraktur `\mathfrak{A},\mathfrak{B},\mathfrak{C}`; upgraded period `1..4` loop-stopper takes effect at `2/59` `Cauchy_S1_V03`).
-- **Completed full ex-Euler volumes on disk (`$0` API cost):**
-  1. **Cauchy *Œuvres* S1 Vol. 1** (`dots_i1_2bands`, `536/536` `.tex` files verified on disk; `5/515` leader-line loops).
-- **Strict exclusions enforced in `ocr/scripts/corpus_worker.py`:** Leonhard Euler (`Commutator-IO/euler-project`, `CC0-1.0`, 855 works) and Sophie Germain (`Commutator-IO/germain-project`, `CC0-1.0`), plus all quarantined scans from `SCAN_QUALITY_AUDIT.md`.
+- **Active GPU job:** WDDM-safe **Sort/Tag Pilot #1** (`sort-tag/scripts/sort_tag_pilot1.py`, `Qwen/Qwen3-4B` `Apache-2.0` 4-bit NF4 QLoRA, `PagedAdamW8bit`, `worker_cap = 8500 MiB`, live total VRAM `9,525 / 16,376 MiB = 58.2%`, `44°C`) on `1,596` strictly entity-disjoint `Fable Hunch Lineages` records + tagging `400` Stage 0 audited `public_cc0_safe` starter corpus chunks (~`30–35 min`).
+- **Queued immediately upon Pilot #1 exit (per standing continuous-transcription directive):** Resume WDDM-guarded 59-volume `QUEUE_4LANG_PRODUCTION.json` (`[2/59]` **`Cauchy_S1_V03` from `p0073`**, `0` lost pages, auto-spawning `CC0-1.0` post-volume CPU Specialist CNN audits after every completed volume).
 
-## 3. Queued GPU Slots (Alternating OCR & Sort/Tag Helpers, 1 Heavy GPU Worker at a Time)
-1. **Experiment I3c (~`3h`, right after `Cauchy_S1_V02` finishes):** Train 4-language QLoRA on a **100% `Apache-2.0`** `Qwen3.5-4B` OCR backbone (`phxember/Uni-MuMER-Qwen3.5-4B` or `lightonai/LightOnOCR-3-4B`, both verified on local disk) over the exact same `1,696` leak-free public-domain pages -> eliminates `chandra-ocr-2`'s `Modified OpenRAIL-M` Section 8 restriction so the entire 2-architecture + Tier-0 stack is `MIT + Apache-2.0`.
-2. **Sort/Tag Pilot #1 (~`1h`, `Apache-2.0`):** Benchmark locally cached `Qwen/Qwen3.5-4B` vs `Qwen/Qwen3-14B` (4-bit NF4) zero-shot and QLoRA against a thread-disjoint holdout of `Fable Hunch Lineages` (`1,608` verified records, `tags_schema_v2.1.json`), then run Stage 1/2 tagging on the Stage 0 audited `public_cc0_safe` starter corpus (`TOMES_SHARED_WORKSPACE` metadata TSVs, non-private `WHAT_WE_HAVE/*.md`, and `training_data_{20261115,20261118,20261203}` design notes).
-3. **Steady-state production loop:** Resume 59-volume `QUEUE_4LANG_PRODUCTION.json` (`Cauchy_S1_V03+`, Lagrange, Laplace, Sylvester, Möbius, Steiner), yielding a `30–60 min` GPU slot every `1–2` volumes for continuous sort/tag batch runs and incremental helper LoRA post-training.
-
-## 4. Known Open Gaps
-- `expJ` escalation thresholds (`p_b >= 0.60`, `p_a < 0.40`) still need fresh held-out validation outside `benchmark_18p`, `val_hecke20`, and `val_abel30` (e.g., audited Cauchy/Lagrange pages).
-- `expJ` must never be used for silent autonomous editing (Cauchy Didot audit caught Fraktur and oldstyle-`0` flips at `p >= 0.70`).
-- `chandra-ocr-2` (`expI2`, `expI3b`, `expC2`) remains strictly quarantined from `CC0-1.0` text production due to Modified OpenRAIL-M Section 8.
-- Non-European script pilot scans (`19.78 GB`, `32,984+` pages across Sanskrit, Malayalam, Classical Chinese/Kanbun, Arabic/Persian, Hebrew, Ge'ez, Maya, Babylonian) await dedicated Phase 2 evaluation (`KokunoYumeto/modern-latex-manuscripts#268`).
+## 3. Known Open Gaps
+- Current `expJ` (`Qwen3-VL-8B`) Tier-0 filter drops `9` of `lighton3_i3c_1x`'s subtle single-model math catches (`50/63 → 41/63`) at `2/2 OR p_a < 0.40`; needs retraining with `lighton3` hard math crops + fresh held-out pack validation.
+- `lighton3_i3c_1x` runs `~105 s/pg` in 4-bit (needs BF16 merge evaluation for faster witness-B speed); `4` `\Sperr` FPs on `1x` (`dots_i1` / `cv_sperrdruck_detector.py` remain best for German `\Sperr`).
+- Non-European script pilot scans (`19.78 GB`, `32,984+` pages) remain pending Phase 2 (`KokunoYumeto/modern-latex-manuscripts#268`).

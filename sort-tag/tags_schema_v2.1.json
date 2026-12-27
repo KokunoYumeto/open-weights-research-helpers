@@ -40,6 +40,7 @@
       "actor:local_chandra_qlora_openrail",
       "actor:local_unimumer_qlora",
       "actor:local_qwen3_vl_tier0",
+      "actor:local_qwen3_4b_tagger",
       "actor:local_qwen3_5_4b_tagger",
       "actor:local_qwen3_14b_tagger",
       "actor:local_digit_cnn",
@@ -116,6 +117,7 @@
       "rights_source:cc0_original_verified_0span",
       "rights_source:public_domain_source",
       "rights_source:third_party_copyrighted_excluded",
+      "rights_source:third_party_restatement_pending_frontier_audit",
       "rights_source:cc_by_nc_nd_antitdm_excluded",
       "rights_source:privacy_circulation_held_excluded",
       "rights_source:openrail_m_isolated",
@@ -146,6 +148,11 @@
     "argument_chain": ["role", "actor", "verdict", "check", "domain", "training", "rights_source", "visibility"],
     "training_view_item": ["role", "actor", "verdict", "check", "domain", "training", "rights_source", "visibility"],
     "corpus_doc_chunk": ["stage", "role", "actor", "epistemic", "verdict", "check", "domain", "training", "rights_source", "visibility"],
+    "conference_thread_turn": ["stage", "role", "actor", "epistemic", "verdict", "check", "domain", "training", "rights_source", "visibility"],
     "policy_blocker": ["stage", "actor", "epistemic", "domain", "training", "rights_source", "visibility"]
+  },
+  "optional_linear_thread_fields": {
+    "conference_thread_turn": ["thread_id", "timestamp_utc", "turn_order", "end_product_ref", "postmortem"],
+    "postmortem_keys": ["what_went_well", "what_failed", "what_to_improve"]
   }
 }

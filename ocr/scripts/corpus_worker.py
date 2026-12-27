@@ -10,6 +10,9 @@ Usage (dots.mocr + Multi-Author LoRA in ocr_consolidate):
     --model-kind dots --adapter C:\Users\Floris\Documents\local_math_ocr_lab_20261225\runs\expI1_dots_multiauthor_19c_lora\best \
     --mode 1x --lang fr
 """
+import os
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True,max_split_size_mb:128")
+
 import argparse
 import gc
 import io
@@ -27,6 +30,7 @@ from PIL import Image
 
 LAB = Path(r"C:\Users\Floris\Documents\local_math_ocr_lab_20261225")
 sys.path.insert(0, str(LAB / "scripts"))
+from wddm_gpu_guard import apply_wddm_guard, wddm_yield
 
 QUARANTINE_SUBSTRINGS = (
     "jacobsteinersge01steigoog",
@@ -169,6 +173,7 @@ def main():
     from run_witness_b_18p import clean_chandra, clean_dots, CHANDRA_PROMPT, DOTS_PROMPT, slice_disjoint_bands, trim_margins
     from norm_witness_b import normalize_tex
 
+    apply_wddm_guard(hard_worker_cap_mib=9500)
     use_adapter = args.adapter and args.adapter != "NONE"
     t_load = time.perf_counter()
     model, processor, mpath = load_base_model(args.model_kind, load_4bit=False)
@@ -270,6 +275,7 @@ def main():
         tex_p.write_text(clean_txt, encoding="utf-8")
         done_times.append(dt)
         processed += 1
+        wddm_yield(0.06, empty_cache=(processed % 5 == 0))
 
         rec = {
             "page": pnum, "src_name": src_name, "wh": list(orig.size), "blank": False,

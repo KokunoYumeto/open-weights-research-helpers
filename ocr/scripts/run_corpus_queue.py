@@ -15,6 +15,8 @@ LAB = Path(r"C:\Users\Floris\Documents\local_math_ocr_lab_20261225")
 PY_DOTS = r"C:\Users\Floris\miniconda3\envs\ocr_consolidate\python.exe"
 PY_CHANDRA = str(LAB / ".venv_tf5" / "Scripts" / "python.exe")
 WORKER = str(LAB / "scripts" / "corpus_worker.py")
+CNN_AUDITOR = Path(r"C:\Users\Floris\Documents\open-weights-research-helpers\vision-cnns\specialist_kit\audit_transcribed_volume.py")
+BELOW_NORMAL_FLAGS = 0x00004000 if sys.platform == "win32" else 0
 
 
 def main():
@@ -78,6 +80,28 @@ def main():
         status["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         args.status_out.write_text(json.dumps(status, indent=2), encoding="utf-8")
         print(f"[QUEUE {idx}/{len(jobs)}] END {name} | rc={rc} | {dt/60.0:.1f} min", flush=True)
+
+        # Spawn zero-VRAM CPU Specialist CNN post-volume auditor (BELOW_NORMAL, non-blocking)
+        if rc == 0 and CNN_AUDITOR.exists():
+            audit_dir = out_dir.parent / "specialist_cnn_audit"
+            if not (audit_dir / "audit_summary.json").exists():
+                acmd = [
+                    PY_DOTS, "-I", "-B", str(CNN_AUDITOR),
+                    "--source", str(src),
+                    "--tex-dir", str(out_dir / "pages"),
+                    "--out-dir", str(audit_dir),
+                    "--workers", "4",
+                    "--threads", "6",
+                ]
+                if lang == "fr":
+                    acmd.append("--didot-0o")
+                try:
+                    audit_dir.mkdir(parents=True, exist_ok=True)
+                    log_f = (audit_dir / "audit_stdout.log").open("w", encoding="utf-8")
+                    subprocess.Popen(acmd, stdout=log_f, stderr=subprocess.STDOUT, creationflags=BELOW_NORMAL_FLAGS)
+                    print(f"  [POST-AUDIT] Spawned CPU Specialist CNN audit -> {audit_dir}", flush=True)
+                except Exception as exc:
+                    print(f"  [POST-AUDIT] Failed to launch CNN audit: {exc}", flush=True)
 
     print("[QUEUE ALL COMPLETE]", flush=True)
 

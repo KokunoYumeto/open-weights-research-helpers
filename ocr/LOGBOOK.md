@@ -633,3 +633,108 @@ Measured on **completely unseen Cayley Vol. II** (`12` pages, `7,002` tokens, `2
    - **Safe & permissive assets:** Bulk production queue `QUEUE_4LANG_PRODUCTION.json` runs **`dots_i3a_2bands` (`dots.mocr` = MIT)** and Tier-0 verifier **`expJ`** runs **`Qwen3-VL-8B-Instruct` (Apache-2.0)** — zero OpenRAIL-M contamination.
    - **Isolation rule:** Keep `chandra-ocr-2` (`expI2`, `expI3b`) strictly isolated from `CC0-1.0` text release pipelines (use only for internal research / diff-flagging where its text is not copied into `CC0-1.0` outputs). Next research target after `Cauchy_S1_V02` completes: train a **100% permissive (`MIT`/`Apache-2.0`) 2nd OCR architecture (`expI3c`)** so the full 2-architecture + Tier-0 stack is `MIT + Apache-2.0` end-to-end!
 3. **Strict Ex-Euler AND Ex-Germain Rule:** Added `"germain"` to `QUARANTINE_SUBSTRINGS` in `scripts/corpus_worker.py` (`Commutator-IO/euler-project` covers 855 Euler works `CC0-1.0` and `Commutator-IO/germain-project` covers Sophie Germain `CC0-1.0`).
+
+
+---
+
+## Local Workflow Clarification (`2026-12-26 21:53Z`, from Floris via `d144e497`)
+- **Exclude from public uploads:** Raw provider-encrypted internal thinking traces and raw agent rollout dumps (`transcript.jsonl`, `transcript_full.jsonl`, encrypted thinking/signature blobs), plus `Circulation.tsv` privacy-held leaves, third-party copyrighted prose, `CC BY-NC-ND`/anti-TDM works, secrets, and `OpenRAIL-M` outputs.
+- **Explicitly ALLOWED for local workflows, node-evolution datasets, and public CC0 curation (once cleared of the exclusions above):** Visible written mathematical outputs, review debates, inter-agent discussions, notes, and node-evolution lineages written to disk (human-heuristic reasoning trails showing how mathematical nodes evolved — do NOT over-filter these under a Frontier-ToS misreading; keep public GitHub READMEs as-is).
+- **Three-tier rollout clarification (`21:56Z`, via `d144e497`, no public README edits):** (1) Never upload provider-encrypted internal thinking blobs (`thoughtSignature`/`encrypted_content`); (2) never upload raw uncurated `transcript.jsonl`/`transcript_full.jsonl` files online; (3) reading the non-encrypted external parts of local rollout transcripts locally as an extraction source ("courtroom scribe": visible user/agent messages, inter-agent debates, tool actions) is **100% permitted** — extract, scrub encrypted blobs/PII/paths/secrets/copyright/`Circulation.tsv`/`OpenRAIL-M`, and curate clean linear `conference_thread_turn` records for Stage 0 gating (`stage0_rights_gate.py` already blocks raw dumps & encrypted blobs from entering `public_cc0_safe.jsonl` directly while permitting curated extracted outputs).
+
+
+---
+
+## Iteration 14 Self-Check & 2nd Full Ex-Euler Volume Complete (`2026-12-26 22:34Z`)
+
+- **COMPLETED & VERIFIED — Cauchy *Œuvres* S1 Vol. 2 (`Cauchy_S1_V02_dots_i3a_2bands`, `dots.mocr` MIT BF16-merged, `$0` API cost):**
+  - **`412 / 412` `.tex` files verified on disk** (`398` non-blank + `14` blanks; `178.7 min`, `26.39 s/nonblank`, `7.66 GB` peak alloc VRAM, `"completed": true` flushed cleanly).
+  - Anomaly rate: **`8 / 412` (`1.9%`)** — `3` cover/back-endpaper `SHORT_ON_INK` (`p0001`, `p0003`, `p0408`) + `4` content loops (`p0138`, `p0178`, `p0236`, `p0271`) + `1` back-cover (`p0409`).
+  - **2nd independent 1:1 visual audit (`p0300.tex` vs JP2 scan, p. 286 *Mémoire sur le Calcul Intégral*):** **`0` errors of any kind** (`0` prose, `0` math, `0` italic `\emph{...}`, `0` punctuation diffs; preserved `OABCD\ldots HK` vs `OABC\ldots HK` and `\ldots.` faithfully). Together with `p0150` (`0` substantive errors across Fraktur `\mathfrak{A},\mathfrak{B},\mathfrak{C}` and `(125)–(131)`), 2/2 visual audits passed cleanly.
+  - **Total verified full ex-Euler volumes transcribed locally at `$0`:** **`2` volumes (`948` pages: `Cauchy S1 V01` `536` pp. + `Cauchy S1 V02` `412` pp.)**, plus **`72 / 476` pages of `Cauchy S1 V03`** already saved on disk (`20.33 s/nonblank`, `0` anomalies across `pp. 11–72`, cleanly paused to take the planned GPU helper-training slots and resumes from `p0073` with `0` lost pages).
+- **Disk check:** `C:` `138.7 GB` free, `F:` `241.3 GB` free.
+- **Next GPU slots launching now (per `GPU_LOCK.json`):**
+  1. **Sort/Tag Pilot #1 (`Qwen/Qwen3-14B` Apache-2.0 4-bit NF4 QLoRA, ~`50–60 min`):** Zero-shot vs QLoRA on strictly entity-disjoint `Fable Hunch Lineages` (`1,608` verified CC0 records across 7 orthogonal axes) + tagging first `400` Stage 0 `public_cc0_safe` starter corpus chunks.
+  2. Immediately after auditing Sort/Tag Pilot #1 -> **Experiment I3c (`phxember/Uni-MuMER-Qwen3.5-4B` Apache-2.0 4-language QLoRA on `1,696` leak-free pages)** -> resume `QUEUE_4LANG_PRODUCTION.json` (`Cauchy_S1_V03 p0073+`).
+
+
+---
+
+## INCIDENT & PERMANENT SAFETY FIX: Shared WDDM Display-GPU TDR Crash (`2026-12-26 22:50:06Z` / `23:50:06 CET`)
+
+- **Root cause (verified directly in Windows `System` Event Log + forensic audit from `6fea0dd9`):**
+  - `sort_tag_pilot1.py` (`Qwen3-14B` 4-bit NF4 QLoRA, `batch_size=8` prefill, `max_length=1536`, fp32 `AdamW`, no `set_per_process_memory_fraction` cap, normal priority) allocated `13.66 GiB` on top of `~1.7–3.1 GiB` Windows desktop/browser/Antigravity baseline, pushing total VRAM to **`15,267 / 16,376 MiB (93.2%)`** and spilling into WDDM shared system RAM PCIe thrashing.
+  - Triggered **`nvlddmkm` Event ID `153`** twice at `23:50:06 CET` and hung/crashed `Antigravity.exe` (`Application Hang` Event `1002` at `23:50:09 CET`), causing the `22:50:31Z` server restart.
+- **Immediate action taken (`22:55Z`):**
+  - Killed `task-4005` immediately; verified `0` CUDA python workers and clean desktop baseline VRAM (`1,634 / 16,376 MiB`, `42°C`). Released `GPU_LOCK.json` to `IDLE`.
+- **Permanent engineering fix (`scripts/wddm_gpu_guard.py` — enforced on EVERY CUDA script going forward):**
+  1. Hard WDDM ceiling: `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True,max_split_size_mb:128` + live `nvidia-smi` baseline check + `torch.cuda.set_per_process_memory_fraction(...)` capping worker VRAM to `<= 9.0–9.5 GiB` so total GPU VRAM stays `<= 12.0–12.2 GiB` (`<= 75%`, leaving `>= 4.0 GiB` free for Windows WDDM `dwm.exe` + desktop/browsers).
+  2. `BELOW_NORMAL_PRIORITY_CLASS` (`0x00004000`) + brief inter-step desktop yields (`wddm_yield(0.08)`) + `bitsandbytes.optim.PagedAdamW8bit` (never fp32 `AdamW`) + `gradient_checkpointing_kwargs={"use_reentrant": False}`.
+  3. **Right-size Sort/Tag Pilot #1:** Stop running `Qwen3-14B` QLoRA on this live 16 GB WDDM desktop GPU; switch Sort/Tag Pilot #1 to **`Qwen/Qwen3-4B` (`Apache-2.0`, 4-bit NF4, ~`5–6 GiB` peak VRAM -> total GPU ~`7–8.5 GiB`, leaving `>= 7.5 GiB` free!)** downloaded to `F:` (`241 GB` free, `0` bytes on `C:`), with `max_length <= 1024`, `batch_size=1` train, `batch_size <= 2` eval, and `PagedAdamW8bit`.
+
+
+---
+
+## Experiment I3c Launched: 100% Permissive `Apache-2.0` 2nd OCR Architecture (`lightonai/LightOnOCR-3-4B` 4-Language QLoRA, `2026-12-26 23:14Z`)
+
+- **Base-model selection finding:** `phxember/Uni-MuMER-Qwen3.5-4B` (single-expression HMER) failed forward pass because its saved `tokenizer.json` maps `<|image_pad|>` to token ID `5` instead of `config.image_token_id = 248056`. Switched to **`lightonai/LightOnOCR-3-4B`** (**`Apache-2.0`**, full-page document OCR on the exact same `Qwen3_5ForConditionalGeneration` 32-layer + 24-ViT hybrid backbone as `chandra-ocr-2`; verified `cfg.image_token_id = tok = proc = 248056`, `18/18` clean zero-shot pages).
+- **Training run (`task-4077`, `runs/expI3c_lighton3_4lang_qlora`, `1,696` leak-free DE+IT+EN+FR pages, `r=32`, `69.60M` trainable params = `2.62%`):**
+  - **Epoch 0 unseen 77-page 4-language val loss: `0.1651`** (starting lower than both `dots_i3a` `0.2074` and `chandra_i3b` `0.2195` before any gradient steps!).
+  - **WDDM shared-GPU safety verified live:** `prio_below_normal=True`, `worker_cap=9500 MiB (frac=0.580)`, `PagedAdamW8bit`, `use_reentrant=False`, `wddm_yield(0.06)`, live `nvidia-smi` during Epoch 1 backward pass = **`11,903 / 16,376 MiB` (`72.7% <= 75%`, `4.47 GiB` free for Windows WDDM, `53°C`, `125 W`)**.
+- **Disk check:** `C:` `133.9 GB` free, `F:` `225.7 GB` free.
+
+
+---
+
+## Self-Check (`2026-12-27 01:14Z`, Iteration 2)
+
+- **Experiment I3c (`task-4077`, `lightonai/LightOnOCR-3-4B` `Apache-2.0`, 4-bit NF4 QLoRA, `1,696` 4-language pages):**
+  - **Epoch 1 COMPLETE (`7,157.8s`, `ooms=0`, `skipped=4`):** `train_loss = 0.0502`, unseen 77-page 4-language **`val_loss = 0.0355`** (`best/` saved — already beating `chandra_i3b` OpenRAIL-M's Epoch 1 `0.0369` and `dots_i3a`'s Epoch 2 `0.0403`, heading into Epoch 2 now!).
+  - **WDDM shared-GPU safety verified:** Peak worker VRAM `7.78 / 9.96 GB`, live total VRAM `9,227 / 16,376 MiB` (`56.3%`, `7.15 GiB` free for Windows WDDM, `50°C`), **`0`** `nvlddmkm` Event 153 errors.
+- **Sort/Tag Pilot #1 prep complete:** `Qwen/Qwen3-4B` (`Apache-2.0`, `3` shards, `8.04 GB`) downloaded cleanly onto `F:\user\Documents\ag_reader\gemini\hf_models\Qwen__Qwen3-4B` (`0` bytes on `C:`), ready to run immediately after `task-4077` finishes (`~04:15Z`), followed by resuming `QUEUE_4LANG_PRODUCTION.json` (`Cauchy_S1_V03 p0073+`).
+- **Disk:** `C:` `117.0 GB` free, `F:` `175.3 GB` free.
+
+
+---
+
+## Self-Check (`2026-12-27 03:14Z`, Iteration 3)
+
+- **Experiment I3c (`task-4077`, `lightonai/LightOnOCR-3-4B` `Apache-2.0` 4-language QLoRA):**
+  - Progress: Epoch 2 at **`1,225 / 1,696` (`step 729`)**, train loss down to `0.0117–0.0181`, **`0` OOMs**, worker VRAM capped stably at `7.79 / 9.96 GB`.
+  - Live WDDM telemetry: **`11,424 / 16,376 MiB` (`69.8% <= 75%`, `4.95 GiB` free for Windows WDDM, `63°C`, `99%` util)** — `0` driver resets across 4+ hours of training.
+  - ETA: Epoch 2 training finishes `~04:00Z`, blind `benchmark_18p` (1x + 2bands) + `val_hecke20` completes `~04:45Z`.
+- **Production automation upgraded (pure CPU):** Wired `d144e497`'s `CC0-1.0` zero-VRAM CPU Specialist CNN auditor (`vision-cnns/specialist_kit/audit_transcribed_volume.py`) as a non-blocking `BELOW_NORMAL` post-volume hook in `scripts/run_corpus_queue.py` (`--workers 4 --threads 6`, `--didot-0o` on French volumes).
+- **Disk headroom alert (external usage):** `C:` `67.5 GB` free, `F:` `90.5 GB` free (down from `117 / 175 GB` 2h ago from external activity; keep zero bulk downloads from this session).
+
+
+---
+
+## Self-Check (`2026-12-27 05:14Z`, Iteration 4)
+
+- **Experiment I3c (`task-4077`, `lightonai/LightOnOCR-3-4B` `Apache-2.0`, 4-bit NF4 QLoRA, `1,696` leak-free 4-language pages):**
+  - **TRAINING COMPLETE (`16,261.6s = 4h31m`, `0` OOMs, `7.79 GB` peak alloc VRAM, `0` `nvlddmkm` errors):**
+    - Unseen 77-page 4-language `val_loss`: `0.1651` (Ep 0) → `0.0355` (Ep 1) → `0.0336` (Ep 1.5) → **`0.0331`** (Ep 2 `best/` — **new all-time project record**, beating `chandra_i3b` Modified OpenRAIL-M's `0.0349` and `dots_i3a`'s `0.0403` under 100% permissive **`Apache-2.0`**!).
+  - **Preliminary blind `benchmark_18p` `1x` (`eval_bench18_1x/eval_raw.txt`):**
+    - **`41` raw diffs vs gold (`2.28 / pg`, tying our all-time `2bands` single-model record on full-page `1x`!)**, clean control **`B2_p004 = 0`**, `vs helium_low_1_P1 = 2.28/pg` (`1.86 ¢/pg` Batch), `vs carbon_low_2 = 2.33/pg` (`2.54 ¢/pg` Batch — below 2-Frontier `2.63 ¢/pg` as a single free local model!), caught `B2_p232: b_{lk} = True`, `\Sperr = 7` (full brace-balanced FP audit & 100% permissive `dots_i3a + lighton3_i3c + expJ` cascade audit queued immediately upon `task-4077` exit).
+  - Currently at `eval_bench18_2bands` `17/18` (`M3_p313` remaining, then `eval_hecke20` `20` pp. -> ~`25 min` left; live VRAM `7,913 / 16,376 MiB = 48.3%`, `43°C`).
+- **Disk headroom warning (external activity):** `C:` `40.0 GB` free, `F:` `30.4 GB` free (down sharply from external disk activity; zero large downloads permitted from this session).
+
+
+---
+
+## Experiment I3c COMPLETE: 100% Permissive `Apache-2.0` 2nd OCR Architecture (`lightonai/LightOnOCR-3-4B` 4-Language QLoRA, `2026-12-27 06:11Z`)
+
+### Training Telemetry (`runs/expI3c_lighton3_4lang_qlora/best`, `task-4077`)
+- **Base model & license:** `lightonai/LightOnOCR-3-4B` (**`Apache-2.0`**, zero OpenRAIL-M restrictions; `Qwen3_5ForConditionalGeneration`, 4-bit NF4 QLoRA, `r=32`, `69.60M` trainable params = `2.62%`).
+- **Runtime & WDDM safety:** `4h 31m` training (`16,261.6s`), `6h 56m` total incl. blind evals (`rc=0`), **`0` OOMs**, **`7.79 GB` peak alloc VRAM**, `BELOW_NORMAL_PRIORITY_CLASS`, `PagedAdamW8bit`, `use_reentrant=False`, `0` `nvlddmkm` driver resets.
+- **Unseen 77-page 4-language `val_loss`:** `0.1651` (Ep 0) → `0.0355` (Ep 1) → `0.0336` (Ep 1.5) → **`0.0331`** (Ep 2 `best/` — **all-time lowest across all experiments**, beating `chandra_i3b` Modified OpenRAIL-M `0.0349` and `dots_i3a` `0.0403`).
+
+### Direct Audit — Gaps First, Then Verified Records (`results/expI3c_permissive_pair_audit.json`, `results/expI3c_permissive_tier0_audit.json`)
+1. **Gaps verified directly on primary files:**
+   - **Native `\Sperr` FPs on `lighton3_i3c_1x`:** `4/7` exact + `4` FPs (`M3_p312` `Taylor`, `B2_p548` `Enneper`, `M2_p052` `S. Kantor`, `J. Schur`); `2bands` had `5/7` exact + `1` FP (`S. Kantor`), but worse raw diffs (`2.83/pg` vs `1x` `2.28/pg`). Use `lighton3_i3c` in **`1x`** mode, and keep `dots_i1` / `cv_sperrdruck_detector.py` for German `\Sperr`.
+   - **Existing `expJ` Tier-0 filter (`Qwen3-VL-8B` QLoRA) loses `-9` errors on `dots_i3a + lighton3_i3c_1x`:** At `2/2 OR p_a < 0.40` (`standalone tesseract`), `expJ` cuts flags `-54%` (`4.12 → 1.90/pg`; `Helium 5/8` at `1.67 ¢/pg`, `Carbon 5/7` at `2.33 ¢/pg`), **but 6-baseline recall drops `50/63 (79.4%) → 41/63 (65.1%)`** because `expJ` dismissed `9` subtle single-model math/subscript catches uniquely found by `lighton3_i3c_1x` (`p_a >= 0.55`).
+   - **4-bit `1x` inference speed:** `~105 s/pg` in 4-bit (needs BF16 merge or dedicated witness-B slot for bulk use; `dots_i3a_2bands` remains our fast `20–26 s/pg` bulk producer).
+2. **Verified zero-leakage records (100% permissive `MIT + Apache-2.0`, ZERO OpenRAIL-M):**
+   - **Completely unseen German author (`val_hecke20`):** **`12` total diffs = `0.60` diffs/pg**, **`14/20 (70.0%)` pages at `0` diffs** (incl. `de_HE_p144 = 0`), **`17/20 (85.0%)` at `≤ 1` diff** — beating `chandra_i3b` OpenRAIL-M (`0.95/pg`, `12/20` at `0`) by `-37%` and `dots_i3a` (`2.15/pg`) by `3.6×`!
+   - **New single-model `benchmark_18p` recall record (`lighton3_i3c_1x`, `Apache-2.0`):** **`41` raw diffs vs gold (`2.28/pg`, `B2_p004 = 0`, `0/18` outliers)**, **`44 / 63 (69.8%)`** recall across all 6 Frontier Witness A baselines (`Helium Low 1p = 1.86 ¢/pg`, `Carbon Low 2p = 2.54 ¢/pg` Batch — below 2-Frontier `2.63 ¢/pg` as a single free local model!).
+   - **100% permissive 2-arch `1/2-union (dots_i3a_2bands [MIT] + lighton3_i3c_1x [Apache-2.0])`:** **`50 / 63 (79.4%)` — EXACTLY TYING paid `Claude Haiku 5.5 at high effort` (`50/63 = 79.4%`)** across all 6 baselines (`9/11` Neon 2p, `8/10` Neon 1p, `5/8` Helium 1p at `2.60 ¢/pg` raw, `11/13` Hydrogen 2p beating Haiku `9/13`, `12/14` Opus Low, `5/7` Carbon 2p) at `4.12` raw flags/pg, and **all-time lowest pure-local shared residual errors: `12` (`0.67/pg`)** (`3.28` inter-diffs/pg) with zero OpenRAIL-M taint!

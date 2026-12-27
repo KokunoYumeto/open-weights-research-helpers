@@ -35,6 +35,8 @@ SECRET_RE = re.compile(
 ANTI_TDM_RE = re.compile(r"vincent_liu_corpus_20261225", re.I)
 
 ADAPTERS = [
+    ("expI3c_lighton3_4lang_qlora", "best", "lightonai/LightOnOCR-3-4B", "Apache-2.0", "APACHE_2.0_BASE_MODELS.txt",
+     "4-language (DE+IT+EN+FR) 4-bit NF4 QLoRA (r=32, 1,696 leak-free PD pages). Best single-model local OCR under 100% permissive Apache-2.0: unseen val_loss 0.0331, unseen German val_hecke20 = 0.60 diffs/pg (14/20 at 0 diffs, 17/20 at <=1), benchmark_18p 1x = 2.28 diffs/pg (B2_p004=0, 0/18 outliers, 44/63 = 69.8% recall); paired with dots_i3a_2bands (MIT) ties paid Haiku at 50/63 = 79.4% recall with zero OpenRAIL-M restrictions."),
     ("expI3a_dots_4lang_lora", "best", "rednote-hilab/dots.mocr", "MIT", "DOTS_MOCR_MIT.txt",
      "4-language (DE+IT+EN+FR) BF16 ViT+LLM LoRA (r=32, 1,696 leak-free pages). Recommended single-model workhorse (~17.5-20.7 s/pg in 2bands)."),
     ("expI3b_chandra_4lang_qlora", "best", "datalab-to/chandra-ocr-2", "Modified AI PUBS OpenRAIL-M", "CHANDRA_OCR_2_OPENRAIL_M.txt",

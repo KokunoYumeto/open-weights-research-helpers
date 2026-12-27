@@ -15,6 +15,9 @@ data/multiauthor_19c_ocr/ (~1,300 verified gold pages across German, Italian, En
       1. benchmark_18p (eval_local_witness_b.py — full-page AND optional 2-bands)
       2. val_hecke20 (unseen German author)
 """
+import os
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True,max_split_size_mb:128")
+
 import argparse
 import gc
 import json
@@ -33,6 +36,7 @@ PILOT = Path(r"C:\Users\Floris\Documents_bulk\gemini_transcription_pilot_2026122
 DATA_DIR = LAB / "data" / "multiauthor_19c_ocr"
 
 sys.path.insert(0, str(LAB / "scripts"))
+from wddm_gpu_guard import apply_wddm_guard, wddm_yield
 sys.path.insert(0, str(PILOT))
 from expC_finetune_cayley_ocr import (
     build_train_inputs,
@@ -143,7 +147,7 @@ def eval_hecke20(kind: str, model, processor, items: list[dict], out_dir: Path, 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-kind", required=True, choices=["dots", "chandra"])
+    ap.add_argument("--model-kind", required=True, choices=["dots", "chandra", "unimumer", "lighton3"])
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
     ap.add_argument("--max-train", type=int, default=2000)
@@ -166,6 +170,7 @@ def main():
 
     random.seed(args.seed)
     torch.manual_seed(args.seed)
+    apply_wddm_guard(hard_worker_cap_mib=9500)
     run_dir = Path(args.run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -220,10 +225,15 @@ def main():
 
     vit_params = [p for n, p in model.named_parameters() if p.requires_grad and (".visual.blocks." in n or ".vision_tower.blocks." in n)]
     other_params = [p for n, p in model.named_parameters() if p.requires_grad and not (".visual.blocks." in n or ".vision_tower.blocks." in n)]
-    if vit_params and args.vit_lr_scale != 1.0:
-        opt = torch.optim.AdamW([{"params": other_params, "lr": args.lr}, {"params": vit_params, "lr": args.lr * args.vit_lr_scale}], weight_decay=0.01)
+    if args.load_4bit:
+        import bitsandbytes as bnb
+        opt_cls = bnb.optim.PagedAdamW8bit
     else:
-        opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr, weight_decay=0.01)
+        opt_cls = torch.optim.AdamW
+    if vit_params and args.vit_lr_scale != 1.0:
+        opt = opt_cls([{"params": other_params, "lr": args.lr}, {"params": vit_params, "lr": args.lr * args.vit_lr_scale}], weight_decay=0.01)
+    else:
+        opt = opt_cls([p for p in model.parameters() if p.requires_grad], lr=args.lr, weight_decay=0.01)
 
     steps_per_ep = math.ceil(len(train_items) / args.grad_accum)
     total_steps = steps_per_ep * args.epochs
@@ -308,6 +318,7 @@ def main():
                 sched.step()
                 opt.zero_grad(set_to_none=True)
                 opt_step += 1
+                wddm_yield(0.06)
 
             if idx_i % 25 == 0 or idx_i == len(order):
                 avg_l = sum(ep_losses[-25:]) / max(1, len(ep_losses[-25:]))

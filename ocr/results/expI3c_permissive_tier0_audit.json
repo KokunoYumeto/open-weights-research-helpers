@@ -1,0 +1,5082 @@
+{
+  "elapsed_sec": 140.5,
+  "permissive_tesseract_sweep": {
+    "aggregate": {
+      "ALL_RAW": {
+        "avg_flags_per_pg": 4.12,
+        "caught": 50,
+        "total": 63,
+        "recall": 0.7937,
+        "helium": "5/8 (4.0/pg, 2.6c)",
+        "carbon": "5/7 (4.0/pg, 3.26c)",
+        "hydrogen": "11/13 (4.33/pg)",
+        "opus_low": "12/14 (4.28/pg)"
+      },
+      "2/2_ONLY": {
+        "avg_flags_per_pg": 1.09,
+        "caught": 35,
+        "total": 63,
+        "recall": 0.5556,
+        "helium": "4/8 (0.94/pg, 1.28c)",
+        "carbon": "4/7 (1.0/pg, 1.97c)",
+        "hydrogen": "9/13 (1.28/pg)",
+        "opus_low": "10/14 (1.33/pg)"
+      },
+      "2/2_AGREE_ONLY": {
+        "avg_flags_per_pg": 0.79,
+        "caught": 32,
+        "total": 63,
+        "recall": 0.5079,
+        "helium": "4/8 (0.67/pg, 1.17c)",
+        "carbon": "3/7 (0.67/pg, 1.83c)",
+        "hydrogen": "9/13 (1.0/pg)",
+        "opus_low": "8/14 (0.94/pg)"
+      },
+      "2/2 OR p_a<0.55": {
+        "avg_flags_per_pg": 2.48,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium": "5/8 (2.44/pg, 1.93c)",
+        "carbon": "5/7 (2.44/pg, 2.59c)",
+        "hydrogen": "10/13 (2.72/pg)",
+        "opus_low": "10/14 (2.61/pg)"
+      },
+      "2/2 OR p_a<0.50": {
+        "avg_flags_per_pg": 2.43,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium": "5/8 (2.39/pg, 1.91c)",
+        "carbon": "5/7 (2.39/pg, 2.57c)",
+        "hydrogen": "10/13 (2.67/pg)",
+        "opus_low": "10/14 (2.56/pg)"
+      },
+      "2/2 OR p_a<0.45": {
+        "avg_flags_per_pg": 2.15,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium": "5/8 (2.11/pg, 1.79c)",
+        "carbon": "5/7 (2.11/pg, 2.45c)",
+        "hydrogen": "10/13 (2.39/pg)",
+        "opus_low": "10/14 (2.28/pg)"
+      },
+      "2/2 OR p_a<0.40": {
+        "avg_flags_per_pg": 1.9,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium": "5/8 (1.83/pg, 1.67c)",
+        "carbon": "5/7 (1.83/pg, 2.33c)",
+        "hydrogen": "10/13 (2.11/pg)",
+        "opus_low": "10/14 (2.06/pg)"
+      },
+      "2/2 OR p_a<0.35": {
+        "avg_flags_per_pg": 1.71,
+        "caught": 36,
+        "total": 63,
+        "recall": 0.5714,
+        "helium": "4/8 (1.61/pg, 1.57c)",
+        "carbon": "4/7 (1.61/pg, 2.23c)",
+        "hydrogen": "9/13 (1.89/pg)",
+        "opus_low": "10/14 (1.94/pg)"
+      },
+      "2/2 OR p_a<0.30": {
+        "avg_flags_per_pg": 1.66,
+        "caught": 36,
+        "total": 63,
+        "recall": 0.5714,
+        "helium": "4/8 (1.56/pg, 1.55c)",
+        "carbon": "4/7 (1.56/pg, 2.21c)",
+        "hydrogen": "9/13 (1.83/pg)",
+        "opus_low": "10/14 (1.89/pg)"
+      },
+      "2/2 OR p_a<0.25": {
+        "avg_flags_per_pg": 1.49,
+        "caught": 35,
+        "total": 63,
+        "recall": 0.5556,
+        "helium": "4/8 (1.39/pg, 1.48c)",
+        "carbon": "4/7 (1.39/pg, 2.14c)",
+        "hydrogen": "9/13 (1.67/pg)",
+        "opus_low": "10/14 (1.72/pg)"
+      },
+      "2/2 OR p_b>=0.40": {
+        "avg_flags_per_pg": 2.65,
+        "caught": 43,
+        "total": 63,
+        "recall": 0.6825,
+        "helium": "5/8 (2.56/pg, 1.98c)",
+        "carbon": "5/7 (2.61/pg, 2.66c)",
+        "hydrogen": "10/13 (2.89/pg)",
+        "opus_low": "11/14 (2.72/pg)"
+      },
+      "2/2 OR p_b>=0.50": {
+        "avg_flags_per_pg": 2.26,
+        "caught": 40,
+        "total": 63,
+        "recall": 0.6349,
+        "helium": "5/8 (2.22/pg, 1.83c)",
+        "carbon": "5/7 (2.22/pg, 2.49c)",
+        "hydrogen": "10/13 (2.5/pg)",
+        "opus_low": "10/14 (2.39/pg)"
+      },
+      "2/2 OR p_b>=0.60": {
+        "avg_flags_per_pg": 1.79,
+        "caught": 40,
+        "total": 63,
+        "recall": 0.6349,
+        "helium": "5/8 (1.72/pg, 1.62c)",
+        "carbon": "5/7 (1.72/pg, 2.28c)",
+        "hydrogen": "10/13 (2.0/pg)",
+        "opus_low": "10/14 (1.94/pg)"
+      },
+      "2/2 OR agree_b": {
+        "avg_flags_per_pg": 1.88,
+        "caught": 35,
+        "total": 63,
+        "recall": 0.5556,
+        "helium": "4/8 (1.83/pg, 1.67c)",
+        "carbon": "4/7 (1.83/pg, 2.33c)",
+        "hydrogen": "9/13 (2.11/pg)",
+        "opus_low": "10/14 (2.06/pg)"
+      },
+      "(2/2 & p_a<0.75) OR p_a<0.40": {
+        "avg_flags_per_pg": 1.85,
+        "caught": 41,
+        "total": 63,
+        "recall": 0.6508,
+        "helium": "5/8 (1.83/pg, 1.67c)",
+        "carbon": "5/7 (1.78/pg, 2.31c)",
+        "hydrogen": "10/13 (2.06/pg)",
+        "opus_low": "10/14 (2.0/pg)"
+      },
+      "(2/2 & p_a<0.70) OR p_a<0.35": {
+        "avg_flags_per_pg": 1.67,
+        "caught": 36,
+        "total": 63,
+        "recall": 0.5714,
+        "helium": "4/8 (1.61/pg, 1.57c)",
+        "carbon": "4/7 (1.56/pg, 2.21c)",
+        "hydrogen": "9/13 (1.83/pg)",
+        "opus_low": "10/14 (1.89/pg)"
+      },
+      "(2/2 & p_a<0.70) OR p_b>=0.50": {
+        "avg_flags_per_pg": 2.21,
+        "caught": 40,
+        "total": 63,
+        "recall": 0.6349,
+        "helium": "5/8 (2.22/pg, 1.83c)",
+        "carbon": "5/7 (2.17/pg, 2.47c)",
+        "hydrogen": "10/13 (2.44/pg)",
+        "opus_low": "10/14 (2.33/pg)"
+      },
+      "(2/2 & p_a<0.65) OR p_b>=0.55": {
+        "avg_flags_per_pg": 1.98,
+        "caught": 39,
+        "total": 63,
+        "recall": 0.619,
+        "helium": "5/8 (2.0/pg, 1.74c)",
+        "carbon": "5/7 (1.94/pg, 2.37c)",
+        "hydrogen": "10/13 (2.22/pg)",
+        "opus_low": "9/14 (2.06/pg)"
+      },
+      "(2/2 & not agree_a) OR p_b>=0.50": {
+        "avg_flags_per_pg": 2.15,
+        "caught": 39,
+        "total": 63,
+        "recall": 0.619,
+        "helium": "5/8 (2.17/pg, 1.81c)",
+        "carbon": "5/7 (2.11/pg, 2.45c)",
+        "hydrogen": "10/13 (2.39/pg)",
+        "opus_low": "9/14 (2.22/pg)"
+      },
+      "(2/2 & not agree_a) OR agree_b": {
+        "avg_flags_per_pg": 1.77,
+        "caught": 34,
+        "total": 63,
+        "recall": 0.5397,
+        "helium": "4/8 (1.78/pg, 1.65c)",
+        "carbon": "4/7 (1.72/pg, 2.28c)",
+        "hydrogen": "9/13 (2.0/pg)",
+        "opus_low": "9/14 (1.89/pg)"
+      },
+      "(2/2_AGREE) OR p_b>=0.50": {
+        "avg_flags_per_pg": 2.14,
+        "caught": 39,
+        "total": 63,
+        "recall": 0.619,
+        "helium": "5/8 (2.11/pg, 1.79c)",
+        "carbon": "5/7 (2.11/pg, 2.45c)",
+        "hydrogen": "10/13 (2.39/pg)",
+        "opus_low": "9/14 (2.22/pg)"
+      },
+      "(2/2_AGREE) OR p_a<0.35": {
+        "avg_flags_per_pg": 1.52,
+        "caught": 34,
+        "total": 63,
+        "recall": 0.5397,
+        "helium": "4/8 (1.44/pg, 1.5c)",
+        "carbon": "3/7 (1.39/pg, 2.14c)",
+        "hydrogen": "9/13 (1.72/pg)",
+        "opus_low": "9/14 (1.72/pg)"
+      },
+      "p_b >= 0.50": {
+        "avg_flags_per_pg": 1.94,
+        "caught": 29,
+        "total": 63,
+        "recall": 0.4603,
+        "helium": "4/8 (2.0/pg, 1.74c)",
+        "carbon": "4/7 (1.94/pg, 2.37c)",
+        "hydrogen": "9/13 (2.22/pg)",
+        "opus_low": "4/14 (1.83/pg)"
+      },
+      "agree_b ONLY": {
+        "avg_flags_per_pg": 1.42,
+        "caught": 21,
+        "total": 63,
+        "recall": 0.3333,
+        "helium": "3/8 (1.5/pg, 1.52c)",
+        "carbon": "2/7 (1.39/pg, 2.14c)",
+        "hydrogen": "8/13 (1.72/pg)",
+        "opus_low": "2/14 (1.28/pg)"
+      }
+    },
+    "by_wa": {
+      "helium_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.0,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 2.6
+        },
+        "2/2_ONLY": {
+          "flags_per_pg": 0.94,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.28
+        },
+        "2/2_AGREE_ONLY": {
+          "flags_per_pg": 0.67,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.17
+        },
+        "2/2 OR p_a<0.55": {
+          "flags_per_pg": 2.44,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.93
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.39,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.91
+        },
+        "2/2 OR p_a<0.45": {
+          "flags_per_pg": 2.11,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.79
+        },
+        "2/2 OR p_a<0.40": {
+          "flags_per_pg": 1.83,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.67
+        },
+        "2/2 OR p_a<0.35": {
+          "flags_per_pg": 1.61,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.57
+        },
+        "2/2 OR p_a<0.30": {
+          "flags_per_pg": 1.56,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.55
+        },
+        "2/2 OR p_a<0.25": {
+          "flags_per_pg": 1.39,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.48
+        },
+        "2/2 OR p_b>=0.40": {
+          "flags_per_pg": 2.56,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.98
+        },
+        "2/2 OR p_b>=0.50": {
+          "flags_per_pg": 2.22,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.83
+        },
+        "2/2 OR p_b>=0.60": {
+          "flags_per_pg": 1.72,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.62
+        },
+        "2/2 OR agree_b": {
+          "flags_per_pg": 1.83,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.67
+        },
+        "(2/2 & p_a<0.75) OR p_a<0.40": {
+          "flags_per_pg": 1.83,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.67
+        },
+        "(2/2 & p_a<0.70) OR p_a<0.35": {
+          "flags_per_pg": 1.61,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.57
+        },
+        "(2/2 & p_a<0.70) OR p_b>=0.50": {
+          "flags_per_pg": 2.22,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.83
+        },
+        "(2/2 & p_a<0.65) OR p_b>=0.55": {
+          "flags_per_pg": 2.0,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.74
+        },
+        "(2/2 & not agree_a) OR p_b>=0.50": {
+          "flags_per_pg": 2.17,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.81
+        },
+        "(2/2 & not agree_a) OR agree_b": {
+          "flags_per_pg": 1.78,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.65
+        },
+        "(2/2_AGREE) OR p_b>=0.50": {
+          "flags_per_pg": 2.11,
+          "caught": 5,
+          "total": 8,
+          "recall": 0.625,
+          "batch_cpg": 1.79
+        },
+        "(2/2_AGREE) OR p_a<0.35": {
+          "flags_per_pg": 1.44,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.5
+        },
+        "p_b >= 0.50": {
+          "flags_per_pg": 2.0,
+          "caught": 4,
+          "total": 8,
+          "recall": 0.5,
+          "batch_cpg": 1.74
+        },
+        "agree_b ONLY": {
+          "flags_per_pg": 1.5,
+          "caught": 3,
+          "total": 8,
+          "recall": 0.375,
+          "batch_cpg": 1.52
+        }
+      },
+      "carbon_low_2": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.0,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 3.26
+        },
+        "2/2_ONLY": {
+          "flags_per_pg": 1.0,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 1.97
+        },
+        "2/2_AGREE_ONLY": {
+          "flags_per_pg": 0.67,
+          "caught": 3,
+          "total": 7,
+          "recall": 0.4286,
+          "batch_cpg": 1.83
+        },
+        "2/2 OR p_a<0.55": {
+          "flags_per_pg": 2.44,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.59
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.39,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.57
+        },
+        "2/2 OR p_a<0.45": {
+          "flags_per_pg": 2.11,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.45
+        },
+        "2/2 OR p_a<0.40": {
+          "flags_per_pg": 1.83,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.33
+        },
+        "2/2 OR p_a<0.35": {
+          "flags_per_pg": 1.61,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.23
+        },
+        "2/2 OR p_a<0.30": {
+          "flags_per_pg": 1.56,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.21
+        },
+        "2/2 OR p_a<0.25": {
+          "flags_per_pg": 1.39,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.14
+        },
+        "2/2 OR p_b>=0.40": {
+          "flags_per_pg": 2.61,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.66
+        },
+        "2/2 OR p_b>=0.50": {
+          "flags_per_pg": 2.22,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.49
+        },
+        "2/2 OR p_b>=0.60": {
+          "flags_per_pg": 1.72,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.28
+        },
+        "2/2 OR agree_b": {
+          "flags_per_pg": 1.83,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.33
+        },
+        "(2/2 & p_a<0.75) OR p_a<0.40": {
+          "flags_per_pg": 1.78,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.31
+        },
+        "(2/2 & p_a<0.70) OR p_a<0.35": {
+          "flags_per_pg": 1.56,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.21
+        },
+        "(2/2 & p_a<0.70) OR p_b>=0.50": {
+          "flags_per_pg": 2.17,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.47
+        },
+        "(2/2 & p_a<0.65) OR p_b>=0.55": {
+          "flags_per_pg": 1.94,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.37
+        },
+        "(2/2 & not agree_a) OR p_b>=0.50": {
+          "flags_per_pg": 2.11,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.45
+        },
+        "(2/2 & not agree_a) OR agree_b": {
+          "flags_per_pg": 1.72,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.28
+        },
+        "(2/2_AGREE) OR p_b>=0.50": {
+          "flags_per_pg": 2.11,
+          "caught": 5,
+          "total": 7,
+          "recall": 0.7143,
+          "batch_cpg": 2.45
+        },
+        "(2/2_AGREE) OR p_a<0.35": {
+          "flags_per_pg": 1.39,
+          "caught": 3,
+          "total": 7,
+          "recall": 0.4286,
+          "batch_cpg": 2.14
+        },
+        "p_b >= 0.50": {
+          "flags_per_pg": 1.94,
+          "caught": 4,
+          "total": 7,
+          "recall": 0.5714,
+          "batch_cpg": 2.37
+        },
+        "agree_b ONLY": {
+          "flags_per_pg": 1.39,
+          "caught": 2,
+          "total": 7,
+          "recall": 0.2857,
+          "batch_cpg": 2.14
+        }
+      },
+      "neon_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.06,
+          "caught": 9,
+          "total": 11,
+          "recall": 0.8182,
+          "batch_cpg": 3.87
+        },
+        "2/2_ONLY": {
+          "flags_per_pg": 1.0,
+          "caught": 4,
+          "total": 11,
+          "recall": 0.3636,
+          "batch_cpg": 2.55
+        },
+        "2/2_AGREE_ONLY": {
+          "flags_per_pg": 0.72,
+          "caught": 4,
+          "total": 11,
+          "recall": 0.3636,
+          "batch_cpg": 2.43
+        },
+        "2/2 OR p_a<0.55": {
+          "flags_per_pg": 2.33,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.12
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.28,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.1
+        },
+        "2/2 OR p_a<0.45": {
+          "flags_per_pg": 2.0,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 2.98
+        },
+        "2/2 OR p_a<0.40": {
+          "flags_per_pg": 1.78,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 2.89
+        },
+        "2/2 OR p_a<0.35": {
+          "flags_per_pg": 1.61,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.81
+        },
+        "2/2 OR p_a<0.30": {
+          "flags_per_pg": 1.56,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.79
+        },
+        "2/2 OR p_a<0.25": {
+          "flags_per_pg": 1.39,
+          "caught": 4,
+          "total": 11,
+          "recall": 0.3636,
+          "batch_cpg": 2.72
+        },
+        "2/2 OR p_b>=0.40": {
+          "flags_per_pg": 2.56,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 3.22
+        },
+        "2/2 OR p_b>=0.50": {
+          "flags_per_pg": 2.11,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 3.03
+        },
+        "2/2 OR p_b>=0.60": {
+          "flags_per_pg": 1.67,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.84
+        },
+        "2/2 OR agree_b": {
+          "flags_per_pg": 1.72,
+          "caught": 4,
+          "total": 11,
+          "recall": 0.3636,
+          "batch_cpg": 2.86
+        },
+        "(2/2 & p_a<0.75) OR p_a<0.40": {
+          "flags_per_pg": 1.72,
+          "caught": 6,
+          "total": 11,
+          "recall": 0.5455,
+          "batch_cpg": 2.86
+        },
+        "(2/2 & p_a<0.70) OR p_a<0.35": {
+          "flags_per_pg": 1.56,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.79
+        },
+        "(2/2 & p_a<0.70) OR p_b>=0.50": {
+          "flags_per_pg": 2.06,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 3.01
+        },
+        "(2/2 & p_a<0.65) OR p_b>=0.55": {
+          "flags_per_pg": 1.83,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.91
+        },
+        "(2/2 & not agree_a) OR p_b>=0.50": {
+          "flags_per_pg": 2.0,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.98
+        },
+        "(2/2 & not agree_a) OR agree_b": {
+          "flags_per_pg": 1.61,
+          "caught": 4,
+          "total": 11,
+          "recall": 0.3636,
+          "batch_cpg": 2.81
+        },
+        "(2/2_AGREE) OR p_b>=0.50": {
+          "flags_per_pg": 2.0,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.98
+        },
+        "(2/2_AGREE) OR p_a<0.35": {
+          "flags_per_pg": 1.44,
+          "caught": 5,
+          "total": 11,
+          "recall": 0.4545,
+          "batch_cpg": 2.74
+        },
+        "p_b >= 0.50": {
+          "flags_per_pg": 1.83,
+          "caught": 4,
+          "total": 11,
+          "recall": 0.3636,
+          "batch_cpg": 2.91
+        },
+        "agree_b ONLY": {
+          "flags_per_pg": 1.33,
+          "caught": 3,
+          "total": 11,
+          "recall": 0.2727,
+          "batch_cpg": 2.69
+        }
+      },
+      "neon_low_1_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.06,
+          "caught": 8,
+          "total": 10,
+          "recall": 0.8,
+          "batch_cpg": 3.64
+        },
+        "2/2_ONLY": {
+          "flags_per_pg": 1.0,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.32
+        },
+        "2/2_AGREE_ONLY": {
+          "flags_per_pg": 0.72,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.2
+        },
+        "2/2 OR p_a<0.55": {
+          "flags_per_pg": 2.33,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.89
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.28,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.87
+        },
+        "2/2 OR p_a<0.45": {
+          "flags_per_pg": 2.0,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.75
+        },
+        "2/2 OR p_a<0.40": {
+          "flags_per_pg": 1.78,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.66
+        },
+        "2/2 OR p_a<0.35": {
+          "flags_per_pg": 1.61,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.58
+        },
+        "2/2 OR p_a<0.30": {
+          "flags_per_pg": 1.56,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.56
+        },
+        "2/2 OR p_a<0.25": {
+          "flags_per_pg": 1.39,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.49
+        },
+        "2/2 OR p_b>=0.40": {
+          "flags_per_pg": 2.56,
+          "caught": 6,
+          "total": 10,
+          "recall": 0.6,
+          "batch_cpg": 2.99
+        },
+        "2/2 OR p_b>=0.50": {
+          "flags_per_pg": 2.11,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.8
+        },
+        "2/2 OR p_b>=0.60": {
+          "flags_per_pg": 1.67,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.61
+        },
+        "2/2 OR agree_b": {
+          "flags_per_pg": 1.72,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.63
+        },
+        "(2/2 & p_a<0.75) OR p_a<0.40": {
+          "flags_per_pg": 1.72,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.63
+        },
+        "(2/2 & p_a<0.70) OR p_a<0.35": {
+          "flags_per_pg": 1.56,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.56
+        },
+        "(2/2 & p_a<0.70) OR p_b>=0.50": {
+          "flags_per_pg": 2.06,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.78
+        },
+        "(2/2 & p_a<0.65) OR p_b>=0.55": {
+          "flags_per_pg": 1.83,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.68
+        },
+        "(2/2 & not agree_a) OR p_b>=0.50": {
+          "flags_per_pg": 2.0,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.75
+        },
+        "(2/2 & not agree_a) OR agree_b": {
+          "flags_per_pg": 1.61,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.58
+        },
+        "(2/2_AGREE) OR p_b>=0.50": {
+          "flags_per_pg": 2.0,
+          "caught": 5,
+          "total": 10,
+          "recall": 0.5,
+          "batch_cpg": 2.75
+        },
+        "(2/2_AGREE) OR p_a<0.35": {
+          "flags_per_pg": 1.44,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.51
+        },
+        "p_b >= 0.50": {
+          "flags_per_pg": 1.83,
+          "caught": 4,
+          "total": 10,
+          "recall": 0.4,
+          "batch_cpg": 2.68
+        },
+        "agree_b ONLY": {
+          "flags_per_pg": 1.33,
+          "caught": 3,
+          "total": 10,
+          "recall": 0.3,
+          "batch_cpg": 2.46
+        }
+      },
+      "hydrogen_low_2_P1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.33,
+          "caught": 11,
+          "total": 13,
+          "recall": 0.8462,
+          "batch_cpg": null
+        },
+        "2/2_ONLY": {
+          "flags_per_pg": 1.28,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "2/2_AGREE_ONLY": {
+          "flags_per_pg": 1.0,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.55": {
+          "flags_per_pg": 2.72,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.67,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.45": {
+          "flags_per_pg": 2.39,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.40": {
+          "flags_per_pg": 2.11,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.35": {
+          "flags_per_pg": 1.89,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.30": {
+          "flags_per_pg": 1.83,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.25": {
+          "flags_per_pg": 1.67,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "2/2 OR p_b>=0.40": {
+          "flags_per_pg": 2.89,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "2/2 OR p_b>=0.50": {
+          "flags_per_pg": 2.5,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "2/2 OR p_b>=0.60": {
+          "flags_per_pg": 2.0,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "2/2 OR agree_b": {
+          "flags_per_pg": 2.11,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "(2/2 & p_a<0.75) OR p_a<0.40": {
+          "flags_per_pg": 2.06,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "(2/2 & p_a<0.70) OR p_a<0.35": {
+          "flags_per_pg": 1.83,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "(2/2 & p_a<0.70) OR p_b>=0.50": {
+          "flags_per_pg": 2.44,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "(2/2 & p_a<0.65) OR p_b>=0.55": {
+          "flags_per_pg": 2.22,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "(2/2 & not agree_a) OR p_b>=0.50": {
+          "flags_per_pg": 2.39,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "(2/2 & not agree_a) OR agree_b": {
+          "flags_per_pg": 2.0,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "(2/2_AGREE) OR p_b>=0.50": {
+          "flags_per_pg": 2.39,
+          "caught": 10,
+          "total": 13,
+          "recall": 0.7692,
+          "batch_cpg": null
+        },
+        "(2/2_AGREE) OR p_a<0.35": {
+          "flags_per_pg": 1.72,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "p_b >= 0.50": {
+          "flags_per_pg": 2.22,
+          "caught": 9,
+          "total": 13,
+          "recall": 0.6923,
+          "batch_cpg": null
+        },
+        "agree_b ONLY": {
+          "flags_per_pg": 1.72,
+          "caught": 8,
+          "total": 13,
+          "recall": 0.6154,
+          "batch_cpg": null
+        }
+      },
+      "claude_opus_low_1": {
+        "ALL_RAW": {
+          "flags_per_pg": 4.28,
+          "caught": 12,
+          "total": 14,
+          "recall": 0.8571,
+          "batch_cpg": null
+        },
+        "2/2_ONLY": {
+          "flags_per_pg": 1.33,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2_AGREE_ONLY": {
+          "flags_per_pg": 0.94,
+          "caught": 8,
+          "total": 14,
+          "recall": 0.5714,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.55": {
+          "flags_per_pg": 2.61,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.50": {
+          "flags_per_pg": 2.56,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.45": {
+          "flags_per_pg": 2.28,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.40": {
+          "flags_per_pg": 2.06,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.35": {
+          "flags_per_pg": 1.94,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.30": {
+          "flags_per_pg": 1.89,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_a<0.25": {
+          "flags_per_pg": 1.72,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_b>=0.40": {
+          "flags_per_pg": 2.72,
+          "caught": 11,
+          "total": 14,
+          "recall": 0.7857,
+          "batch_cpg": null
+        },
+        "2/2 OR p_b>=0.50": {
+          "flags_per_pg": 2.39,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR p_b>=0.60": {
+          "flags_per_pg": 1.94,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "2/2 OR agree_b": {
+          "flags_per_pg": 2.06,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "(2/2 & p_a<0.75) OR p_a<0.40": {
+          "flags_per_pg": 2.0,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "(2/2 & p_a<0.70) OR p_a<0.35": {
+          "flags_per_pg": 1.89,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "(2/2 & p_a<0.70) OR p_b>=0.50": {
+          "flags_per_pg": 2.33,
+          "caught": 10,
+          "total": 14,
+          "recall": 0.7143,
+          "batch_cpg": null
+        },
+        "(2/2 & p_a<0.65) OR p_b>=0.55": {
+          "flags_per_pg": 2.06,
+          "caught": 9,
+          "total": 14,
+          "recall": 0.6429,
+          "batch_cpg": null
+        },
+        "(2/2 & not agree_a) OR p_b>=0.50": {
+          "flags_per_pg": 2.22,
+          "caught": 9,
+          "total": 14,
+          "recall": 0.6429,
+          "batch_cpg": null
+        },
+        "(2/2 & not agree_a) OR agree_b": {
+          "flags_per_pg": 1.89,
+          "caught": 9,
+          "total": 14,
+          "recall": 0.6429,
+          "batch_cpg": null
+        },
+        "(2/2_AGREE) OR p_b>=0.50": {
+          "flags_per_pg": 2.22,
+          "caught": 9,
+          "total": 14,
+          "recall": 0.6429,
+          "batch_cpg": null
+        },
+        "(2/2_AGREE) OR p_a<0.35": {
+          "flags_per_pg": 1.72,
+          "caught": 9,
+          "total": 14,
+          "recall": 0.6429,
+          "batch_cpg": null
+        },
+        "p_b >= 0.50": {
+          "flags_per_pg": 1.83,
+          "caught": 4,
+          "total": 14,
+          "recall": 0.2857,
+          "batch_cpg": null
+        },
+        "agree_b ONLY": {
+          "flags_per_pg": 1.28,
+          "caught": 2,
+          "total": 14,
+          "recall": 0.1429,
+          "batch_cpg": null
+        }
+      }
+    },
+    "places_helium": {
+      "B2_p232": [
+        {
+          "a": 26,
+          "b": 27,
+          "va": "i",
+          "vb": "k",
+          "pre": "l = 2 \\sum ' _",
+          "post": ", k A _ i k",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6666,
+          "p_b": 0.3186,
+          "p_u": 0.0148,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6145,
+            0.3727,
+            0.0128
+          ],
+          "pr": [
+            0.2644,
+            0.7187,
+            0.0169
+          ]
+        },
+        {
+          "a": 31,
+          "b": 32,
+          "va": "i",
+          "vb": "l",
+          "pre": "_ i , k A _",
+          "post": "k \\Phi _ i l \\frac",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6852,
+          "p_b": 0.3043,
+          "p_u": 0.0104,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6727,
+            0.3177,
+            0.0096
+          ],
+          "pr": [
+            0.2909,
+            0.6978,
+            0.0113
+          ]
+        },
+        {
+          "a": 35,
+          "b": 37,
+          "va": "i l",
+          "vb": ", k",
+          "pre": "A _ i k \\Phi _",
+          "post": "\\frac \\partial \\Phi \\partial u _",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6384,
+          "p_b": 0.3223,
+          "p_u": 0.0393,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6846,
+            0.2854,
+            0.0301
+          ],
+          "pr": [
+            0.3592,
+            0.5922,
+            0.0486
+          ]
+        },
+        {
+          "a": 69,
+          "b": 70,
+          "va": "i",
+          "vb": "k",
+          "pre": "\\Omega \\partial \\Phi \\sum ' _",
+          "post": ", k A _ i k",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7097,
+          "p_b": 0.2802,
+          "p_u": 0.0101,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6747,
+            0.3187,
+            0.0066
+          ],
+          "pr": [
+            0.2417,
+            0.7446,
+            0.0136
+          ]
+        },
+        {
+          "a": 74,
+          "b": 75,
+          "va": "i",
+          "vb": "l",
+          "pre": "_ i , k A _",
+          "post": "k a _ i l \\frac",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7901,
+          "p_b": 0.2008,
+          "p_u": 0.0091,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.7721,
+            0.2212,
+            0.0067
+          ],
+          "pr": [
+            0.1803,
+            0.8081,
+            0.0115
+          ]
+        },
+        {
+          "a": 78,
+          "b": 79,
+          "va": "i",
+          "vb": "k ,",
+          "pre": "A _ i k a _",
+          "post": "l \\frac \\partial \\Phi \\partial u",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6589,
+          "p_b": 0.227,
+          "p_u": 0.1141,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.8055,
+            0.1797,
+            0.0148
+          ],
+          "pr": [
+            0.2742,
+            0.5123,
+            0.2135
+          ]
+        },
+        {
+          "a": 96,
+          "b": 97,
+          "va": "i",
+          "vb": "k",
+          "pre": "\\Omega \\partial W \\sum ' _",
+          "post": ", k A _ i k",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6261,
+          "p_b": 0.3568,
+          "p_u": 0.0171,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6427,
+            0.344,
+            0.0133
+          ],
+          "pr": [
+            0.3697,
+            0.6095,
+            0.0209
+          ]
+        },
+        {
+          "a": 101,
+          "b": 102,
+          "va": "i",
+          "vb": "l",
+          "pre": "_ i , k A _",
+          "post": "k b _ l k \\frac",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7256,
+          "p_b": 0.2678,
+          "p_u": 0.0066,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.7515,
+            0.244,
+            0.0045
+          ],
+          "pr": [
+            0.2916,
+            0.6996,
+            0.0088
+          ]
+        },
+        {
+          "a": 105,
+          "b": 106,
+          "va": "l",
+          "vb": "i",
+          "pre": "A _ i k b _",
+          "post": "k \\frac \\partial \\Phi \\partial u",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.2798,
+          "p_b": 0.7141,
+          "p_u": 0.0061,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.2916,
+            0.6996,
+            0.0088
+          ],
+          "pr": [
+            0.7286,
+            0.268,
+            0.0034
+          ]
+        },
+        {
+          "a": 387,
+          "b": 388,
+          "va": "\\cdot",
+          "vb": ".",
+          "pre": "2 + 2 W d P",
+          "post": "d ( Q - P W",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.319,
+          "p_b": 0.6754,
+          "p_u": 0.0056,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3187,
+            0.6747,
+            0.0066
+          ],
+          "pr": [
+            0.6761,
+            0.3194,
+            0.0046
+          ]
+        },
+        {
+          "a": 430,
+          "b": 431,
+          "va": ".",
+          "vb": "",
+          "pre": ". 207 , hanno i valori",
+          "post": "P = - \\frac 1 \\alpha",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4483,
+          "p_b": 0.5398,
+          "p_u": 0.0119,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4024,
+            0.5855,
+            0.0122
+          ],
+          "pr": [
+            0.4942,
+            0.4942,
+            0.0116
+          ]
+        }
+      ],
+      "B2_p246": [
+        {
+          "a": 184,
+          "b": 185,
+          "va": "^",
+          "vb": "",
+          "pre": ", applicando la formola ( b",
+          "post": "* ) del citato § 136",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": true,
+          "p_a": 0.2376,
+          "p_b": 0.7593,
+          "p_u": 0.0031,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.1817,
+            0.8145,
+            0.0038
+          ],
+          "pr": [
+            0.7041,
+            0.2935,
+            0.0024
+          ]
+        }
+      ],
+      "B2_p417": [
+        {
+          "a": 231,
+          "b": 232,
+          "va": "_",
+          "vb": "",
+          "pre": "da S con una trasformazione B",
+          "post": "\\sigma _ 1 , si potranno",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4205,
+          "p_b": 0.573,
+          "p_u": 0.0065,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3746,
+            0.6176,
+            0.0078
+          ],
+          "pr": [
+            0.5285,
+            0.4664,
+            0.0052
+          ]
+        },
+        {
+          "a": 242,
+          "b": 243,
+          "va": "algebrici",
+          "vb": "algebraici",
+          "pre": "si potranno determinare con soli calcoli",
+          "post": "e di derivazione tutte le trasformate",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.9027,
+          "p_b": 0.0957,
+          "p_u": 0.0016,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.914,
+            0.085,
+            0.0009
+          ],
+          "pr": [
+            0.1065,
+            0.8913,
+            0.0022
+          ]
+        },
+        {
+          "a": 299,
+          "b": 300,
+          "va": "_",
+          "vb": "",
+          "pre": "1 per la trasformazione generica B",
+          "post": "\\sigma . Se con \\Theta denotiamo",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.3756,
+          "p_b": 0.618,
+          "p_u": 0.0064,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.4047,
+            0.5888,
+            0.0065
+          ],
+          "pr": [
+            0.6472,
+            0.3464,
+            0.0063
+          ]
+        }
+      ],
+      "M2_p051": [
+        {
+          "a": 58,
+          "b": 58,
+          "va": "",
+          "vb": ",",
+          "pre": "\\cdot u ' ' _ 1",
+          "post": "die Zerlegung von u _ 11",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8926,
+          "p_b": 0.1015,
+          "p_u": 0.0059,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.9119,
+            0.0848,
+            0.0033
+          ],
+          "pr": [
+            0.1182,
+            0.8733,
+            0.0086
+          ]
+        },
+        {
+          "a": 410,
+          "b": 412,
+          "va": "' '",
+          "vb": "'",
+          "pre": "' _ 1 die Form u",
+          "post": "_ 1 \\cdot u _ i",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.4665,
+          "p_b": 0.5283,
+          "p_u": 0.0052,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4354,
+            0.5591,
+            0.0055
+          ],
+          "pr": [
+            0.4976,
+            0.4976,
+            0.0049
+          ]
+        },
+        {
+          "a": 443,
+          "b": 443,
+          "va": "",
+          "vb": "'",
+          "pre": "u _ 2 k = u",
+          "post": "' _ 2 u _ 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5131,
+          "p_b": 0.4238,
+          "p_u": 0.0631,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4552,
+            0.4552,
+            0.0896
+          ],
+          "pr": [
+            0.3925,
+            0.571,
+            0.0365
+          ]
+        },
+        {
+          "a": 463,
+          "b": 464,
+          "va": "'",
+          "vb": "",
+          "pre": "_ i 1 durch u '",
+          "post": "_ 1 , u _ 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4656,
+          "p_b": 0.5273,
+          "p_u": 0.0071,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4347,
+            0.5582,
+            0.007
+          ],
+          "pr": [
+            0.4965,
+            0.4965,
+            0.0071
+          ]
+        },
+        {
+          "a": 490,
+          "b": 491,
+          "va": "i",
+          "vb": "1",
+          "pre": "i 1 = u ' _",
+          "post": "\\cdot u ' ' _ 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7048,
+          "p_b": 0.2764,
+          "p_u": 0.0188,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6988,
+            0.2913,
+            0.01
+          ],
+          "pr": [
+            0.2615,
+            0.7109,
+            0.0276
+          ]
+        },
+        {
+          "a": 518,
+          "b": 519,
+          "va": "3",
+          "vb": "2",
+          "pre": "k ( i , k =",
+          "post": ", \\ldots , n ) setzen",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7766,
+          "p_b": 0.2109,
+          "p_u": 0.0125,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6968,
+            0.2905,
+            0.0128
+          ],
+          "pr": [
+            0.1313,
+            0.8564,
+            0.0122
+          ]
+        },
+        {
+          "a": 530,
+          "b": 531,
+          "va": "i",
+          "vb": "1",
+          "pre": "setzen , wo u ' _",
+          "post": "und u ' ' _ k",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7577,
+          "p_b": 0.233,
+          "p_u": 0.0093,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.7952,
+            0.2011,
+            0.0037
+          ],
+          "pr": [
+            0.2649,
+            0.7201,
+            0.0149
+          ]
+        },
+        {
+          "a": 591,
+          "b": 592,
+          "va": "i",
+          "vb": "1",
+          "pre": "1 k = u ' _",
+          "post": "\\cdot u ' ' _ 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4855,
+          "p_b": 0.4852,
+          "p_u": 0.0293,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.5175,
+            0.4567,
+            0.0258
+          ],
+          "pr": [
+            0.5138,
+            0.4534,
+            0.0328
+          ]
+        }
+      ],
+      "M3_p312": [
+        {
+          "a": 195,
+          "b": 195,
+          "va": "",
+          "vb": "TAG 16",
+          "pre": "zu führen , daß der Ausdruck",
+          "post": "J = \\int \\frac \\frac 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4665,
+          "p_b": 0.5286,
+          "p_u": 0.0049,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.4666,
+            0.5288,
+            0.0046
+          ],
+          "pr": [
+            0.5285,
+            0.4664,
+            0.0052
+          ]
+        },
+        {
+          "a": 215,
+          "b": 217,
+          "va": "TAG 16",
+          "vb": "",
+          "pre": "( 0 ) t d m",
+          "post": "für t \\neq 0 als endlicher",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4353,
+          "p_b": 0.554,
+          "p_u": 0.0107,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.5261,
+            0.4643,
+            0.0096
+          ],
+          "pr": [
+            0.6437,
+            0.3445,
+            0.0118
+          ]
+        },
+        {
+          "a": 232,
+          "b": 233,
+          "va": "limes",
+          "vb": "Limes",
+          "pre": "für \\lim t = 0 den",
+          "post": "\\int ( \\frac \\partial \\frac 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8831,
+          "p_b": 0.1124,
+          "p_u": 0.0044,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.8901,
+            0.1063,
+            0.0036
+          ],
+          "pr": [
+            0.1186,
+            0.8762,
+            0.0052
+          ]
+        },
+        {
+          "a": 533,
+          "b": 534,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": "\\frac t \\gamma + \\frac 12",
+          "post": "t ^ 2 , wo A",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.212,
+          "p_b": 0.7799,
+          "p_u": 0.0081,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.181,
+            0.8111,
+            0.008
+          ],
+          "pr": [
+            0.7486,
+            0.243,
+            0.0083
+          ]
+        },
+        {
+          "a": 543,
+          "b": 544,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": ", wo A , B ,",
+          "post": "stetige Funktionen von t sind und",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.0801,
+          "p_b": 0.9157,
+          "p_u": 0.0042,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0845,
+            0.9086,
+            0.0069
+          ],
+          "pr": [
+            0.9229,
+            0.0758,
+            0.0014
+          ]
+        },
+        {
+          "a": 575,
+          "b": 576,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": "14 \\beta ^ 2 , \\lim",
+          "post": "= - \\frac 14 \\gamma ^",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.2643,
+          "p_b": 0.7305,
+          "p_u": 0.0052,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.1811,
+            0.8118,
+            0.007
+          ],
+          "pr": [
+            0.6491,
+            0.3475,
+            0.0034
+          ]
+        }
+      ],
+      "M7_p126": [
+        {
+          "a": 313,
+          "b": 314,
+          "va": "\\Figure",
+          "vb": "",
+          "pre": "_ k passend zu bestimmen .",
+          "post": "Fig . 11 . Die Gerade",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.252,
+          "p_b": 0.5637,
+          "p_u": 0.1843,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4247,
+            0.3748,
+            0.2006
+          ],
+          "pr": [
+            0.7527,
+            0.0793,
+            0.168
+          ]
+        },
+        {
+          "a": 385,
+          "b": 386,
+          "va": "U",
+          "vb": "u",
+          "pre": "die Ebene in zwei Halbebenen \\mathfrak",
+          "post": "und \\mathfrak V . Die Ecken",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6161,
+          "p_b": 0.3801,
+          "p_u": 0.0039,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.7028,
+            0.293,
+            0.0042
+          ],
+          "pr": [
+            0.4671,
+            0.5293,
+            0.0036
+          ]
+        },
+        {
+          "a": 388,
+          "b": 389,
+          "va": "V",
+          "vb": "B",
+          "pre": "zwei Halbebenen \\mathfrak U und \\mathfrak",
+          "post": ". Die Ecken des Zuges Z",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4776,
+          "p_b": 0.4789,
+          "p_u": 0.0434,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.7202,
+            0.2338,
+            0.046
+          ],
+          "pr": [
+            0.7241,
+            0.2351,
+            0.0408
+          ]
+        },
+        {
+          "a": 449,
+          "b": 450,
+          "va": "U",
+          "vb": "u",
+          "pre": "_ k - 2 in \\mathfrak",
+          "post": ", A _ - k +",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6753,
+          "p_b": 0.3198,
+          "p_u": 0.0049,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6477,
+            0.3467,
+            0.0056
+          ],
+          "pr": [
+            0.293,
+            0.7028,
+            0.0042
+          ]
+        },
+        {
+          "a": 474,
+          "b": 475,
+          "va": "V",
+          "vb": "B",
+          "pre": "_ k - 3 in \\mathfrak",
+          "post": ". Wir denken uns von A",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5193,
+          "p_b": 0.4583,
+          "p_u": 0.0224,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.5228,
+            0.4614,
+            0.0158
+          ],
+          "pr": [
+            0.4552,
+            0.5158,
+            0.0291
+          ]
+        },
+        {
+          "a": 492,
+          "b": 493,
+          "va": "U",
+          "vb": "u",
+          "pre": "Strahlen nach den sämtlichen in \\mathfrak",
+          "post": "gelegenen Ecken A gezogen und bezeichnen",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4848,
+          "p_b": 0.5118,
+          "p_u": 0.0033,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.6761,
+            0.3194,
+            0.0046
+          ],
+          "pr": [
+            0.7043,
+            0.2936,
+            0.0021
+          ]
+        }
+      ],
+      "B2_p271": [],
+      "B2_p274": [
+        {
+          "a": 111,
+          "b": 112,
+          "va": "e",
+          "vb": "è",
+          "pre": "G _ 1 = 0 ,",
+          "post": "ci ò dimostra che la prima",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.1396,
+          "p_b": 0.8542,
+          "p_u": 0.0061,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.1322,
+            0.862,
+            0.0058
+          ],
+          "pr": [
+            0.8464,
+            0.1471,
+            0.0065
+          ]
+        }
+      ],
+      "B2_p446": [
+        {
+          "a": 47,
+          "b": 48,
+          "va": "3",
+          "vb": "2",
+          "pre": "per le formole richieste x _",
+          "post": "= x + \\frac R \\cos",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6759,
+          "p_b": 0.3022,
+          "p_u": 0.0219,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.5449,
+            0.4244,
+            0.0307
+          ],
+          "pr": [
+            0.18,
+            0.8069,
+            0.013
+          ]
+        },
+        {
+          "a": 176,
+          "b": 177,
+          "va": ",",
+          "vb": "",
+          "pre": "elemento lineare della S _ 3",
+          "post": "riferita alle linee di curvatura u",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0464,
+          "p_b": 0.9494,
+          "p_u": 0.0042,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0597,
+            0.9332,
+            0.0071
+          ],
+          "pr": [
+            0.9657,
+            0.033,
+            0.0013
+          ]
+        },
+        {
+          "a": 279,
+          "b": 279,
+          "va": "",
+          "vb": "-",
+          "pre": "\\theta _ 1 = \\omega +",
+          "post": "i \\varphi , il reale dall",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8583,
+          "p_b": 0.1384,
+          "p_u": 0.0033,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.9031,
+            0.0952,
+            0.0017
+          ],
+          "pr": [
+            0.1815,
+            0.8136,
+            0.0048
+          ]
+        }
+      ],
+      "B2_p485": [
+        {
+          "a": 122,
+          "b": 123,
+          "va": "\\varepsilon",
+          "vb": "è",
+          "pre": "u _ 3 = costante ed",
+          "post": "n , con \\varepsilon costante infinitesima",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8361,
+          "p_b": 0.1578,
+          "p_u": 0.0061,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.9024,
+            0.0951,
+            0.0025
+          ],
+          "pr": [
+            0.2205,
+            0.7698,
+            0.0097
+          ]
+        },
+        {
+          "a": 199,
+          "b": 202,
+          "va": "Rendiconti del R",
+          "vb": "È notevole che il teorema superiore , come anche la formola ( 16 ) , non dipendono dall ' essere la famiglia u _ 3 = costante una famiglia di Lamé ma valgono per qualunque sistema di superficie e per le loro traiettorie ortogonali , come per primo ha osservato Morera",
+          "pre": "primo ha osservato Morera \\Fn 1",
+          "post": ". Istituto Lombardo , 4 marzo",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0471,
+          "p_b": 0.9457,
+          "p_u": 0.0072,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0471,
+            0.9457,
+            0.0072
+          ],
+          "pr": [
+            0.9457,
+            0.0471,
+            0.0072
+          ]
+        },
+        {
+          "a": 203,
+          "b": 205,
+          "va": "Istituto Lombardo",
+          "vb": "Anzi aggiungiamo di pi ù che esse sussistono in qualunque spazio curvo a tre dimensioni",
+          "pre": "\\Fn 1 Rendiconti del R .",
+          "post": ", 4 marzo 1886 . .",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.1258,
+          "p_b": 0.8263,
+          "p_u": 0.0479,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0837,
+            0.8998,
+            0.0165
+          ],
+          "pr": [
+            0.7527,
+            0.168,
+            0.0793
+          ]
+        },
+        {
+          "a": 206,
+          "b": 209,
+          "va": "4 marzo 1886",
+          "vb": "come facilmente si deduce dalle formole generali al § . 166 ( I , pag . 364 )",
+          "pre": "del R . Istituto Lombardo ,",
+          "post": ". . Anzi aggiungiamo di pi",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0996,
+          "p_b": 0.8869,
+          "p_u": 0.0135,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.1047,
+            0.877,
+            0.0182
+          ],
+          "pr": [
+            0.8967,
+            0.0945,
+            0.0088
+          ]
+        },
+        {
+          "a": 247,
+          "b": 247,
+          "va": "",
+          "vb": "Ma , nel caso nostro dei sistemi tripli ortogonali , la funzione n deve soddisfare per la terza delle formole ( A ) di Lamé , all ' equazione di Laplace . \\frac \\partial ^ 2 n \\partial u _ 1 \\partial u _ 2 = \\frac 1 H _ 1 \\frac \\partial H _ 1 \\partial u _ 2 \\frac \\partial n \\partial u _ 1 + \\frac 1 H _ 2 \\frac \\partial H _ 2 \\partial u _ 1 \\frac \\partial n \\partial u _ 2 . TAG 17 Abbiamo già incontrato pi ù volte questa equazione in varie ricerche in particolare nella teoria dei sistemi ciclici ( Cf . particolarmente § . 273 ) ( 1 ) Rendiconti del R . Istituto Lombardo , 4 marzo 1886 . ( 2 )",
+          "pre": "pag . 364 ) \\Fn 2",
+          "post": "Indichiamo rapidamente la dimostrazione che si",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.1685,
+          "p_b": 0.8225,
+          "p_u": 0.0091,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0948,
+            0.8992,
+            0.0061
+          ],
+          "pr": [
+            0.7458,
+            0.2421,
+            0.0121
+          ]
+        },
+        {
+          "a": 287,
+          "b": 288,
+          "va": "1",
+          "vb": "4",
+          "pre": "3 il dato sistema \\infty ^",
+          "post": "di superficie come superficie coordinate x",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5724,
+          "p_b": 0.4189,
+          "p_u": 0.0087,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.5571,
+            0.4339,
+            0.009
+          ],
+          "pr": [
+            0.4039,
+            0.5877,
+            0.0084
+          ]
+        },
+        {
+          "a": 406,
+          "b": 408,
+          "va": "\\Somma _",
+          "vb": "\\frac S",
+          "pre": "i d t ^ 2 +",
+          "post": "\\lambda \\mu \\Cb \\lambda \\mu i",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4211,
+          "p_b": 0.5682,
+          "p_u": 0.0107,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.5238,
+            0.4622,
+            0.014
+          ],
+          "pr": [
+            0.6741,
+            0.3184,
+            0.0075
+          ]
+        },
+        {
+          "a": 410,
+          "b": 411,
+          "va": "\\Cb",
+          "vb": "",
+          "pre": "2 + \\Somma _ \\lambda \\mu",
+          "post": "\\lambda \\mu i \\frac d x",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4001,
+          "p_b": 0.5811,
+          "p_u": 0.0188,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3697,
+            0.6095,
+            0.0209
+          ],
+          "pr": [
+            0.5528,
+            0.4305,
+            0.0167
+          ]
+        },
+        {
+          "a": 413,
+          "b": 414,
+          "va": "i",
+          "vb": "",
+          "pre": "_ \\lambda \\mu \\Cb \\lambda \\mu",
+          "post": "\\frac d x _ \\lambda d",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5888,
+          "p_b": 0.4053,
+          "p_u": 0.0059,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.5599,
+            0.4361,
+            0.004
+          ],
+          "pr": [
+            0.3746,
+            0.6176,
+            0.0078
+          ]
+        },
+        {
+          "a": 434,
+          "b": 435,
+          "va": "i",
+          "vb": "1",
+          "pre": ", se ne trae \\eta _",
+          "post": "= - \\sum _ k =",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6905,
+          "p_b": 0.3023,
+          "p_u": 0.0072,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.5877,
+            0.4039,
+            0.0084
+          ],
+          "pr": [
+            0.2006,
+            0.7934,
+            0.0061
+          ]
+        },
+        {
+          "a": 444,
+          "b": 445,
+          "va": "=",
+          "vb": "-",
+          "pre": "_ k = 1 ^ k",
+          "post": "2 A _ i k \\frac",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.1842,
+          "p_b": 0.8092,
+          "p_u": 0.0066,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.147,
+            0.8457,
+            0.0073
+          ],
+          "pr": [
+            0.7727,
+            0.2214,
+            0.0059
+          ]
+        },
+        {
+          "a": 446,
+          "b": 447,
+          "va": "A",
+          "vb": "\\Lambda",
+          "pre": "= 1 ^ k = 2",
+          "post": "_ i k \\frac \\partial \\log",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8482,
+          "p_b": 0.1474,
+          "p_u": 0.0045,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.8482,
+            0.1474,
+            0.0045
+          ],
+          "pr": [
+            0.1474,
+            0.8482,
+            0.0045
+          ]
+        },
+        {
+          "a": 448,
+          "b": 449,
+          "va": "i",
+          "vb": "1",
+          "pre": "^ k = 2 A _",
+          "post": "k \\frac \\partial \\log n \\partial",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5571,
+          "p_b": 0.4375,
+          "p_u": 0.0054,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.466,
+            0.5281,
+            0.0059
+          ],
+          "pr": [
+            0.3469,
+            0.6481,
+            0.0049
+          ]
+        },
+        {
+          "a": 467,
+          "b": 468,
+          "va": "3",
+          "vb": "2",
+          "pre": "1 , 2 ) \\eta _",
+          "post": "= 0 , . Ma ,",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.2975,
+          "p_b": 0.2929,
+          "p_u": 0.4095,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.2006,
+            0.3748,
+            0.4247
+          ],
+          "pr": [
+            0.2111,
+            0.3944,
+            0.3944
+          ]
+        },
+        {
+          "a": 471,
+          "b": 589,
+          "va": ". Ma , nel caso nostro dei sistemi tripli ortogonali , la funzione n deve soddisfare per la terza delle formole ( A ) di Lamé , all ' equazione di Laplace \\frac \\partial ^ 2 n \\partial u _ 1 \\partial u _ 2 = \\frac 1 H _ 1 \\frac \\partial H _ 1 \\partial u _ 2 \\frac \\partial n \\partial u _ 1 + \\frac 1 H _ 2 \\frac \\partial H _ 2 \\partial u _ 1 \\frac \\partial n \\partial u _ 2 . TAG 17 Abbiamo già incontrato pi ù volte questa equazione in varie ricerche in particolare nella teoria dei sistemi ciclici ( Cf . particolarmente § . 273 )",
+          "vb": "",
+          "pre": "\\eta _ 3 = 0 ,",
+          "post": "",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.618,
+          "p_b": 0.3562,
+          "p_u": 0.0258,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6911,
+            0.2881,
+            0.0209
+          ],
+          "pr": [
+            0.4244,
+            0.5449,
+            0.0307
+          ]
+        }
+      ],
+      "B2_p548": [],
+      "B2_p573": [
+        {
+          "a": 124,
+          "b": 130,
+          "va": "Sur une classe de surfaces reglées",
+          "vb": "colla quale",
+          "pre": "dovuta a Bioche , \\Fn 1",
+          "post": ", ( Comptes rendus , t",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0708,
+          "p_b": 0.9169,
+          "p_u": 0.0123,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0667,
+            0.9202,
+            0.0131
+          ],
+          "pr": [
+            0.9135,
+            0.075,
+            0.0115
+          ]
+        },
+        {
+          "a": 131,
+          "b": 134,
+          "va": "( Comptes rendus",
+          "vb": "data una curva C di Bertrand",
+          "pre": "une classe de surfaces reglées ,",
+          "post": ", t . 106 pag .",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0866,
+          "p_b": 0.8804,
+          "p_u": 0.033,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0465,
+            0.9341,
+            0.0194
+          ],
+          "pr": [
+            0.8266,
+            0.1268,
+            0.0466
+          ]
+        },
+        {
+          "a": 135,
+          "b": 147,
+          "va": "t . 106 pag . 829 ; ( 1888 ) ) .",
+          "vb": "si genera quella deformata rigata dell ' iperboloide che ha la curva C per linea",
+          "pre": "reglées , ( Comptes rendus ,",
+          "post": "colla quale , data una curva",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0798,
+          "p_b": 0.9122,
+          "p_u": 0.0079,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0753,
+            0.9177,
+            0.007
+          ],
+          "pr": [
+            0.9068,
+            0.0843,
+            0.0089
+          ]
+        }
+      ],
+      "B2_p004": [
+        {
+          "a": 11,
+          "b": 12,
+          "va": "suscettibile",
+          "vb": "suscetibile",
+          "pre": "delle congiungenti i punti corrispondenti è",
+          "post": "di una deformazione infinitesima , nella",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.3781,
+          "p_b": 0.6188,
+          "p_u": 0.003,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.4364,
+            0.5603,
+            0.0033
+          ],
+          "pr": [
+            0.6773,
+            0.3199,
+            0.0028
+          ]
+        }
+      ],
+      "B2_p044": [
+        {
+          "a": 179,
+          "b": 180,
+          "va": "sistema",
+          "vb": "sistemo",
+          "pre": "2 della \\sum , riferita al",
+          "post": "coniugato ( u , v )",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": true,
+          "p_a": 0.3638,
+          "p_b": 0.6338,
+          "p_u": 0.0024,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.1064,
+            0.8908,
+            0.0028
+          ],
+          "pr": [
+            0.3768,
+            0.6212,
+            0.002
+          ]
+        },
+        {
+          "a": 246,
+          "b": 249,
+          "va": "u d u",
+          "vb": "u",
+          "pre": "\\frac \\partial y _ 1 \\partial",
+          "post": "+ Q \\frac \\partial y _",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": true,
+          "p_a": 0.2107,
+          "p_b": 0.782,
+          "p_u": 0.0073,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.2208,
+            0.7706,
+            0.0086
+          ],
+          "pr": [
+            0.7934,
+            0.2006,
+            0.0061
+          ]
+        },
+        {
+          "a": 382,
+          "b": 382,
+          "va": "",
+          "vb": "_ 1",
+          "pre": "v , \\frac \\partial \\overline y",
+          "post": "\\partial v = Q \\frac \\partial",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4954,
+          "p_b": 0.4955,
+          "p_u": 0.0091,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4648,
+            0.5267,
+            0.0085
+          ],
+          "pr": [
+            0.4643,
+            0.5261,
+            0.0096
+          ]
+        }
+      ],
+      "B2_p094": [
+        {
+          "a": 56,
+          "b": 57,
+          "va": "\\overline",
+          "vb": "",
+          "pre": "_ 0 incontra \\sum ; ponendo",
+          "post": "M _ 0 M = T",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.3761,
+          "p_b": 0.6201,
+          "p_u": 0.0038,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3761,
+            0.6202,
+            0.0037
+          ],
+          "pr": [
+            0.62,
+            0.3761,
+            0.0039
+          ]
+        },
+        {
+          "a": 503,
+          "b": 504,
+          "va": "_",
+          "vb": "^",
+          "pre": "D ' ' - D '",
+          "post": "2 E ' G ' -",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.4935,
+          "p_b": 0.4936,
+          "p_u": 0.0129,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4024,
+            0.5855,
+            0.0122
+          ],
+          "pr": [
+            0.4017,
+            0.5845,
+            0.0137
+          ]
+        }
+      ],
+      "B2_p115": [
+        {
+          "a": 247,
+          "b": 247,
+          "va": "",
+          "vb": "\\sigma",
+          "pre": "0 \\sqrt G _ 0 \\sen",
+          "post": "^ 2 \\sigma D ' '",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": true,
+          "p_a": 0.5346,
+          "p_b": 0.4222,
+          "p_u": 0.0431,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4552,
+            0.5158,
+            0.0291
+          ],
+          "pr": [
+            0.3287,
+            0.6141,
+            0.0571
+          ]
+        },
+        {
+          "a": 249,
+          "b": 250,
+          "va": "\\sigma",
+          "vb": "",
+          "pre": "G _ 0 \\sen ^ 2",
+          "post": "D ' ' _ 0 +",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": true,
+          "p_a": 0.341,
+          "p_b": 0.6366,
+          "p_u": 0.0224,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3173,
+            0.6718,
+            0.0109
+          ],
+          "pr": [
+            0.6013,
+            0.3647,
+            0.0339
+          ]
+        },
+        {
+          "a": 290,
+          "b": 291,
+          "va": "+",
+          "vb": "TAG 37 \\pm",
+          "pre": ") d u d v +",
+          "post": "( \\frac \\sqrt G _ 0",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8128,
+          "p_b": 0.1721,
+          "p_u": 0.0151,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.844,
+            0.1467,
+            0.0094
+          ],
+          "pr": [
+            0.1976,
+            0.7816,
+            0.0208
+          ]
+        },
+        {
+          "a": 323,
+          "b": 325,
+          "va": "TAG 37",
+          "vb": "",
+          "pre": "v ^ 2 = 0 .",
+          "post": "Questa è dunque l ' equazione",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4101,
+          "p_b": 0.57,
+          "p_u": 0.02,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.5794,
+            0.3982,
+            0.0225
+          ],
+          "pr": [
+            0.7417,
+            0.2408,
+            0.0174
+          ]
+        },
+        {
+          "a": 363,
+          "b": 363,
+          "va": "",
+          "vb": "-",
+          "pre": "255 , semplicemente cangiando \\sigma in",
+          "post": "- \\sigma . Scrivendo che queste",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6132,
+          "p_b": 0.3829,
+          "p_u": 0.0038,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4978,
+            0.4978,
+            0.0043
+          ],
+          "pr": [
+            0.268,
+            0.7286,
+            0.0034
+          ]
+        },
+        {
+          "a": 403,
+          "b": 403,
+          "va": "",
+          "vb": ".",
+          "pre": "0 \\frac \\partial \\sigma \\partial v",
+          "post": "\\frac \\sqrt G _ 0 \\sqrt",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5918,
+          "p_b": 0.3822,
+          "p_u": 0.026,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6059,
+            0.3675,
+            0.0266
+          ],
+          "pr": [
+            0.397,
+            0.5776,
+            0.0254
+          ]
+        }
+      ],
+      "M2_p052": [],
+      "M3_p313": [
+        {
+          "a": 53,
+          "b": 54,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": "x + B b y +",
+          "post": "c z ) , \\frac 1",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.2836,
+          "p_b": 0.7094,
+          "p_u": 0.007,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3458,
+            0.6461,
+            0.0081
+          ],
+          "pr": [
+            0.7727,
+            0.2214,
+            0.0059
+          ]
+        },
+        {
+          "a": 126,
+          "b": 127,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": "x + B b y +",
+          "post": "c z ) ) . Setzen",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.3058,
+          "p_b": 0.681,
+          "p_u": 0.0131,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.4314,
+            0.5539,
+            0.0148
+          ],
+          "pr": [
+            0.8081,
+            0.1803,
+            0.0115
+          ]
+        },
+        {
+          "a": 251,
+          "b": 252,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": "( \\frac c \\gamma + t",
+          "post": ") C - D TAG 21",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.1202,
+          "p_b": 0.8685,
+          "p_u": 0.0114,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.1455,
+            0.8372,
+            0.0174
+          ],
+          "pr": [
+            0.8998,
+            0.0948,
+            0.0054
+          ]
+        }
+      ]
+    },
+    "places_carbon": {
+      "B2_p232": [
+        {
+          "a": 26,
+          "b": 27,
+          "va": "i",
+          "vb": "k",
+          "pre": "l = 2 \\sum ' _",
+          "post": ", k A _ i k",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6666,
+          "p_b": 0.3186,
+          "p_u": 0.0148,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6145,
+            0.3727,
+            0.0128
+          ],
+          "pr": [
+            0.2644,
+            0.7187,
+            0.0169
+          ]
+        },
+        {
+          "a": 31,
+          "b": 32,
+          "va": "i",
+          "vb": "l",
+          "pre": "_ i , k A _",
+          "post": "k \\Phi _ i l \\frac",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6852,
+          "p_b": 0.3043,
+          "p_u": 0.0104,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6727,
+            0.3177,
+            0.0096
+          ],
+          "pr": [
+            0.2909,
+            0.6978,
+            0.0113
+          ]
+        },
+        {
+          "a": 35,
+          "b": 37,
+          "va": "i l",
+          "vb": ", k",
+          "pre": "A _ i k \\Phi _",
+          "post": "\\frac \\partial \\Phi \\partial u _",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6384,
+          "p_b": 0.3223,
+          "p_u": 0.0393,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6846,
+            0.2854,
+            0.0301
+          ],
+          "pr": [
+            0.3592,
+            0.5922,
+            0.0486
+          ]
+        },
+        {
+          "a": 69,
+          "b": 70,
+          "va": "i",
+          "vb": "k",
+          "pre": "\\Omega \\partial \\Phi \\sum ' _",
+          "post": ", k A _ i k",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7097,
+          "p_b": 0.2802,
+          "p_u": 0.0101,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6747,
+            0.3187,
+            0.0066
+          ],
+          "pr": [
+            0.2417,
+            0.7446,
+            0.0136
+          ]
+        },
+        {
+          "a": 74,
+          "b": 75,
+          "va": "i",
+          "vb": "l",
+          "pre": "_ i , k A _",
+          "post": "k a _ i l \\frac",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7901,
+          "p_b": 0.2008,
+          "p_u": 0.0091,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.7721,
+            0.2212,
+            0.0067
+          ],
+          "pr": [
+            0.1803,
+            0.8081,
+            0.0115
+          ]
+        },
+        {
+          "a": 78,
+          "b": 79,
+          "va": "i",
+          "vb": "k ,",
+          "pre": "A _ i k a _",
+          "post": "l \\frac \\partial \\Phi \\partial u",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6589,
+          "p_b": 0.227,
+          "p_u": 0.1141,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.8055,
+            0.1797,
+            0.0148
+          ],
+          "pr": [
+            0.2742,
+            0.5123,
+            0.2135
+          ]
+        },
+        {
+          "a": 96,
+          "b": 97,
+          "va": "i",
+          "vb": "k",
+          "pre": "\\Omega \\partial W \\sum ' _",
+          "post": ", k A _ i k",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6261,
+          "p_b": 0.3568,
+          "p_u": 0.0171,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6427,
+            0.344,
+            0.0133
+          ],
+          "pr": [
+            0.3697,
+            0.6095,
+            0.0209
+          ]
+        },
+        {
+          "a": 101,
+          "b": 102,
+          "va": "i",
+          "vb": "l",
+          "pre": "_ i , k A _",
+          "post": "k b _ l k \\frac",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7256,
+          "p_b": 0.2678,
+          "p_u": 0.0066,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.7515,
+            0.244,
+            0.0045
+          ],
+          "pr": [
+            0.2916,
+            0.6996,
+            0.0088
+          ]
+        },
+        {
+          "a": 105,
+          "b": 106,
+          "va": "l",
+          "vb": "i",
+          "pre": "A _ i k b _",
+          "post": "k \\frac \\partial \\Phi \\partial u",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.2798,
+          "p_b": 0.7141,
+          "p_u": 0.0061,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.2916,
+            0.6996,
+            0.0088
+          ],
+          "pr": [
+            0.7286,
+            0.268,
+            0.0034
+          ]
+        },
+        {
+          "a": 387,
+          "b": 388,
+          "va": "\\cdot",
+          "vb": ".",
+          "pre": "2 + 2 W d P",
+          "post": "d ( Q - P W",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.319,
+          "p_b": 0.6754,
+          "p_u": 0.0056,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3187,
+            0.6747,
+            0.0066
+          ],
+          "pr": [
+            0.6761,
+            0.3194,
+            0.0046
+          ]
+        },
+        {
+          "a": 430,
+          "b": 431,
+          "va": ".",
+          "vb": "",
+          "pre": ". 207 , hanno i valori",
+          "post": "P = - \\frac 1 \\alpha",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4483,
+          "p_b": 0.5398,
+          "p_u": 0.0119,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4024,
+            0.5855,
+            0.0122
+          ],
+          "pr": [
+            0.4942,
+            0.4942,
+            0.0116
+          ]
+        }
+      ],
+      "B2_p246": [],
+      "B2_p417": [
+        {
+          "a": 231,
+          "b": 232,
+          "va": "_",
+          "vb": "",
+          "pre": "da S con una trasformazione B",
+          "post": "\\sigma _ 1 , si potranno",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4205,
+          "p_b": 0.573,
+          "p_u": 0.0065,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3746,
+            0.6176,
+            0.0078
+          ],
+          "pr": [
+            0.5285,
+            0.4664,
+            0.0052
+          ]
+        },
+        {
+          "a": 242,
+          "b": 243,
+          "va": "algebrici",
+          "vb": "algebraici",
+          "pre": "si potranno determinare con soli calcoli",
+          "post": "e di derivazione tutte le trasformate",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.9027,
+          "p_b": 0.0957,
+          "p_u": 0.0016,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.914,
+            0.085,
+            0.0009
+          ],
+          "pr": [
+            0.1065,
+            0.8913,
+            0.0022
+          ]
+        },
+        {
+          "a": 299,
+          "b": 300,
+          "va": "_",
+          "vb": "",
+          "pre": "1 per la trasformazione generica B",
+          "post": "\\sigma . Se con \\Theta denotiamo",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.3756,
+          "p_b": 0.618,
+          "p_u": 0.0064,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.4047,
+            0.5888,
+            0.0065
+          ],
+          "pr": [
+            0.6472,
+            0.3464,
+            0.0063
+          ]
+        }
+      ],
+      "M2_p051": [
+        {
+          "a": 58,
+          "b": 58,
+          "va": "",
+          "vb": ",",
+          "pre": "\\cdot u ' ' _ 1",
+          "post": "die Zerlegung von u _ 11",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8926,
+          "p_b": 0.1015,
+          "p_u": 0.0059,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.9119,
+            0.0848,
+            0.0033
+          ],
+          "pr": [
+            0.1182,
+            0.8733,
+            0.0086
+          ]
+        },
+        {
+          "a": 410,
+          "b": 412,
+          "va": "' '",
+          "vb": "'",
+          "pre": "' _ 1 die Form u",
+          "post": "_ 1 \\cdot u _ i",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.4665,
+          "p_b": 0.5283,
+          "p_u": 0.0052,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4354,
+            0.5591,
+            0.0055
+          ],
+          "pr": [
+            0.4976,
+            0.4976,
+            0.0049
+          ]
+        },
+        {
+          "a": 443,
+          "b": 443,
+          "va": "",
+          "vb": "'",
+          "pre": "u _ 2 k = u",
+          "post": "' _ 2 u _ 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5131,
+          "p_b": 0.4238,
+          "p_u": 0.0631,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4552,
+            0.4552,
+            0.0896
+          ],
+          "pr": [
+            0.3925,
+            0.571,
+            0.0365
+          ]
+        },
+        {
+          "a": 463,
+          "b": 464,
+          "va": "'",
+          "vb": "",
+          "pre": "_ i 1 durch u '",
+          "post": "_ 1 , u _ 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4656,
+          "p_b": 0.5273,
+          "p_u": 0.0071,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4347,
+            0.5582,
+            0.007
+          ],
+          "pr": [
+            0.4965,
+            0.4965,
+            0.0071
+          ]
+        },
+        {
+          "a": 490,
+          "b": 491,
+          "va": "i",
+          "vb": "1",
+          "pre": "i 1 = u ' _",
+          "post": "\\cdot u ' ' _ 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7048,
+          "p_b": 0.2764,
+          "p_u": 0.0188,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6988,
+            0.2913,
+            0.01
+          ],
+          "pr": [
+            0.2615,
+            0.7109,
+            0.0276
+          ]
+        },
+        {
+          "a": 518,
+          "b": 519,
+          "va": "3",
+          "vb": "2",
+          "pre": "k ( i , k =",
+          "post": ", \\ldots , n ) setzen",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7766,
+          "p_b": 0.2109,
+          "p_u": 0.0125,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6968,
+            0.2905,
+            0.0128
+          ],
+          "pr": [
+            0.1313,
+            0.8564,
+            0.0122
+          ]
+        },
+        {
+          "a": 530,
+          "b": 531,
+          "va": "i",
+          "vb": "1",
+          "pre": "setzen , wo u ' _",
+          "post": "und u ' ' _ k",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.7577,
+          "p_b": 0.233,
+          "p_u": 0.0093,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.7952,
+            0.2011,
+            0.0037
+          ],
+          "pr": [
+            0.2649,
+            0.7201,
+            0.0149
+          ]
+        },
+        {
+          "a": 591,
+          "b": 592,
+          "va": "i",
+          "vb": "1",
+          "pre": "1 k = u ' _",
+          "post": "\\cdot u ' ' _ 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4855,
+          "p_b": 0.4852,
+          "p_u": 0.0293,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.5175,
+            0.4567,
+            0.0258
+          ],
+          "pr": [
+            0.5138,
+            0.4534,
+            0.0328
+          ]
+        },
+        {
+          "a": 854,
+          "b": 855,
+          "va": "Nnll",
+          "vb": "Null",
+          "pre": "b _ i k | von",
+          "post": "verschieden . Aus ( 11 )",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": true,
+          "p_a": 0.0759,
+          "p_b": 0.9208,
+          "p_u": 0.0033,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.033,
+            0.9639,
+            0.0031
+          ],
+          "pr": [
+            0.8776,
+            0.1188,
+            0.0036
+          ]
+        }
+      ],
+      "M3_p312": [
+        {
+          "a": 195,
+          "b": 195,
+          "va": "",
+          "vb": "TAG 16",
+          "pre": "zu führen , daß der Ausdruck",
+          "post": "J = \\int \\frac \\frac 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4665,
+          "p_b": 0.5286,
+          "p_u": 0.0049,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.4666,
+            0.5288,
+            0.0046
+          ],
+          "pr": [
+            0.5285,
+            0.4664,
+            0.0052
+          ]
+        },
+        {
+          "a": 215,
+          "b": 217,
+          "va": "TAG 16",
+          "vb": "",
+          "pre": "( 0 ) t d m",
+          "post": "für t \\neq 0 als endlicher",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4353,
+          "p_b": 0.554,
+          "p_u": 0.0107,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.5261,
+            0.4643,
+            0.0096
+          ],
+          "pr": [
+            0.6437,
+            0.3445,
+            0.0118
+          ]
+        },
+        {
+          "a": 232,
+          "b": 233,
+          "va": "limes",
+          "vb": "Limes",
+          "pre": "für \\lim t = 0 den",
+          "post": "\\int ( \\frac \\partial \\frac 1",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8831,
+          "p_b": 0.1124,
+          "p_u": 0.0044,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.8901,
+            0.1063,
+            0.0036
+          ],
+          "pr": [
+            0.1186,
+            0.8762,
+            0.0052
+          ]
+        },
+        {
+          "a": 533,
+          "b": 534,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": "\\frac t \\gamma + \\frac 12",
+          "post": "t ^ 2 , wo A",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.212,
+          "p_b": 0.7799,
+          "p_u": 0.0081,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.181,
+            0.8111,
+            0.008
+          ],
+          "pr": [
+            0.7486,
+            0.243,
+            0.0083
+          ]
+        },
+        {
+          "a": 543,
+          "b": 544,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": ", wo A , B ,",
+          "post": "stetige Funktionen von t sind und",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.0801,
+          "p_b": 0.9157,
+          "p_u": 0.0042,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0845,
+            0.9086,
+            0.0069
+          ],
+          "pr": [
+            0.9229,
+            0.0758,
+            0.0014
+          ]
+        },
+        {
+          "a": 575,
+          "b": 576,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": "14 \\beta ^ 2 , \\lim",
+          "post": "= - \\frac 14 \\gamma ^",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.2643,
+          "p_b": 0.7305,
+          "p_u": 0.0052,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.1811,
+            0.8118,
+            0.007
+          ],
+          "pr": [
+            0.6491,
+            0.3475,
+            0.0034
+          ]
+        }
+      ],
+      "M7_p126": [
+        {
+          "a": 313,
+          "b": 314,
+          "va": "\\Figure",
+          "vb": "",
+          "pre": "_ k passend zu bestimmen .",
+          "post": "Fig . 11 . Die Gerade",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.252,
+          "p_b": 0.5637,
+          "p_u": 0.1843,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4247,
+            0.3748,
+            0.2006
+          ],
+          "pr": [
+            0.7527,
+            0.0793,
+            0.168
+          ]
+        },
+        {
+          "a": 385,
+          "b": 386,
+          "va": "U",
+          "vb": "u",
+          "pre": "die Ebene in zwei Halbebenen \\mathfrak",
+          "post": "und \\mathfrak V . Die Ecken",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6161,
+          "p_b": 0.3801,
+          "p_u": 0.0039,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.7028,
+            0.293,
+            0.0042
+          ],
+          "pr": [
+            0.4671,
+            0.5293,
+            0.0036
+          ]
+        },
+        {
+          "a": 388,
+          "b": 389,
+          "va": "V",
+          "vb": "B",
+          "pre": "zwei Halbebenen \\mathfrak U und \\mathfrak",
+          "post": ". Die Ecken des Zuges Z",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4776,
+          "p_b": 0.4789,
+          "p_u": 0.0434,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.7202,
+            0.2338,
+            0.046
+          ],
+          "pr": [
+            0.7241,
+            0.2351,
+            0.0408
+          ]
+        },
+        {
+          "a": 449,
+          "b": 450,
+          "va": "U",
+          "vb": "u",
+          "pre": "_ k - 2 in \\mathfrak",
+          "post": ", A _ - k +",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6753,
+          "p_b": 0.3198,
+          "p_u": 0.0049,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6477,
+            0.3467,
+            0.0056
+          ],
+          "pr": [
+            0.293,
+            0.7028,
+            0.0042
+          ]
+        },
+        {
+          "a": 474,
+          "b": 475,
+          "va": "V",
+          "vb": "B",
+          "pre": "_ k - 3 in \\mathfrak",
+          "post": ". Wir denken uns von A",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5193,
+          "p_b": 0.4583,
+          "p_u": 0.0224,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.5228,
+            0.4614,
+            0.0158
+          ],
+          "pr": [
+            0.4552,
+            0.5158,
+            0.0291
+          ]
+        },
+        {
+          "a": 492,
+          "b": 493,
+          "va": "U",
+          "vb": "u",
+          "pre": "Strahlen nach den sämtlichen in \\mathfrak",
+          "post": "gelegenen Ecken A gezogen und bezeichnen",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4848,
+          "p_b": 0.5118,
+          "p_u": 0.0033,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.6761,
+            0.3194,
+            0.0046
+          ],
+          "pr": [
+            0.7043,
+            0.2936,
+            0.0021
+          ]
+        }
+      ],
+      "B2_p271": [],
+      "B2_p274": [
+        {
+          "a": 111,
+          "b": 112,
+          "va": "é",
+          "vb": "è",
+          "pre": "G _ 1 = 0 ,",
+          "post": "ci ò dimostra che la prima",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": true,
+          "p_a": 0.4887,
+          "p_b": 0.5067,
+          "p_u": 0.0046,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.1638,
+            0.8318,
+            0.0044
+          ],
+          "pr": [
+            0.1815,
+            0.8136,
+            0.0048
+          ]
+        },
+        {
+          "a": 228,
+          "b": 229,
+          "va": "'",
+          "vb": "",
+          "pre": "infatti indicando con \\frac 1 \\rho",
+          "post": "_ u la curvatura geodetica delle",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": true,
+          "p_a": 0.5749,
+          "p_b": 0.4237,
+          "p_u": 0.0014,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4993,
+            0.4993,
+            0.0015
+          ],
+          "pr": [
+            0.3482,
+            0.6505,
+            0.0013
+          ]
+        },
+        {
+          "a": 231,
+          "b": 231,
+          "va": "",
+          "vb": ",",
+          "pre": "\\frac 1 \\rho ' _ u",
+          "post": "la curvatura geodetica delle loro immagini",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.9366,
+          "p_b": 0.0586,
+          "p_u": 0.0048,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.9564,
+            0.042,
+            0.0016
+          ],
+          "pr": [
+            0.0753,
+            0.9168,
+            0.0079
+          ]
+        }
+      ],
+      "B2_p446": [
+        {
+          "a": 47,
+          "b": 48,
+          "va": "3",
+          "vb": "2",
+          "pre": "per le formole richieste x _",
+          "post": "= x + \\frac R \\cos",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6759,
+          "p_b": 0.3022,
+          "p_u": 0.0219,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.5449,
+            0.4244,
+            0.0307
+          ],
+          "pr": [
+            0.18,
+            0.8069,
+            0.013
+          ]
+        },
+        {
+          "a": 176,
+          "b": 177,
+          "va": ",",
+          "vb": "",
+          "pre": "elemento lineare della S _ 3",
+          "post": "riferita alle linee di curvatura u",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0464,
+          "p_b": 0.9494,
+          "p_u": 0.0042,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0597,
+            0.9332,
+            0.0071
+          ],
+          "pr": [
+            0.9657,
+            0.033,
+            0.0013
+          ]
+        },
+        {
+          "a": 279,
+          "b": 279,
+          "va": "",
+          "vb": "-",
+          "pre": "\\theta _ 1 = \\omega +",
+          "post": "i \\varphi , il reale dall",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8583,
+          "p_b": 0.1384,
+          "p_u": 0.0033,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.9031,
+            0.0952,
+            0.0017
+          ],
+          "pr": [
+            0.1815,
+            0.8136,
+            0.0048
+          ]
+        }
+      ],
+      "B2_p485": [
+        {
+          "a": 122,
+          "b": 123,
+          "va": "\\varepsilon",
+          "vb": "è",
+          "pre": "u _ 3 = costante ed",
+          "post": "n , con \\varepsilon costante infinitesima",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8361,
+          "p_b": 0.1578,
+          "p_u": 0.0061,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.9024,
+            0.0951,
+            0.0025
+          ],
+          "pr": [
+            0.2205,
+            0.7698,
+            0.0097
+          ]
+        },
+        {
+          "a": 199,
+          "b": 202,
+          "va": "Rendiconti del R",
+          "vb": "È notevole che il teorema superiore , come anche la formola ( 16 ) , non dipendono dall ' essere la famiglia u _ 3 = costante una famiglia di Lamé ma valgono per qualunque sistema di superficie e per le loro traiettorie ortogonali , come per primo ha osservato Morera",
+          "pre": "primo ha osservato Morera \\Fn 1",
+          "post": ". Istituto Lombardo , 4 marzo",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0471,
+          "p_b": 0.9457,
+          "p_u": 0.0072,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0471,
+            0.9457,
+            0.0072
+          ],
+          "pr": [
+            0.9457,
+            0.0471,
+            0.0072
+          ]
+        },
+        {
+          "a": 203,
+          "b": 205,
+          "va": "Istituto Lombardo",
+          "vb": "Anzi aggiungiamo di pi ù che esse sussistono in qualunque spazio curvo a tre dimensioni",
+          "pre": "\\Fn 1 Rendiconti del R .",
+          "post": ", 4 marzo 1886 . .",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.1258,
+          "p_b": 0.8263,
+          "p_u": 0.0479,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0837,
+            0.8998,
+            0.0165
+          ],
+          "pr": [
+            0.7527,
+            0.168,
+            0.0793
+          ]
+        },
+        {
+          "a": 206,
+          "b": 209,
+          "va": "4 marzo 1886",
+          "vb": "come facilmente si deduce dalle formole generali al § . 166 ( I , pag . 364 )",
+          "pre": "del R . Istituto Lombardo ,",
+          "post": ". . Anzi aggiungiamo di pi",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0996,
+          "p_b": 0.8869,
+          "p_u": 0.0135,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.1047,
+            0.877,
+            0.0182
+          ],
+          "pr": [
+            0.8967,
+            0.0945,
+            0.0088
+          ]
+        },
+        {
+          "a": 247,
+          "b": 247,
+          "va": "",
+          "vb": "Ma , nel caso nostro dei sistemi tripli ortogonali , la funzione n deve soddisfare per la terza delle formole ( A ) di Lamé , all ' equazione di Laplace . \\frac \\partial ^ 2 n \\partial u _ 1 \\partial u _ 2 = \\frac 1 H _ 1 \\frac \\partial H _ 1 \\partial u _ 2 \\frac \\partial n \\partial u _ 1 + \\frac 1 H _ 2 \\frac \\partial H _ 2 \\partial u _ 1 \\frac \\partial n \\partial u _ 2 . TAG 17 Abbiamo già incontrato pi ù volte questa equazione in varie ricerche in particolare nella teoria dei sistemi ciclici ( Cf . particolarmente § . 273 ) ( 1 ) Rendiconti del R . Istituto Lombardo , 4 marzo 1886 . ( 2 )",
+          "pre": "pag . 364 ) \\Fn 2",
+          "post": "Indichiamo rapidamente la dimostrazione che si",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.1685,
+          "p_b": 0.8225,
+          "p_u": 0.0091,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0948,
+            0.8992,
+            0.0061
+          ],
+          "pr": [
+            0.7458,
+            0.2421,
+            0.0121
+          ]
+        },
+        {
+          "a": 287,
+          "b": 288,
+          "va": "1",
+          "vb": "4",
+          "pre": "3 il dato sistema \\infty ^",
+          "post": "di superficie come superficie coordinate x",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5724,
+          "p_b": 0.4189,
+          "p_u": 0.0087,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.5571,
+            0.4339,
+            0.009
+          ],
+          "pr": [
+            0.4039,
+            0.5877,
+            0.0084
+          ]
+        },
+        {
+          "a": 406,
+          "b": 408,
+          "va": "\\Somma _",
+          "vb": "\\frac S",
+          "pre": "i d t ^ 2 +",
+          "post": "\\lambda \\mu \\Cb \\lambda \\mu i",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4211,
+          "p_b": 0.5682,
+          "p_u": 0.0107,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.5238,
+            0.4622,
+            0.014
+          ],
+          "pr": [
+            0.6741,
+            0.3184,
+            0.0075
+          ]
+        },
+        {
+          "a": 410,
+          "b": 411,
+          "va": "\\Cb",
+          "vb": "",
+          "pre": "2 + \\Somma _ \\lambda \\mu",
+          "post": "\\lambda \\mu i \\frac d x",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4001,
+          "p_b": 0.5811,
+          "p_u": 0.0188,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3697,
+            0.6095,
+            0.0209
+          ],
+          "pr": [
+            0.5528,
+            0.4305,
+            0.0167
+          ]
+        },
+        {
+          "a": 413,
+          "b": 414,
+          "va": "i",
+          "vb": "",
+          "pre": "_ \\lambda \\mu \\Cb \\lambda \\mu",
+          "post": "\\frac d x _ \\lambda d",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5888,
+          "p_b": 0.4053,
+          "p_u": 0.0059,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.5599,
+            0.4361,
+            0.004
+          ],
+          "pr": [
+            0.3746,
+            0.6176,
+            0.0078
+          ]
+        },
+        {
+          "a": 434,
+          "b": 435,
+          "va": "i",
+          "vb": "1",
+          "pre": ", se ne trae \\eta _",
+          "post": "= - \\sum _ k =",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.6905,
+          "p_b": 0.3023,
+          "p_u": 0.0072,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.5877,
+            0.4039,
+            0.0084
+          ],
+          "pr": [
+            0.2006,
+            0.7934,
+            0.0061
+          ]
+        },
+        {
+          "a": 444,
+          "b": 445,
+          "va": "=",
+          "vb": "-",
+          "pre": "_ k = 1 ^ k",
+          "post": "2 A _ i k \\frac",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.1842,
+          "p_b": 0.8092,
+          "p_u": 0.0066,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.147,
+            0.8457,
+            0.0073
+          ],
+          "pr": [
+            0.7727,
+            0.2214,
+            0.0059
+          ]
+        },
+        {
+          "a": 446,
+          "b": 447,
+          "va": "A",
+          "vb": "\\Lambda",
+          "pre": "= 1 ^ k = 2",
+          "post": "_ i k \\frac \\partial \\log",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8482,
+          "p_b": 0.1474,
+          "p_u": 0.0045,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.8482,
+            0.1474,
+            0.0045
+          ],
+          "pr": [
+            0.1474,
+            0.8482,
+            0.0045
+          ]
+        },
+        {
+          "a": 448,
+          "b": 449,
+          "va": "i",
+          "vb": "1",
+          "pre": "^ k = 2 A _",
+          "post": "k \\frac \\partial \\log n \\partial",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5571,
+          "p_b": 0.4375,
+          "p_u": 0.0054,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.466,
+            0.5281,
+            0.0059
+          ],
+          "pr": [
+            0.3469,
+            0.6481,
+            0.0049
+          ]
+        },
+        {
+          "a": 467,
+          "b": 468,
+          "va": "3",
+          "vb": "2",
+          "pre": "1 , 2 ) \\eta _",
+          "post": "= 0 , . Ma ,",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.2975,
+          "p_b": 0.2929,
+          "p_u": 0.4095,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.2006,
+            0.3748,
+            0.4247
+          ],
+          "pr": [
+            0.2111,
+            0.3944,
+            0.3944
+          ]
+        },
+        {
+          "a": 471,
+          "b": 589,
+          "va": ". Ma , nel caso nostro dei sistemi tripli ortogonali , la funzione n deve soddisfare per la terza delle formole ( A ) di Lamé , all ' equazione di Laplace \\frac \\partial ^ 2 n \\partial u _ 1 \\partial u _ 2 = \\frac 1 H _ 1 \\frac \\partial H _ 1 \\partial u _ 2 \\frac \\partial n \\partial u _ 1 + \\frac 1 H _ 2 \\frac \\partial H _ 2 \\partial u _ 1 \\frac \\partial n \\partial u _ 2 . TAG 17 Abbiamo già incontrato pi ù volte questa equazione in varie ricerche in particolare nella teoria dei sistemi ciclici ( Cf . particolarmente § . 273 )",
+          "vb": "",
+          "pre": "\\eta _ 3 = 0 ,",
+          "post": "",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.618,
+          "p_b": 0.3562,
+          "p_u": 0.0258,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6911,
+            0.2881,
+            0.0209
+          ],
+          "pr": [
+            0.4244,
+            0.5449,
+            0.0307
+          ]
+        }
+      ],
+      "B2_p548": [],
+      "B2_p573": [
+        {
+          "a": 124,
+          "b": 130,
+          "va": "Sur une classe de surfaces reglées",
+          "vb": "colla quale",
+          "pre": "dovuta a Bioche , \\Fn 1",
+          "post": ", ( Comptes rendus , t",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0708,
+          "p_b": 0.9169,
+          "p_u": 0.0123,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0667,
+            0.9202,
+            0.0131
+          ],
+          "pr": [
+            0.9135,
+            0.075,
+            0.0115
+          ]
+        },
+        {
+          "a": 131,
+          "b": 134,
+          "va": "( Comptes rendus",
+          "vb": "data una curva C di Bertrand",
+          "pre": "une classe de surfaces reglées ,",
+          "post": ", t . 106 pag .",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0866,
+          "p_b": 0.8804,
+          "p_u": 0.033,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0465,
+            0.9341,
+            0.0194
+          ],
+          "pr": [
+            0.8266,
+            0.1268,
+            0.0466
+          ]
+        },
+        {
+          "a": 135,
+          "b": 147,
+          "va": "t . 106 pag . 829 ; ( 1888 ) ) .",
+          "vb": "si genera quella deformata rigata dell ' iperboloide che ha la curva C per linea",
+          "pre": "reglées , ( Comptes rendus ,",
+          "post": "colla quale , data una curva",
+          "n_dis": 2,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.0798,
+          "p_b": 0.9122,
+          "p_u": 0.0079,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.0753,
+            0.9177,
+            0.007
+          ],
+          "pr": [
+            0.9068,
+            0.0843,
+            0.0089
+          ]
+        }
+      ],
+      "B2_p004": [
+        {
+          "a": 11,
+          "b": 12,
+          "va": "suscettibile",
+          "vb": "suscetibile",
+          "pre": "delle congiungenti i punti corrispondenti è",
+          "post": "di una deformazione infinitesima , nella",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.3781,
+          "p_b": 0.6188,
+          "p_u": 0.003,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.4364,
+            0.5603,
+            0.0033
+          ],
+          "pr": [
+            0.6773,
+            0.3199,
+            0.0028
+          ]
+        }
+      ],
+      "B2_p044": [
+        {
+          "a": 179,
+          "b": 180,
+          "va": "sistema",
+          "vb": "sistemo",
+          "pre": "2 della \\sum , riferita al",
+          "post": "coniugato ( u , v )",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": true,
+          "p_a": 0.3638,
+          "p_b": 0.6338,
+          "p_u": 0.0024,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.1064,
+            0.8908,
+            0.0028
+          ],
+          "pr": [
+            0.3768,
+            0.6212,
+            0.002
+          ]
+        },
+        {
+          "a": 380,
+          "b": 380,
+          "va": "",
+          "vb": "_ 1",
+          "pre": "v , \\frac \\partial \\overline y",
+          "post": "\\partial v = Q \\frac \\partial",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4954,
+          "p_b": 0.4955,
+          "p_u": 0.0091,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4648,
+            0.5267,
+            0.0085
+          ],
+          "pr": [
+            0.4643,
+            0.5261,
+            0.0096
+          ]
+        }
+      ],
+      "B2_p094": [
+        {
+          "a": 56,
+          "b": 57,
+          "va": "\\overline",
+          "vb": "",
+          "pre": "_ 0 incontra \\sum ; ponendo",
+          "post": "M _ 0 M = T",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.3761,
+          "p_b": 0.6201,
+          "p_u": 0.0038,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3761,
+            0.6202,
+            0.0037
+          ],
+          "pr": [
+            0.62,
+            0.3761,
+            0.0039
+          ]
+        },
+        {
+          "a": 503,
+          "b": 504,
+          "va": "_",
+          "vb": "^",
+          "pre": "D ' ' - D '",
+          "post": "2 E ' G ' -",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.4935,
+          "p_b": 0.4936,
+          "p_u": 0.0129,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4024,
+            0.5855,
+            0.0122
+          ],
+          "pr": [
+            0.4017,
+            0.5845,
+            0.0137
+          ]
+        }
+      ],
+      "B2_p115": [
+        {
+          "a": 288,
+          "b": 289,
+          "va": "+",
+          "vb": "TAG 37 \\pm",
+          "pre": ") d u d v +",
+          "post": "( \\frac \\sqrt G _ 0",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.8128,
+          "p_b": 0.1721,
+          "p_u": 0.0151,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.844,
+            0.1467,
+            0.0094
+          ],
+          "pr": [
+            0.1976,
+            0.7816,
+            0.0208
+          ]
+        },
+        {
+          "a": 321,
+          "b": 323,
+          "va": "TAG 37",
+          "vb": "",
+          "pre": "v ^ 2 = 0 .",
+          "post": "Questa è dunque l ' equazione",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.4101,
+          "p_b": 0.57,
+          "p_u": 0.02,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.5794,
+            0.3982,
+            0.0225
+          ],
+          "pr": [
+            0.7417,
+            0.2408,
+            0.0174
+          ]
+        },
+        {
+          "a": 362,
+          "b": 362,
+          "va": "",
+          "vb": "-",
+          "pre": ", semplicemente cangiando \\sigma in -",
+          "post": "\\sigma . Scrivendo che queste due",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5718,
+          "p_b": 0.4244,
+          "p_u": 0.0038,
+          "agree_a": false,
+          "agree_b": false,
+          "pf": [
+            0.4669,
+            0.5291,
+            0.004
+          ],
+          "pr": [
+            0.3197,
+            0.6768,
+            0.0036
+          ]
+        },
+        {
+          "a": 379,
+          "b": 380,
+          "va": "-",
+          "vb": "",
+          "pre": "ha D ' _ 0 =",
+          "post": "\\rho \\cot \\sigma \\frac \\partial \\sqrt",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": true,
+          "p_a": 0.1802,
+          "p_b": 0.8075,
+          "p_u": 0.0123,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.1794,
+            0.8039,
+            0.0167
+          ],
+          "pr": [
+            0.8111,
+            0.181,
+            0.008
+          ]
+        },
+        {
+          "a": 402,
+          "b": 402,
+          "va": "",
+          "vb": ".",
+          "pre": "0 \\frac \\partial \\sigma \\partial v",
+          "post": "\\frac \\sqrt G _ 0 \\sqrt",
+          "n_dis": 1,
+          "top_agree": 1,
+          "is_gold_err": false,
+          "p_a": 0.5918,
+          "p_b": 0.3822,
+          "p_u": 0.026,
+          "agree_a": true,
+          "agree_b": false,
+          "pf": [
+            0.6059,
+            0.3675,
+            0.0266
+          ],
+          "pr": [
+            0.397,
+            0.5776,
+            0.0254
+          ]
+        }
+      ],
+      "M2_p052": [],
+      "M3_p313": [
+        {
+          "a": 53,
+          "b": 54,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": "x + B b y +",
+          "post": "c z ) , \\frac 1",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.2836,
+          "p_b": 0.7094,
+          "p_u": 0.007,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.3458,
+            0.6461,
+            0.0081
+          ],
+          "pr": [
+            0.7727,
+            0.2214,
+            0.0059
+          ]
+        },
+        {
+          "a": 126,
+          "b": 127,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": "x + B b y +",
+          "post": "c z ) ) . Setzen",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.3058,
+          "p_b": 0.681,
+          "p_u": 0.0131,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.4314,
+            0.5539,
+            0.0148
+          ],
+          "pr": [
+            0.8081,
+            0.1803,
+            0.0115
+          ]
+        },
+        {
+          "a": 251,
+          "b": 252,
+          "va": "\\Gamma",
+          "vb": "I '",
+          "pre": "( \\frac c \\gamma + t",
+          "post": ") C - D TAG 21",
+          "n_dis": 2,
+          "top_agree": 2,
+          "is_gold_err": false,
+          "p_a": 0.1202,
+          "p_b": 0.8685,
+          "p_u": 0.0114,
+          "agree_a": false,
+          "agree_b": true,
+          "pf": [
+            0.1455,
+            0.8372,
+            0.0174
+          ],
+          "pr": [
+            0.8998,
+            0.0948,
+            0.0054
+          ]
+        }
+      ]
+    }
+  }
+}

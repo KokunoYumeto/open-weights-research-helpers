@@ -37,7 +37,9 @@ ANTI_TDM_RE = re.compile(
 )
 OPENRAIL_PATH_RE = re.compile(r"(?:chandra[-_]?ocr|chandra_i[123]|expI2_chandra|expI3b_chandra|expC2_chandra)", re.I)
 HECKE_PATH_RE = re.compile(r"(?:val_hecke|de_HE_p|hecke_1923)", re.I)
-PRIVATE_NAME_RE = re.compile(r"(?:private|secret|token|credential|password|untitled\s*2109|personal|telegram|correspondence)", re.I)
+PRIVATE_NAME_RE = re.compile(r"(?:private|secret|token|credential|password|untitled\s*2109|personal_papers|correspondence_private)", re.I)
+RAW_TRACE_PATH_RE = re.compile(r"(?:transcript(?:_full)?\.jsonl|rollout[-_].*\.jsonl|\.system_generated)", re.I)
+RAW_TRACE_CONTENT_RE = re.compile(r"(?:\"(?:thinkingSignature|encrypted_content|thoughtSignature)\"|raw_reasoning_blob)", re.I)
 
 
 def load_circulation_leaves(tsv_path: Path | None) -> tuple[set[str], list[re.Pattern]]:
@@ -148,6 +150,8 @@ def gate_chunk(
 
     if PRIVATE_NAME_RE.search(low_src):
         return "rights_source:privacy_circulation_held_excluded", "visibility:quarantined_do_not_train", ["private_filename"], ""
+    if RAW_TRACE_PATH_RE.search(low_src) or RAW_TRACE_CONTENT_RE.search(text):
+        return "rights_source:privacy_circulation_held_excluded", "visibility:quarantined_do_not_train", ["raw_encrypted_trace_excluded"], ""
     if ANTI_TDM_RE.search(low_src) or ANTI_TDM_RE.search(text):
         return "rights_source:cc_by_nc_nd_antitdm_excluded", "visibility:quarantined_do_not_train", ["anti_tdm_or_nc_nd"], ""
     if OPENRAIL_PATH_RE.search(low_src):

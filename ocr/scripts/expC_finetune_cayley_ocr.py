@@ -32,6 +32,7 @@ MODEL_PATHS = {
     "dots": r"F:\user\Documents\ag_reader\gemini\hf_models\dots-studio__dots.mocr",
     "chandra": r"C:\Users\Floris\Documents\local_math_ocr_lab_20261225\hf_models\datalab-to__chandra-ocr-2",
     "unimumer": r"F:\user\Documents\ag_reader\gemini\hf_models\phxember__Uni-MuMER-Qwen3.5-4B",
+    "lighton3": r"C:\Users\Floris\Documents\local_math_ocr_lab_20261225\hf_models\lightonai__LightOnOCR-3-4B",
 }
 
 CAYLEY_PROMPT = (
@@ -166,7 +167,7 @@ def load_base_model(kind: str, load_4bit: bool):
             blk.attn.forward = types.MethodType(_fast_sdpa_fwd, blk.attn)
         return model, processor, mpath
 
-    if kind in ("chandra", "unimumer"):
+    if kind in ("chandra", "unimumer", "lighton3"):
         from transformers import AutoModelForImageTextToText
 
         processor = AutoProcessor.from_pretrained(mpath)
@@ -184,7 +185,7 @@ def get_lora_target_regex(kind: str, tune_vit_top: bool = True) -> str:
         if tune_vit_top:
             return r".*(?:model\.layers\.\d+\.(?:self_attn\.(?:q|k|v|o)_proj|mlp\.(?:gate|up|down)_proj)|vision_tower\.merger\.mlp\.[02]|vision_tower\.blocks\.(?:3[4-9]|4[01])\.(?:attn\.(?:qkv|proj)|mlp\.fc[123]))$"
         return r".*(?:model\.layers\.\d+\.(?:self_attn\.(?:q|k|v|o)_proj|mlp\.(?:gate|up|down)_proj)|vision_tower\.merger\.mlp\.[02])$"
-    if kind in ("chandra", "unimumer"):
+    if kind in ("chandra", "unimumer", "lighton3"):
         if tune_vit_top:
             return r".*(?:language_model\.layers\.\d+\.(?:self_attn\.(?:q|k|v|o)_proj|linear_attn\.(?:in_proj_qkv|in_proj_z|in_proj_a|in_proj_b|out_proj)|mlp\.(?:gate|up|down)_proj)|visual\.merger\.linear_fc[12]|visual\.blocks\.(?:1[6-9]|2[0-3])\.(?:attn\.(?:qkv|proj)|mlp\.linear_fc[12]))$"
         return r".*(?:language_model\.layers\.\d+\.(?:self_attn\.(?:q|k|v|o)_proj|linear_attn\.(?:in_proj_qkv|in_proj_z|in_proj_a|in_proj_b|out_proj)|mlp\.(?:gate|up|down)_proj)|visual\.merger\.linear_fc[12])$"
