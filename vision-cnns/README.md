@@ -6,6 +6,7 @@ All generalized scripts live in [`specialist_kit/`](specialist_kit/README.md), a
 - **Wave 1 (`v0.2.0-vision-cnns`):** [`v0.2.0-vision-cnns`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.2.0-vision-cnns) (`accent_eu_v1`, `turn_un_iso_v1`, `digits_confusables_v1`, `cauchy_didot_0o_iso_v1`, `math_greek_fraktur_v1`)
 - **Wave 2 (`v0.5.0-vision-cnns-wave2`):** [`v0.5.0-vision-cnns-wave2`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.5.0-vision-cnns-wave2) (`partial_delta_d_v2`, `greek_omega_nu_v2`, `gamma_vs_lookalikes_v2`)
 - **Wave 2b Cauchy Didot Foundry (`v0.5.1-cauchy-didot-vw`):** [`v0.5.1-cauchy-didot-vw`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.5.1-cauchy-didot-vw) (`cauchy_didot_vw_greek_v1`)
+- **Wave 3A Non-European Counting Rods (`v0.7.0-vision-cnns-wave3-suanchou`):** [`v0.7.0-vision-cnns-wave3-suanchou`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.7.0-vision-cnns-wave3-suanchou) (`suanchou_rods_v1` — 20-class Song–Yuan *suanchou* counting-rod woodblock CNN)
 
 ---
 
@@ -68,5 +69,18 @@ Ran [`specialist_kit/audit_transcribed_volume.py`](specialist_kit/audit_transcri
 2. **Foundry adaptation beats cross-foundry wishful thinking:** 1882 Gauthier-Villars oldstyle `0` (`24×25 px`) is `22%` shorter and rounder than Roman `o` (`25×32 px`), unlike Abel/Bianchi/German tall lining `0`. Running Claude's self-supervised 2-round loop directly on the target book's own ink (`4m 48s` CPU, zero gold labels) jumped unseen Cauchy `p0028` oldstyle `0` accuracy from **`0/6` → `6/6`** (with `6/6` prose `o` controls intact).
 3. **Always include an `other_glyph` background class + stroke-weight augmentation:** Without an explicit `other_glyph` sink class, OOF seed mining pulls parentheses/punctuation into rare Greek symbols (`40–85%` junk); without stroke/contrast jitter, `\partial` models overfit bold Italian print and fail `0/4` on thin French Didot print. Adding both brought Cauchy `p0026` `\partial` from `0/4` → `6/6` (`0` FPs) and mined `\delta`/`\omega` contact sheets to `15/15 (100%)` purity.
 
-## 6. Planned Wave 3 Specialists
-- Non-European deterministic-sieve companions on our `32,984+` archived primary scan pages: Arabic/Persian *abjad* sexagesimal table cells (al-Bīrūnī, Ulugh Beg), Chinese counting-rod (*suanchou*) cells (Qin Jiushao), Devanāgarī numerals/conjuncts (Bhāskara II, Kerala School), and later writer-adapted handwriting specialists (Quillen notebooks).
+## 6. Wave 3A Non-European Specialist: Classical Chinese Counting-Rod (*Suanchou*) CNN (`v0.7.0-vision-cnns-wave3-suanchou`, `CC0-1.0`)
+
+First non-European specialist CNN in `open-weights-research-helpers`, trained purely on CPU (`10m 14s`, `0 MiB` VRAM, **zero manual labels**, **zero Tesseract**) by **`Gemini 4 Neon at extra high effort`** (27 Dec 2026) over all **`1,147` 600 DPI `PD_WOODBLOCK` pages** of Qin Jiushao's *Shushu Jiuzhang* (數書九章, 1247 CE, *Siku Quanshu* woodblocks) via [`harvest_suanchou_rods.py`](specialist_kit/harvest_suanchou_rods.py) + [`train_suanchou_rods.py`](specialist_kit/train_suanchou_rods.py):
+
+- **20 Classes (1-ch isolated-box ink + 6 geometry ratios, `~509K` params, `~2.0 MB`/fold):** `zero` (`〇`), vertical *zong* `z1–z9` (`|..|||||`, `⊤..⊤|||`), horizontal *heng* `h1–h9` (`—..≡=`, `⊥..⊥≡`), and `other_hanzi` (`2,500` Classical Chinese characters incl. lookalikes `百`, `三`, `上`, `丁`). Visual audit of `suanchou_harvest_sheet.png` verified **`238/240 (99.2%)` purity** across all 20 classes.
+- **Strictly Volume-Disjoint Evaluation (`Juan 1–6` train `6,063` clean crops → strictly unseen `Juan 7–9` `374` pp., `5,217` crops):**
+  - Round-2 Unseen-Page OOF (`Juan 1–6`): **`99.90%`**.
+  - Unseen `Juan 7–9` overall (`5,217` crops): **`99.71%`** (`other_hanzi` `99.81%` prec / `99.78%` rec).
+  - Unseen `Juan 7–9` **rod digits only (`1,531` crops across all 19 rod classes):** **`99.54%` (`1,524/1,531`) raw**, **`99.87%` (`1,496/1,498`) at `p >= 0.95` (`97.8%` coverage)** — with **`100.0%` precision and recall on 12 of the 19 rod classes** (`z1–z5`, `h1–h2`, `h4–h5`, `h7–h9`).
+- **Live Unseen Full-Board Decoding + Deterministic Positional-Parity Sieve:** Visual inspection of two strictly unseen `Juan 8–9` Horner/CRT boards (`06057498 p77–78`) confirmed **`85 / 85 (100.0%)`** exact per-box digit classification (`3,476,040`, `1,162,435`, `7,200`, `11,623`, etc.). Because alternating `z ↔ h` orientation encodes place value in Song–Yuan rod notation, `check_suanchou_parity` automatically turned red (`PAR!`) on every row where the conservative CC segmenter skipped a digit touching adjacent Hanzi labels (`鄉`, `定力`).
+- **Zero-shot cross-author transfer check (unseen Li Ye 1248 *Ceyuan haijing*, `30` pages, `64` rod digits):** `93.75%` (`60/64`) raw, **`97.92%` (`47/48`) at `p >= 0.95`**.
+- **Honest scope:** The `suanchou_rods_v1` classifier is production-ready on segmented 600dpi Song–Yuan rod boxes (and detects Hanzi vs. rods cleanly); full end-to-end page transcription still needs a relaxed inference segmenter (without the 16px Hanzi training-purity margin) + negative-slash detector (`Zhu Shijie 1303`) + a Classical Chinese prose VLM.
+
+## 7. Planned Further Wave 3 Specialists
+- Non-European deterministic-sieve companions on our `32,984+` archived primary scan pages: Arabic/Persian *abjad* sexagesimal table cells (al-Bīrūnī, Ulugh Beg), Devanāgarī numerals/conjuncts (Bhāskara II, Kamalākara, Kerala School), and later writer-adapted handwriting specialists (Quillen notebooks).

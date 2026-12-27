@@ -1,0 +1,450 @@
+{
+  "class_names": [
+    "zero",
+    "z1",
+    "z2",
+    "z3",
+    "z4",
+    "z5",
+    "z6",
+    "z7",
+    "z8",
+    "z9",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "h7",
+    "h8",
+    "h9",
+    "other_hanzi"
+  ],
+  "params": 509300,
+  "in_channels": 1,
+  "device": "cpu",
+  "elapsed_sec": 610.3,
+  "train_split": "Qin Jiushao Shushu Jiuzhang Juan 1-6 (773 pp., PD_WOODBLOCK)",
+  "test_split": "Qin Jiushao Shushu Jiuzhang Juan 7-9 (374 strictly unseen pp., PD_WOODBLOCK)",
+  "n_train_raw": 6074,
+  "n_dropped_r1": 11,
+  "n_train_r2_clean": 6063,
+  "round1_fold_acc": [
+    0.99851,
+    0.99617,
+    0.99593
+  ],
+  "round1_oof_acc": 0.99687,
+  "round2_fold_acc": [
+    0.99901,
+    0.99904,
+    0.99898
+  ],
+  "round2_oof_acc": 0.99901,
+  "heldout_juan7_9": {
+    "n_samples": 5217,
+    "ensemble_acc": 0.99712,
+    "rod_digits_only_n": 1531,
+    "rod_digits_only_acc": 0.99543,
+    "rod_digits_p95_cov": 0.9784,
+    "rod_digits_p95_acc": 0.99866,
+    "selective": {
+      "p>=0.70": {
+        "coverage": 0.9965,
+        "acc": 0.99808,
+        "n": 5199
+      },
+      "p>=0.85": {
+        "coverage": 0.9858,
+        "acc": 0.99844,
+        "n": 5143
+      },
+      "p>=0.95": {
+        "coverage": 0.7169,
+        "acc": 0.9984,
+        "n": 3740
+      }
+    },
+    "per_class": {
+      "zero": {
+        "n": 381,
+        "precision": 0.9974,
+        "recall": 0.9974
+      },
+      "z1": {
+        "n": 194,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "z2": {
+        "n": 114,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "z3": {
+        "n": 56,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "z4": {
+        "n": 72,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "z5": {
+        "n": 53,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "z6": {
+        "n": 65,
+        "precision": 0.9701,
+        "recall": 1.0
+      },
+      "z7": {
+        "n": 28,
+        "precision": 1.0,
+        "recall": 0.9286
+      },
+      "z8": {
+        "n": 25,
+        "precision": 0.92,
+        "recall": 0.92
+      },
+      "z9": {
+        "n": 13,
+        "precision": 0.9286,
+        "recall": 1.0
+      },
+      "h1": {
+        "n": 285,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "h2": {
+        "n": 64,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "h3": {
+        "n": 47,
+        "precision": 0.9792,
+        "recall": 1.0
+      },
+      "h4": {
+        "n": 41,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "h5": {
+        "n": 25,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "h6": {
+        "n": 47,
+        "precision": 0.9783,
+        "recall": 0.9574
+      },
+      "h7": {
+        "n": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "h8": {
+        "n": 3,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "h9": {
+        "n": 3,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "other_hanzi": {
+        "n": 3686,
+        "precision": 0.9981,
+        "recall": 0.9978
+      }
+    }
+  },
+  "unseen_board_decoding_demo": [
+    {
+      "source_zip": "06057498.cn_06057498.cn_tif.zip",
+      "tif": "06057498.cn_tif/06057498.cn_0079.tif",
+      "page_idx": 78,
+      "n_digits": 43,
+      "n_rows_decoded": 10,
+      "n_parity_ok": 7,
+      "rows": [
+        {
+          "decoded_int": "160",
+          "rod_tokens": [
+            "z1",
+            "h6",
+            "zero"
+          ],
+          "parity_ok": true,
+          "parity_note": "ok",
+          "cnn_geom_agree": "3/3",
+          "min_conf": 0.9605
+        },
+        {
+          "decoded_int": "3625",
+          "rod_tokens": [
+            "z3",
+            "h6",
+            "z2",
+            "z5"
+          ],
+          "parity_ok": false,
+          "parity_note": "parity_mismatch_at_pos_3(z!=exp_h)",
+          "cnn_geom_agree": "4/4",
+          "min_conf": 0.9768
+        },
+        {
+          "decoded_int": "0",
+          "rod_tokens": [
+            "zero"
+          ],
+          "parity_ok": true,
+          "parity_note": "single_or_zero",
+          "cnn_geom_agree": "1/1",
+          "min_conf": 0.9713
+        },
+        {
+          "decoded_int": "74",
+          "rod_tokens": [
+            "z7",
+            "h4"
+          ],
+          "parity_ok": true,
+          "parity_note": "ok",
+          "cnn_geom_agree": "2/2",
+          "min_conf": 0.9912
+        },
+        {
+          "decoded_int": "11623",
+          "rod_tokens": [
+            "z1",
+            "h1",
+            "z6",
+            "h2",
+            "z3"
+          ],
+          "parity_ok": true,
+          "parity_note": "ok",
+          "cnn_geom_agree": "5/5",
+          "min_conf": 0.9689
+        },
+        {
+          "decoded_int": "112",
+          "rod_tokens": [
+            "h1",
+            "z1",
+            "h2"
+          ],
+          "parity_ok": true,
+          "parity_note": "ok",
+          "cnn_geom_agree": "3/3",
+          "min_conf": 0.972
+        },
+        {
+          "decoded_int": "1",
+          "rod_tokens": [
+            "z1"
+          ],
+          "parity_ok": true,
+          "parity_note": "single_or_zero",
+          "cnn_geom_agree": "1/1",
+          "min_conf": 0.9785
+        },
+        {
+          "decoded_int": "10807010459245",
+          "rod_tokens": [
+            "z1",
+            "zero",
+            "z8",
+            "zero",
+            "h7",
+            "zero",
+            "h1",
+            "zero",
+            "h4",
+            "z5",
+            "h9",
+            "z2",
+            "h4",
+            "z5"
+          ],
+          "parity_ok": false,
+          "parity_note": "parity_mismatch_at_pos_4(h!=exp_z)",
+          "cnn_geom_agree": "14/14",
+          "min_conf": 0.9669
+        },
+        {
+          "decoded_int": "111614",
+          "rod_tokens": [
+            "h1",
+            "h1",
+            "z1",
+            "h6",
+            "z1",
+            "z4"
+          ],
+          "parity_ok": false,
+          "parity_note": "parity_mismatch_at_pos_1(h!=exp_z)",
+          "cnn_geom_agree": "6/6",
+          "min_conf": 0.9697
+        },
+        {
+          "decoded_int": "2084",
+          "rod_tokens": [
+            "z2",
+            "zero",
+            "z8",
+            "h4"
+          ],
+          "parity_ok": true,
+          "parity_note": "ok",
+          "cnn_geom_agree": "4/4",
+          "min_conf": 0.9777
+        }
+      ]
+    },
+    {
+      "source_zip": "06057498.cn_06057498.cn_tif.zip",
+      "tif": "06057498.cn_tif/06057498.cn_0078.tif",
+      "page_idx": 77,
+      "n_digits": 42,
+      "n_rows_decoded": 9,
+      "n_parity_ok": 6,
+      "rows": [
+        {
+          "decoded_int": "10842040",
+          "rod_tokens": [
+            "z1",
+            "zero",
+            "z8",
+            "h4",
+            "h2",
+            "zero",
+            "h4",
+            "zero"
+          ],
+          "parity_ok": false,
+          "parity_note": "parity_mismatch_at_pos_4(h!=exp_z)",
+          "cnn_geom_agree": "8/8",
+          "min_conf": 0.9681
+        },
+        {
+          "decoded_int": "7200",
+          "rod_tokens": [
+            "z7",
+            "h2",
+            "zero",
+            "zero"
+          ],
+          "parity_ok": true,
+          "parity_note": "ok",
+          "cnn_geom_agree": "4/4",
+          "min_conf": 0.9753
+        },
+        {
+          "decoded_int": "70",
+          "rod_tokens": [
+            "z7",
+            "zero"
+          ],
+          "parity_ok": true,
+          "parity_note": "single_or_zero",
+          "cnn_geom_agree": "2/2",
+          "min_conf": 0.9803
+        },
+        {
+          "decoded_int": "735",
+          "rod_tokens": [
+            "z7",
+            "h3",
+            "z5"
+          ],
+          "parity_ok": true,
+          "parity_note": "ok",
+          "cnn_geom_agree": "3/3",
+          "min_conf": 0.9927
+        },
+        {
+          "decoded_int": "1314",
+          "rod_tokens": [
+            "h1",
+            "z3",
+            "h1",
+            "z4"
+          ],
+          "parity_ok": true,
+          "parity_note": "ok",
+          "cnn_geom_agree": "4/4",
+          "min_conf": 0.9687
+        },
+        {
+          "decoded_int": "1162435",
+          "rod_tokens": [
+            "z1",
+            "h1",
+            "z6",
+            "h2",
+            "z4",
+            "h3",
+            "z5"
+          ],
+          "parity_ok": true,
+          "parity_note": "ok",
+          "cnn_geom_agree": "7/7",
+          "min_conf": 0.9677
+        },
+        {
+          "decoded_int": "3476040",
+          "rod_tokens": [
+            "z3",
+            "h4",
+            "z7",
+            "h6",
+            "zero",
+            "h4",
+            "zero"
+          ],
+          "parity_ok": true,
+          "parity_note": "ok",
+          "cnn_geom_agree": "7/7",
+          "min_conf": 0.9772
+        },
+        {
+          "decoded_int": "568",
+          "rod_tokens": [
+            "z5",
+            "z6",
+            "h8"
+          ],
+          "parity_ok": false,
+          "parity_note": "parity_mismatch_at_pos_1(z!=exp_h)",
+          "cnn_geom_agree": "3/3",
+          "min_conf": 0.9931
+        },
+        {
+          "decoded_int": "2152",
+          "rod_tokens": [
+            "z2",
+            "h1",
+            "h5",
+            "z2"
+          ],
+          "parity_ok": false,
+          "parity_note": "parity_mismatch_at_pos_2(h!=exp_z)",
+          "cnn_geom_agree": "4/4",
+          "min_conf": 0.9683
+        }
+      ]
+    }
+  ]
+}
