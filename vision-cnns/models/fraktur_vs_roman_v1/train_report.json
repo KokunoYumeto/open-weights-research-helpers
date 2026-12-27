@@ -1,0 +1,71 @@
+{
+  "class_names": [
+    "fraktur_cap",
+    "not_fraktur"
+  ],
+  "params": 506402,
+  "device": "cpu",
+  "stroke_contrast_aug": true,
+  "elapsed_sec": 463.5,
+  "n_train_raw": 7228,
+  "n_train_pages": 590,
+  "n_dropped_r1": 51,
+  "n_train_r2_clean": 7177,
+  "round1_fold_acc": [
+    0.98555,
+    0.9709,
+    0.98665
+  ],
+  "round1_oof_acc": 0.98091,
+  "round2_fold_acc": [
+    0.98985,
+    0.98936,
+    0.98743
+  ],
+  "round2_oof_acc": 0.98885,
+  "round2_per_class": {
+    "fraktur_cap": {
+      "n": 2401,
+      "precision": 0.9746,
+      "recall": 0.9925
+    },
+    "not_fraktur": {
+      "n": 4776,
+      "precision": 0.9962,
+      "recall": 0.987
+    }
+  },
+  "heldout_test": {
+    "n_samples": 1105,
+    "ensemble_acc": 0.98914,
+    "selective": {
+      "p>=0.70": {
+        "coverage": 0.9891,
+        "acc": 0.99177,
+        "n": 1093
+      },
+      "p>=0.85": {
+        "coverage": 0.9747,
+        "acc": 0.9935,
+        "n": 1077
+      },
+      "p>=0.95": {
+        "coverage": 0.9095,
+        "acc": 0.99701,
+        "n": 1005
+      }
+    },
+    "per_class": {
+      "fraktur_cap": {
+        "n": 40,
+        "precision": 0.8043,
+        "recall": 0.925
+      },
+      "not_fraktur": {
+        "n": 1065,
+        "precision": 0.9972,
+        "recall": 0.9915
+      }
+    }
+  }
+}

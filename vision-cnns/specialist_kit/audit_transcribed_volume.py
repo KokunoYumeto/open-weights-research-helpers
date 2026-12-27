@@ -7,9 +7,12 @@ real OCR/transcription errors at $0 API cost:
   2. `turn_un_iso_v1`         : catches `u` <-> `n` misreads and original turned metal type (p >= 0.96).
   3. `cauchy_didot_0o_iso_v1` : verifies every isolated math `o` candidate (e.g. `= o`, `o/o`, `, o,`)
                                 against Gauthier-Villars oldstyle `0` vs Roman `o`.
-  4. `partial_delta_d_v2`     : verifies derivative fraction bars (`--math-deriv`, `\partial`/`\delta`).
+  4. `partial_delta_d_v21`    : verifies derivative fraction bars (`--math-deriv`, `\partial`/`\delta`/`d`).
   5. `cauchy_didot_vw_greek_v1`: catches 1882 Gauthier-Villars Didot italic `v -> \nu` and `w -> \omega`
                                 misreads (`--didot-vw`, 1-ch isolated ink).
+  6. `fraktur_vs_roman_v1`    : catches missed Fraktur (`\mathfrak`) and script/residue (`\mathcal{E}`)
+                                symbols on pages where `.tex` has zero `\mathfrak`/`\mathcal`/`\mathscr`
+                                (`--fraktur`, peak-normalized 1-ch isolated ink, skips giant title banners).
 
 Outputs:
   - `specialist_cnn_audit.json`      : full structured audit ledger
@@ -129,10 +132,11 @@ def _count_tex_deriv_fracs(tex: str) -> tuple[dict[str, int], list[str]]:
     return counts, examples
 
 
-def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, bool, bool]) -> dict[str, Any]:
-    """CPU worker: extracts prose accent, prose u/n, isolated-math-o, derivative-fraction, and Didot v/w candidates."""
+def _extract_page_candidates(args: tuple) -> dict[str, Any]:
+    """CPU worker: extracts prose accent, prose u/n, isolated-math-o, derivative-fraction, Didot v/w, and Fraktur candidates."""
     T.set_below_normal_priority()
-    page_num, source_s, tex_s, jp2_name, check_didot_0o, check_math_deriv, check_didot_vw, skip_prose = args
+    page_num, source_s, tex_s, jp2_name, check_didot_0o, check_math_deriv, check_didot_vw, skip_prose = args[:8]
+    check_fraktur = bool(args[8]) if len(args) > 8 else False
     tex_p = Path(tex_s)
     tex = tex_p.read_text(encoding="utf-8", errors="ignore")
     if len(tex.strip()) < 40:
@@ -140,6 +144,7 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, 
 
     tex_deriv_counts, tex_deriv_examples = _count_tex_deriv_fracs(tex) if check_math_deriv else ({"partial": 0, "delta": 0, "math_d": 0}, [])
     has_any_frac = bool(re.search(r"\\(?:d|t)?frac\s*\{", tex)) if check_math_deriv else False
+    run_fraktur_page = bool(check_fraktur and not re.search(r"\\(?:mathfrak|mathcal|mathscr)\{[A-Za-z]\}", tex))
 
     vw_meta = None
     if check_didot_vw:
@@ -152,7 +157,7 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, 
         if cn > 0 or co > 0:
             vw_meta = {"tex_nu": cn, "tex_omega": co, "tex_v": mv, "tex_w": mw}
 
-    if skip_prose and (not check_didot_0o) and (not has_any_frac) and (vw_meta is None):
+    if skip_prose and (not check_didot_0o) and (not has_any_frac) and (vw_meta is None) and (not run_fraktur_page):
         return {"page": page_num, "skipped": True}
 
     source = Path(source_s)
@@ -321,6 +326,35 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, 
         if v_xs:
             vw_ccs = {"page": page_num, "meta": vw_meta, "X": np.stack(v_xs), "G": np.stack(v_gs), "boxes": v_bxs}
 
+    # 5. Wave 2c Fraktur / script capital detection on pages with zero \mathfrak/\mathcal/\mathscr in .tex
+    frak_ccs = None
+    if run_fraktur_page:
+        num_f, lab_f, st_f, _ = cv2.connectedComponentsWithStats(bw, connectivity=8)
+        line_ys = [(ln["y0"], ln["y1"]) for ln in tsv_lines]
+        # Skip giant chapter/section title banners (>= 4 large capitals in one horizontal row)
+        huge = [(int(st_f[i, 1]), int(st_f[i, 3])) for i in range(1, num_f) if st_f[i, 3] >= 1.50 * med_h and st_f[i, 2] >= 0.8 * med_h and st_f[i, 4] >= 200]
+        banner_ys = [y_a + 0.5 * h_a for y_a, h_a in huge if sum(1 for y_b, h_b in huge if abs((y_b + 0.5 * h_b) - (y_a + 0.5 * h_a)) <= 0.6 * med_h) >= 4]
+        f_xs, f_gs, f_bxs = [], [], []
+        for i in range(1, num_f):
+            x, y, w1, h1, ar = [int(v) for v in st_f[i]]
+            if y < int(0.08 * H) or (y + h1) > int(0.93 * H):
+                continue
+            if ar < 40 or not (0.78 * med_h <= h1 <= 2.3 * med_h) or not (0.35 * med_h <= w1 <= 2.3 * med_h):
+                continue
+            yc = y + 0.5 * h1
+            if h1 >= 1.50 * med_h and any(abs(yc - by) <= 0.6 * med_h for by in banner_ys):
+                continue
+            ly0, ly1 = y, y + h1
+            for a, b in line_ys:
+                if a - med_h <= yc <= b + med_h:
+                    ly0, ly1 = a, b
+                    break
+            mask = (lab_f[y : y + h1, x : x + w1] == i).astype(np.uint8) * 255
+            p2, g6 = E.make_2ch_patch(gray, {"x": x, "y": y, "w": w1, "h": h1, "mask": mask}, med_h, ly0, ly1)
+            f_xs.append(p2); f_gs.append(g6); f_bxs.append([x, y, w1, h1])
+        if f_xs:
+            frak_ccs = {"page": page_num, "X": np.stack(f_xs), "G": np.stack(f_gs), "boxes": f_bxs}
+
     return {
         "page": page_num,
         "skipped": False,
@@ -332,6 +366,7 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, 
         "tex_deriv_counts": tex_deriv_counts,
         "tex_deriv_examples": tex_deriv_examples,
         "vw_ccs": vw_ccs,
+        "frak_ccs": frak_ccs,
     }
 
 
@@ -362,11 +397,13 @@ def main() -> None:
     ap.add_argument("--didot-0o", action="store_true", help="Enable Gauthier-Villars oldstyle 0 vs o specialist")
     ap.add_argument("--math-deriv", action="store_true", help="Enable Wave 2 partial_delta_d_v2 derivative-fraction auditor")
     ap.add_argument("--didot-vw", action="store_true", help="Enable foundry-adapted Cauchy Didot v->nu / w->omega auditor")
+    ap.add_argument("--fraktur", action="store_true", help="Enable Wave 2c fraktur_vs_roman_v1 missed Fraktur/script auditor")
     ap.add_argument("--skip-prose", action="store_true", help="Skip prose accent/u-n passes (fast standalone math sweep)")
     ap.add_argument("--accent-thresh", type=float, default=0.96, help="Min CNN confidence to flag accent disagreement")
     ap.add_argument("--un-thresh", type=float, default=0.96, help="Min CNN confidence to flag u/n disagreement")
     ap.add_argument("--zero-thresh", type=float, default=0.65, help="Min oldstyle_0 prob to flag math o -> 0")
     ap.add_argument("--deriv-thresh", type=float, default=0.92, help="Min CNN prob on BOTH num & den for derivative-fraction flags")
+    ap.add_argument("--fraktur-thresh", type=float, default=0.96, help="Min Fraktur prob to flag missed \\mathfrak/\\mathcal pages")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--threads", type=int, default=8)
     args = ap.parse_args()
@@ -390,14 +427,14 @@ def main() -> None:
         pg = int(m.group(1))
         if jp2_list is not None:
             if 1 <= pg <= len(jp2_list):
-                jobs.append((pg, str(args.source), str(tf), jp2_list[pg - 1], args.didot_0o, args.math_deriv, args.didot_vw, args.skip_prose))
+                jobs.append((pg, str(args.source), str(tf), jp2_list[pg - 1], args.didot_0o, args.math_deriv, args.didot_vw, args.skip_prose, args.fraktur))
         else:
             img_p = args.source / f"{tf.stem}.png"
             if img_p.exists():
-                jobs.append((pg, str(img_p), str(tf), None, args.didot_0o, args.math_deriv, args.didot_vw, args.skip_prose))
+                jobs.append((pg, str(img_p), str(tf), None, args.didot_0o, args.math_deriv, args.didot_vw, args.skip_prose, args.fraktur))
 
     print(f"Auditing {len(jobs)} transcribed pages on {args.workers} CPU workers (0 MiB VRAM)...", flush=True)
-    acc_all, un_all, mo_all, deriv_all, vw_pages = [], [], [], [], []
+    acc_all, un_all, mo_all, deriv_all, vw_pages, frak_pages = [], [], [], [], [], []
     pages_with_math_o = {}
     tex_deriv_by_page: dict[int, dict[str, int]] = {}
     tex_deriv_ex_by_page: dict[int, list[str]] = {}
@@ -412,15 +449,17 @@ def main() -> None:
                 deriv_all.extend(res["deriv_bars"])
                 if res.get("vw_ccs") is not None:
                     vw_pages.append(res["vw_ccs"])
+                if res.get("frak_ccs") is not None:
+                    frak_pages.append(res["frak_ccs"])
                 tex_deriv_by_page[res["page"]] = res["tex_deriv_counts"]
                 tex_deriv_ex_by_page[res["page"]] = res["tex_deriv_examples"]
                 if res["math_o_contexts"]:
                     pages_with_math_o[res["page"]] = res["math_o_contexts"]
             if i % 100 == 0 or i == len(jobs):
-                print(f"  extracted {i}/{len(jobs)} pp ({time.time()-t0:.1f}s) | acc={len(acc_all)} un={len(un_all)} math_o={len(mo_all)} deriv_bars={len(deriv_all)} vw_pgs={len(vw_pages)}", flush=True)
+                print(f"  extracted {i}/{len(jobs)} pp ({time.time()-t0:.1f}s) | acc={len(acc_all)} un={len(un_all)} math_o={len(mo_all)} deriv_bars={len(deriv_all)} vw_pgs={len(vw_pages)} frak_pgs={len(frak_pages)}", flush=True)
 
     flags_vis = []
-    flags_json: dict[str, list[dict]] = {"accent_flags": [], "turn_un_flags": [], "didot_0o_flags": [], "math_deriv_flags": [], "didot_vw_flags": []}
+    flags_json: dict[str, list[dict]] = {"accent_flags": [], "turn_un_flags": [], "didot_0o_flags": [], "math_deriv_flags": [], "didot_vw_flags": [], "fraktur_flags": []}
 
     # Score Pass A: accent_eu_v1
     if acc_all:
@@ -570,6 +609,29 @@ def main() -> None:
                 })
         print(f"[{time.time()-t0:.1f}s] cauchy_didot_vw_greek_v1 audited {len(vw_pages)} nu/omega pages -> {len(flags_json['didot_vw_flags'])} flags", flush=True)
 
+    # Score Pass F: Wave 2c fraktur_vs_roman_v1 (peak-normalized 1-ch isolated ink) on zero-\mathfrak pages
+    if args.fraktur and frak_pages and (MODELS_ROOT / "fraktur_vs_roman_v1" / "round2" / "net_2.pt").exists():
+        m_fr, _ = T.load_ensemble(MODELS_ROOT / "fraktur_vs_roman_v1", device="cpu")
+        for fp in frak_pages:
+            pg, Xp, Gp = fp["page"], fp["X"], fp["G"]
+            x1 = Xp[:, 0:1].astype(np.float32)
+            mx = x1.reshape(len(x1), -1).max(axis=1)
+            scale = np.where(mx > 0, 255.0 / np.maximum(mx, 1.0), 1.0)[:, None, None, None]
+            x1n = np.clip(x1 * scale, 0.0, 255.0).astype(np.uint8)
+            pr = T.ensemble_predict(m_fr, x1n, Gp, device="cpu")
+            hi = np.flatnonzero((pr.argmax(1) == 0) & (pr[:, 0] >= args.fraktur_thresh))
+            if len(hi):
+                hi = hi[np.argsort(-pr[hi, 0])]
+                top = hi[0]
+                rec = {"page": pg, "n_hits": int(len(hi)), "p_top": round(float(pr[top, 0]), 4), "box": fp["boxes"][top]}
+                flags_json["fraktur_flags"].append(rec)
+                flags_vis.append({
+                    "page": pg, "kind": "fraktur", "patch": Xp[top],
+                    "headline": f"tex has 0 \\mathfrak/\\mathcal -> CNN {len(hi)}x Fraktur/script (p={pr[top,0]:.4f})",
+                    "detail": f"box={fp['boxes'][top]}",
+                })
+        print(f"[{time.time()-t0:.1f}s] fraktur_vs_roman_v1 audited {len(frak_pages)} zero-Fraktur pages -> {len(flags_json['fraktur_flags'])} flags (p>={args.fraktur_thresh})", flush=True)
+
     args.out_dir.mkdir(parents=True, exist_ok=True)
     summary = {
         "source": str(args.source.name),
@@ -577,7 +639,7 @@ def main() -> None:
         "pages_total": len(jobs),
         "pages_audited": pages_done,
         "elapsed_sec": round(time.time() - t0, 1),
-        "glyphs_checked": {"accent_eu": len(acc_all), "turn_un": len(un_all), "didot_0o_candidates": len(mo_all), "deriv_bars": len(deriv_all), "vw_pages": len(vw_pages)},
+        "glyphs_checked": {"accent_eu": len(acc_all), "turn_un": len(un_all), "didot_0o_candidates": len(mo_all), "deriv_bars": len(deriv_all), "vw_pages": len(vw_pages), "fraktur_pages": len(frak_pages)},
         "pages_with_isolated_math_o_in_tex": {str(k): v for k, v in sorted(pages_with_math_o.items())},
         "counts": {k: len(v) for k, v in flags_json.items()},
         **flags_json,
