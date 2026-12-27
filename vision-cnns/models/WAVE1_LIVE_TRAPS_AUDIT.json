@@ -1,0 +1,312 @@
+{
+  "turn_un_live": [
+    {
+      "test": "M2_p051_Nnll",
+      "desc": "Steinitz M2_p051 printed 'Nnll' (turned u -> n; split fused nll)",
+      "tess_word": "Null",
+      "true_ink": "n",
+      "turn_un_2ch": {
+        "pred": "u",
+        "p_top": 0.78062,
+        "probs": {
+          "u": 0.78062,
+          "n": 0.21938
+        },
+        "correct": false
+      },
+      "turn_un_iso_1ch": {
+        "pred": "n",
+        "p_top": 0.96381,
+        "probs": {
+          "u": 0.03619,
+          "n": 0.96381
+        },
+        "correct": true
+      }
+    },
+    {
+      "test": "B2_p573_iudichiamo",
+      "desc": "Bianchi B2_p573 printed 'iudichiamo' (turned n -> u)",
+      "tess_word": "indichiamo",
+      "true_ink": "u",
+      "turn_un_2ch": {
+        "pred": "n",
+        "p_top": 0.95317,
+        "probs": {
+          "u": 0.04683,
+          "n": 0.95317
+        },
+        "correct": false
+      },
+      "turn_un_iso_1ch": {
+        "pred": "n",
+        "p_top": 0.81472,
+        "probs": {
+          "u": 0.18528,
+          "n": 0.81472
+        },
+        "correct": false
+      }
+    },
+    {
+      "test": "B2_p094_indichiamo",
+      "desc": "Bianchi B2_p094 control 'indichiamo' (normal n)",
+      "tess_word": "indichiamo",
+      "true_ink": "n",
+      "turn_un_2ch": {
+        "pred": "n",
+        "p_top": 0.99188,
+        "probs": {
+          "u": 0.00812,
+          "n": 0.99188
+        },
+        "correct": true
+      },
+      "turn_un_iso_1ch": {
+        "pred": "n",
+        "p_top": 0.98841,
+        "probs": {
+          "u": 0.01159,
+          "n": 0.98841
+        },
+        "correct": true
+      }
+    }
+  ],
+  "accent_eu_v1_live": [
+    {
+      "page": "B2_p232",
+      "word": "cioè",
+      "tess": "cioé",
+      "true": "e_grave",
+      "pred": "e_grave",
+      "p_top": 0.99921,
+      "probs": {
+        "e_acute": 0.00023,
+        "e_grave": 0.99921,
+        "e_plain": 0.00056
+      },
+      "correct": true
+    },
+    {
+      "page": "B2_p417",
+      "word": "cioè",
+      "tess": "cioé",
+      "true": "e_grave",
+      "pred": "e_grave",
+      "p_top": 0.99961,
+      "probs": {
+        "e_acute": 0.00012,
+        "e_grave": 0.99961,
+        "e_plain": 0.00027
+      },
+      "correct": true
+    }
+  ],
+  "cauchy_didot_0o_live": [
+    {
+      "kind": "prose_o_control",
+      "line": 1,
+      "word": "transporté",
+      "box": [
+        25,
+        32
+      ],
+      "true": "letter_o",
+      "pred": "letter_o",
+      "p_top": 0.9868,
+      "probs": {
+        "oldstyle_0": 0.0132,
+        "letter_o": 0.9868
+      },
+      "correct": true
+    },
+    {
+      "kind": "prose_o_control",
+      "line": 1,
+      "word": "point",
+      "box": [
+        25,
+        32
+      ],
+      "true": "letter_o",
+      "pred": "letter_o",
+      "p_top": 0.97729,
+      "probs": {
+        "oldstyle_0": 0.02271,
+        "letter_o": 0.97729
+      },
+      "correct": true
+    },
+    {
+      "kind": "prose_o_control",
+      "line": 1,
+      "word": "dont",
+      "box": [
+        25,
+        33
+      ],
+      "true": "letter_o",
+      "pred": "letter_o",
+      "p_top": 0.96515,
+      "probs": {
+        "oldstyle_0": 0.03485,
+        "letter_o": 0.96515
+      },
+      "correct": true
+    },
+    {
+      "kind": "prose_o_control",
+      "line": 1,
+      "word": "coordonnées",
+      "box": [
+        25,
+        32
+      ],
+      "true": "letter_o",
+      "pred": "letter_o",
+      "p_top": 0.98181,
+      "probs": {
+        "oldstyle_0": 0.01819,
+        "letter_o": 0.98181
+      },
+      "correct": true
+    },
+    {
+      "kind": "prose_o_control",
+      "line": 1,
+      "word": "soient",
+      "box": [
+        25,
+        31
+      ],
+      "true": "letter_o",
+      "pred": "letter_o",
+      "p_top": 0.95576,
+      "probs": {
+        "oldstyle_0": 0.04424,
+        "letter_o": 0.95576
+      },
+      "correct": true
+    },
+    {
+      "kind": "prose_o_control",
+      "line": 1,
+      "word": "trois",
+      "box": [
+        25,
+        32
+      ],
+      "true": "letter_o",
+      "pred": "letter_o",
+      "p_top": 0.98606,
+      "probs": {
+        "oldstyle_0": 0.01394,
+        "letter_o": 0.98606
+      },
+      "correct": true
+    },
+    {
+      "kind": "oldstyle_0_trap",
+      "line": 7,
+      "tess": "0,",
+      "box": [
+        24,
+        24
+      ],
+      "true": "oldstyle_0",
+      "pred": "oldstyle_0",
+      "p_top": 0.67643,
+      "probs": {
+        "oldstyle_0": 0.67643,
+        "letter_o": 0.32357
+      },
+      "correct": true
+    },
+    {
+      "kind": "oldstyle_0_trap",
+      "line": 7,
+      "tess": "0,",
+      "box": [
+        24,
+        25
+      ],
+      "true": "oldstyle_0",
+      "pred": "oldstyle_0",
+      "p_top": 0.72833,
+      "probs": {
+        "oldstyle_0": 0.72833,
+        "letter_o": 0.27167
+      },
+      "correct": true
+    },
+    {
+      "kind": "oldstyle_0_trap",
+      "line": 8,
+      "tess": "0,",
+      "box": [
+        24,
+        25
+      ],
+      "true": "oldstyle_0",
+      "pred": "oldstyle_0",
+      "p_top": 0.83238,
+      "probs": {
+        "oldstyle_0": 0.83238,
+        "letter_o": 0.16762
+      },
+      "correct": true
+    },
+    {
+      "kind": "oldstyle_0_trap",
+      "line": 8,
+      "tess": "O,,",
+      "box": [
+        25,
+        26
+      ],
+      "true": "oldstyle_0",
+      "pred": "oldstyle_0",
+      "p_top": 0.64739,
+      "probs": {
+        "oldstyle_0": 0.64739,
+        "letter_o": 0.35261
+      },
+      "correct": true
+    },
+    {
+      "kind": "oldstyle_0_trap",
+      "line": 9,
+      "tess": "0,",
+      "box": [
+        24,
+        25
+      ],
+      "true": "oldstyle_0",
+      "pred": "oldstyle_0",
+      "p_top": 0.80055,
+      "probs": {
+        "oldstyle_0": 0.80055,
+        "letter_o": 0.19945
+      },
+      "correct": true
+    },
+    {
+      "kind": "oldstyle_0_trap",
+      "line": 9,
+      "tess": "0,",
+      "box": [
+        24,
+        25
+      ],
+      "true": "oldstyle_0",
+      "pred": "oldstyle_0",
+      "p_top": 0.84152,
+      "probs": {
+        "oldstyle_0": 0.84152,
+        "letter_o": 0.15848
+      },
+      "correct": true
+    }
+  ]
+}

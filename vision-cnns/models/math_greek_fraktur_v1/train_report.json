@@ -1,0 +1,114 @@
+{
+  "class_names": [
+    "latin_v",
+    "greek_nu",
+    "latin_w",
+    "greek_omega",
+    "greek_delta",
+    "mathfrak"
+  ],
+  "params": 507334,
+  "device": "cpu",
+  "elapsed_sec": 444.9,
+  "n_train_raw": 8715,
+  "n_train_pages": 1455,
+  "n_dropped_r1": 48,
+  "n_train_r2_clean": 8667,
+  "round1_fold_acc": [
+    0.9891,
+    0.99029,
+    0.98736
+  ],
+  "round1_oof_acc": 0.98898,
+  "round2_fold_acc": [
+    0.99635,
+    0.99748,
+    0.99709
+  ],
+  "round2_oof_acc": 0.997,
+  "round2_per_class": {
+    "latin_v": {
+      "n": 3984,
+      "precision": 0.9987,
+      "recall": 0.9975
+    },
+    "greek_nu": {
+      "n": 31,
+      "precision": 0.8529,
+      "recall": 0.9355
+    },
+    "latin_w": {
+      "n": 3824,
+      "precision": 0.9992,
+      "recall": 0.9987
+    },
+    "greek_omega": {
+      "n": 47,
+      "precision": 0.9184,
+      "recall": 0.9574
+    },
+    "greek_delta": {
+      "n": 62,
+      "precision": 0.9538,
+      "recall": 1.0
+    },
+    "mathfrak": {
+      "n": 719,
+      "precision": 0.9916,
+      "recall": 0.9903
+    }
+  },
+  "heldout_test": {
+    "n_samples": 575,
+    "ensemble_acc": 0.99478,
+    "selective": {
+      "p>=0.70": {
+        "coverage": 0.9913,
+        "acc": 0.99649,
+        "n": 570
+      },
+      "p>=0.85": {
+        "coverage": 0.9757,
+        "acc": 0.99643,
+        "n": 561
+      },
+      "p>=0.95": {
+        "coverage": 0.0817,
+        "acc": 1.0,
+        "n": 47
+      }
+    },
+    "per_class": {
+      "latin_v": {
+        "n": 343,
+        "precision": 0.9942,
+        "recall": 1.0
+      },
+      "greek_nu": {
+        "n": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "latin_w": {
+        "n": 188,
+        "precision": 1.0,
+        "recall": 0.984
+      },
+      "greek_omega": {
+        "n": 4,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "greek_delta": {
+        "n": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "mathfrak": {
+        "n": 40,
+        "precision": 0.9756,
+        "recall": 1.0
+      }
+    }
+  }
+}

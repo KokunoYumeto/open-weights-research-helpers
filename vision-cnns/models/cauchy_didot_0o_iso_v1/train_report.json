@@ -1,0 +1,37 @@
+{
+  "class_names": [
+    "oldstyle_0",
+    "letter_o"
+  ],
+  "params": 506402,
+  "device": "cpu",
+  "elapsed_sec": 288.2,
+  "n_train_raw": 2190,
+  "n_train_pages": 442,
+  "n_dropped_r1": 6,
+  "n_train_r2_clean": 2184,
+  "round1_fold_acc": [
+    0.91701,
+    0.92987,
+    0.9562
+  ],
+  "round1_oof_acc": 0.93379,
+  "round2_fold_acc": [
+    0.96599,
+    0.94003,
+    0.94282
+  ],
+  "round2_oof_acc": 0.94963,
+  "round2_per_class": {
+    "oldstyle_0": {
+      "n": 186,
+      "precision": 0.6429,
+      "recall": 0.9194
+    },
+    "letter_o": {
+      "n": 1998,
+      "precision": 0.9922,
+      "recall": 0.9525
+    }
+  }
+}
