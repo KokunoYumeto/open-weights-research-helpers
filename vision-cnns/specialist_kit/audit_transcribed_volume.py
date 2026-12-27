@@ -494,9 +494,14 @@ def main() -> None:
                 })
         print(f"[{time.time()-t0:.1f}s] cauchy_didot_0o_iso_v1 scored {len(mo_all)} candidates across {len(pages_with_math_o)} math-'o' pages -> {len(flags_json['didot_0o_flags'])} confirmed oldstyle_0 (p>={args.zero_thresh})", flush=True)
 
-    # Score Pass D: Wave 2 partial_delta_d_v2 on self-similar derivative fraction bars
-    if args.math_deriv and deriv_all and (MODELS_ROOT / "partial_delta_d_v2" / "round2" / "net_2.pt").exists():
-        m_pd, c_pd = T.load_ensemble(MODELS_ROOT / "partial_delta_d_v2", device="cpu")
+    # Score Pass D: Wave 2.1 partial_delta_d_v21 (with math_d enabled!) or fallback to v2 on self-similar derivative fraction bars
+    pd_dir = MODELS_ROOT / "partial_delta_d_v21"
+    pd_ops: tuple[str, ...] = ("partial", "delta", "math_d")
+    if not (pd_dir / "round2" / "net_2.pt").exists():
+        pd_dir = MODELS_ROOT / "partial_delta_d_v2"
+        pd_ops = ("partial", "delta")
+    if args.math_deriv and deriv_all and (pd_dir / "round2" / "net_2.pt").exists():
+        m_pd, c_pd = T.load_ensemble(pd_dir, device="cpu")
         Xn = np.stack([x["patch_num"] for x in deriv_all], axis=0)
         Gn = np.stack([x["geo_num"] for x in deriv_all], axis=0)
         Xd = np.stack([x["patch_den"] for x in deriv_all], axis=0)
@@ -517,10 +522,7 @@ def main() -> None:
             cnn_cnt = collections.Counter(h["op"] for h in hits)
             tex_cnt = tex_deriv_by_page.get(pg, {"partial": 0, "delta": 0, "math_d": 0})
             tex_ex = tex_deriv_ex_by_page.get(pg, [])
-            # Note: flag `partial` and `delta` discrepancies directly (0 FPs across 1,434 Cauchy
-            # fraction bars); keep `math_d` off blind fraction-bar alerting until non-derivative
-            # fraction bars (`h/h^2`, `1/(1-x)`) are added to `other_glyph` in Wave 2.1.
-            for op in ("partial", "delta"):
+            for op in pd_ops:
                 if cnn_cnt[op] > tex_cnt.get(op, 0):
                     op_hits = [h for h in hits if h["op"] == op]
                     rec = {
@@ -530,14 +532,13 @@ def main() -> None:
                     }
                     flags_json["math_deriv_flags"].append(rec)
                     h0 = op_hits[0]
-                    # Show numerator isolated in Ch0 slot and denominator context in Ch1 slot for crisp 1:1 inspection
                     pair_vis = np.stack([h0["patch_num"][0], h0["patch_den"][1]], axis=0)
                     flags_vis.append({
                         "page": pg, "kind": "deriv", "patch": pair_vis,
                         "headline": f"CNN {cnn_cnt[op]}x {op} (p={h0['p_num']:.3f}/{h0['p_den']:.3f}) vs tex {tex_cnt}",
                         "detail": (" | ".join(tex_ex[:3]))[:92],
                     })
-        print(f"[{time.time()-t0:.1f}s] partial_delta_d_v2 scored {len(deriv_all)} derivative bars -> {len(flags_json['math_deriv_flags'])} page discrepancies (p>={args.deriv_thresh})", flush=True)
+        print(f"[{time.time()-t0:.1f}s] {pd_dir.name} scored {len(deriv_all)} derivative bars -> {len(flags_json['math_deriv_flags'])} page discrepancies (p>={args.deriv_thresh})", flush=True)
 
     # Score Pass E: Foundry-adapted Cauchy Didot v/w vs \nu/\omega (1-ch isolated ink)
     if args.didot_vw and vw_pages and (MODELS_ROOT / "cauchy_didot_vw_greek_v1" / "round2" / "net_2.pt").exists():
