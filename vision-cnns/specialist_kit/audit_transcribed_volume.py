@@ -616,18 +616,24 @@ def main() -> None:
             pg, Xp, Gp = fp["page"], fp["X"], fp["G"]
             x1 = Xp[:, 0:1].astype(np.float32)
             mx = x1.reshape(len(x1), -1).max(axis=1)
-            scale = np.where(mx > 0, 255.0 / np.maximum(mx, 1.0), 1.0)[:, None, None, None]
-            x1n = np.clip(x1 * scale, 0.0, 255.0).astype(np.uint8)
-            pr = T.ensemble_predict(m_fr, x1n, Gp, device="cpu")
-            hi = np.flatnonzero((pr.argmax(1) == 0) & (pr[:, 0] >= args.fraktur_thresh))
-            if len(hi):
-                hi = hi[np.argsort(-pr[hi, 0])]
-                top = hi[0]
-                rec = {"page": pg, "n_hits": int(len(hi)), "p_top": round(float(pr[top, 0]), 4), "box": fp["boxes"][top]}
+            # Guard against faint gray library watermarks (raw peak <= 132 vs real print ink >= 230)
+            dark = mx >= 145.0
+            if not dark.any():
+                continue
+            scale = (255.0 / np.maximum(mx[dark], 1.0))[:, None, None, None]
+            x1n = np.clip(x1[dark] * scale, 0.0, 255.0).astype(np.uint8)
+            dark_idx = np.flatnonzero(dark)
+            pr = T.ensemble_predict(m_fr, x1n, Gp[dark], device="cpu")
+            hi_local = np.flatnonzero((pr.argmax(1) == 0) & (pr[:, 0] >= args.fraktur_thresh))
+            if len(hi_local):
+                hi_local = hi_local[np.argsort(-pr[hi_local, 0])]
+                top_l = hi_local[0]
+                top = int(dark_idx[top_l])
+                rec = {"page": pg, "n_hits": int(len(hi_local)), "p_top": round(float(pr[top_l, 0]), 4), "box": fp["boxes"][top]}
                 flags_json["fraktur_flags"].append(rec)
                 flags_vis.append({
                     "page": pg, "kind": "fraktur", "patch": Xp[top],
-                    "headline": f"tex has 0 \\mathfrak/\\mathcal -> CNN {len(hi)}x Fraktur/script (p={pr[top,0]:.4f})",
+                    "headline": f"tex has 0 \\mathfrak/\\mathcal -> CNN {len(hi_local)}x Fraktur/script (p={pr[top_l,0]:.4f})",
                     "detail": f"box={fp['boxes'][top]}",
                 })
         print(f"[{time.time()-t0:.1f}s] fraktur_vs_roman_v1 audited {len(frak_pages)} zero-Fraktur pages -> {len(flags_json['fraktur_flags'])} flags (p>={args.fraktur_thresh})", flush=True)
