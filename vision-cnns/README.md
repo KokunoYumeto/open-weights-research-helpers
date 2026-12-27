@@ -8,6 +8,7 @@ All generalized scripts live in [`specialist_kit/`](specialist_kit/README.md), a
 - **Wave 2b Cauchy Didot Foundry (`v0.5.1-cauchy-didot-vw`):** [`v0.5.1-cauchy-didot-vw`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.5.1-cauchy-didot-vw) (`cauchy_didot_vw_greek_v1`)
 - **Wave 3A Non-European Counting Rods (`v0.7.0-vision-cnns-wave3-suanchou`):** [`v0.7.0-vision-cnns-wave3-suanchou`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.7.0-vision-cnns-wave3-suanchou) (`suanchou_rods_v1` — 20-class Song–Yuan *suanchou* counting-rod woodblock CNN)
 - **Wave 3B Non-European Devanāgarī Numerals (`v0.7.1-vision-cnns-wave3-devanagari`):** [`v0.7.1-vision-cnns-wave3-devanagari`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.7.1-vision-cnns-wave3-devanagari) (`devanagari_digits_v1` — 11-class printed Devanāgarī `०–९` numeral CNN)
+- **Wave 3C Non-European Eastern Arabic–Indic Numerals (`v0.7.2-vision-cnns-wave3-arabic-indic`):** [`v0.7.2-vision-cnns-wave3-arabic-indic`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.7.2-vision-cnns-wave3-arabic-indic) (`arabic_indic_digits_v1` — 11-class 4-city allograph-unified printed Eastern Arabic–Indic `٠–٩` numeral CNN)
 
 ---
 
@@ -95,5 +96,30 @@ Second non-European specialist CNN in `open-weights-research-helpers`, trained p
   - **Live Inline Astronomical-Formula Audit on Unseen 5th Publisher (`Bhāskara II 1911 p380`, raw low-res `972×1408` page):** **`15 / 15 (100.0%)` precision at `p >= 0.85`** (`0` false positives across the full Sanskrit/Hindi prose paragraphs; read verse number `॥ ३० ॥` and inline sexagesimal/fractional digits `१२, १३, २८, ६, ३, २`).
 - **Honest scope:** Ready for verifying segmented printed Devanāgarī numerals (`०–९`) and rejecting Sanskrit aksharas/dandas across pre-1930 Benares/Bombay prints; on low-DPI inline prose where small digits blur (`<14 px`), recall is conservative (`~50–76%` at `p >= 0.95`), so use high-DPI (`300+` DPI) scans or pair with a VLM/meter/arithmetic sieve.
 
-## 8. Planned Further Wave 3 Specialists
-- Arabic/Persian *abjad* sexagesimal table cells (al-Bīrūnī, Ulugh Beg) on our `32,984+` archived non-European scan pages, and later writer-adapted handwriting specialists (Quillen notebooks).
+## 8. Wave 3C Non-European Specialist: 4-City Printed Eastern Arabic–Indic Numerals `٠–٩` (`v0.7.2-vision-cnns-wave3-arabic-indic`, `CC0-1.0`)
+
+Third non-European specialist CNN in `open-weights-research-helpers` — completing all three major non-European numeral/rod script tracks (East Asian *suanchou*, Indian Devanāgarī, and Islamicate Eastern Arabic–Indic) — trained purely on CPU (`5m 58s`, `0 MiB` VRAM, **zero manual labels**, **zero Tesseract**) by **`Gemini 4 Neon at extra high effort`** (27 Dec 2026) via [`train_arabic_indic_digits.py`](specialist_kit/train_arabic_indic_digits.py) over 100% US+EU public-domain pre-1930 Islamicate mathematical prints:
+
+- **Key Zero-Shot Cross-City Allograph Finding (Why 4 Cities Were Unified):** A strict 2-city zero-shot ablation (training on Constantinople 1891 + Hyderabad 1928 only, then testing zero-shot on Paris 1851 & Cairo 1908) hit **`100.0%` (`394/394`)** on unseen Constantinople 1891, **`98.06%`** at `p >= 0.95` on unseen Hyderabad 1928, and **`100.0%` precision at `p >= 0.85/0.95`** on unseen Paris 1851 (`54/55 = 98.2%` top-10 on shared-topology digits `٠,١,٣,٥,٦,٧,٨`), **while proving that distinct regional Arabic–Indic allograph variants do not transfer zero-shot**: Paris 1851 (*Imprimerie Nationale*) casts a one-sided-hook `٢` and tall-stemmed `٤`, while Cairo 1908 casts Persian-style `۴`/`۶` and wide horizontal `٣`.
+- **11 Classes (1-ch peak-intensity-normalized isolated ink + 6 intrinsic shape ratios + aspect-ratio/rotation/1-bit-scan augmentation, `~508K` params, `~2.0 MB`/fold):** `a0–a9` (`٠ ١ ٢ ٣ ٤/۴ ٥ ٦/۶ ٧ ٨ ٩`) + `other_arabic` (`1,400` single letters, sub-words, and words).
+- **Strictly Page-Disjoint 4-City Train (`2,039` self-cleaned crops; Round-2 OOF `98.97%`):**
+  1. Constantinople 1891: Naṣīr al-Dīn al-Ṭūsī *Kitāb Shakl al-qiṭā‘* (`pp. 14–117`, Ottoman *naskh* type),
+  2. Hyderabad 1928–30: Kamāl al-Dīn al-Fārisī *Tanqīḥ al-Manāẓir* Vol. 1 (`pp. 6–268`, Osmania Press),
+  3. Paris 1851: Omar Khayyam *L'Algèbre* (Woepcke, *Imprimerie Nationale*, `pp. 2–36`, 1-bit Google Books scan),
+  4. Cairo 1908: al-Qalaṣādī *Kitāb fī ‘ilm al-ḥisāb* (`pp. 2–46`, Cairo/Persian-variant type).
+- **Strictly Unseen Held-Out Evaluation (`1,494` total crops / `328` digits across all 4 cities + a 5th separate unseen volume):**
+
+| Strictly Unseen Held-Out Split | Total Crops (`Digits`) | Raw All-11 Acc | Raw Digit Acc | `p >= 0.85` Digit Acc (`Cov.`) | `p >= 0.95` Digit Acc (`Cov.`) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Combined All 5 Unseen Splits** | `1,494` (`328`) | `96.52%` | **`95.12%`** | **`98.62%`** (`88.4%`) | **`98.51%`** (`81.7%`) |
+| Constantinople `al-Ṭūsī 1891` (`pp. 118–154`) | `394` (`108`) | `98.73%` | **`100.00%`** | **`100.00%`** (`99.1%`) | **`100.00%`** (`99.1%`) |
+| Hyderabad `al-Fārisī Vol. 1 1928` (`pp. 370–436`) | `616` (`132`) | `95.94%` | `91.67%` | **`96.55%`** (`87.9%`) | **`96.19%`** (`79.5%`) |
+| Hyderabad `al-Fārisī Vol. 2 1929` *(separate unseen vol.)* | `138` (`28`) | `94.20%` | `89.29%` | **`100.00%`** (`78.6%`) | **`100.00%`** (`67.9%`) |
+| Paris `Woepcke 1851` (`pp. 37–52`, 1-bit scan) | `162` (`30`) | `96.30%` | `93.33%` | **`100.00%`** (`90.0%`) | **`100.00%`** (`80.0%`) |
+| Cairo `al-Qalaṣādī 1908` (`pp. 47–69`, Persian `۴`/`۶`) | `184` (`30`) | `95.65%` | **`100.00%`** | **`100.00%`** (`60.0%`) | **`100.00%`** (`43.3%`) |
+
+- **Visual Error Audit (`16/328` total raw mismatches):** All `4` mismatches above `p >= 0.85` (on `Farisi V1 p0388, p0418`) were visually confirmed to be non-digit vertical *alif* strokes (`ا`) grabbed from the Arabic running header on 2 off-center pages — meaning **`0` actual digit confusions across all `286/286` high-confidence (`p >= 0.85`) unseen digits across all 4 cities**. All `10` actual low-contrast/broken digit errors stayed at `p <= 0.77`.
+- **Honest Scope & Live Prose Audit:** Ready for verifying **segmented Eastern Arabic–Indic numeral regions** (page headers, numerical/astronomical tables, diagram figure numbers, and VLM digit disagreements) across Ottoman, Indian, European Orientalist, and Cairo/Persian prints. **Do NOT run blind full-page Arabic prose scanning for `a1` (`١`):** live full-page inspection of unseen Cairo `al-Qalaṣādī p. 64` confirmed that standalone Arabic letter *alif* (`ا`) is visually indistinguishable from `١` in isolated 1-channel ink (`98` *alif* hits vs only `2` non-*alif* prose FPs on isolated `ع` across a 21-line page).
+
+## 9. Planned Further Specialist Tracks
+- *Abjad* sexagesimal letter-table cells (al-Bīrūnī, Ulugh Beg) paired with deterministic finite-difference / *rasm* verification, Wave 2.1 `partial_delta_d` `math_d` fraction-bar hard-negative refresh, and later writer-adapted handwriting specialists (Quillen notebooks).

@@ -1,0 +1,428 @@
+{
+  "class_names": [
+    "a0",
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "other_arabic"
+  ],
+  "params": 507851,
+  "in_channels": 1,
+  "device": "cpu",
+  "elapsed_sec": 355.1,
+  "train_books": [
+    "al-Tusi Shakl al-qita (Constantinople 1891, pp. 14-117)",
+    "al-Farisi Tanqih al-Manazir Vol. 1 (Hyderabad 1928-30, pp. 6-268)",
+    "Omar Khayyam Algebra / Woepcke (Paris 1851, pp. 2-36)",
+    "al-Qalasadi Kitab fi ilm al-hisab (Cairo 1908, pp. 2-46)"
+  ],
+  "n_train_raw": 2101,
+  "n_dropped_r1": 62,
+  "n_train_r2_clean": 2039,
+  "round1_oof_acc": 0.95193,
+  "round2_oof_acc": 0.9897,
+  "zero_shot_2city_ablation_note": "Before unifying all 4 regional allograph styles, training on Constantinople 1891 + Hyderabad 1928 only hit 100.0% (394/394) on unseen Constantinople 1891 and 98.06% @ p>=0.95 on unseen Hyderabad 1928; on unseen Paris 1851 it achieved 100.0% precision @ p>=0.85/0.95 and 54/55 (98.2%) top-10 on shared-topology digits (0,1,3,5,6,7,8), while scoring 0% on novel regional allographs (Paris one-sided-hook 2 and tall-stemmed 4; Cairo Persian-style 4/6 and wide 3).",
+  "heldout_combined_all_5_splits": {
+    "n_total": 1494,
+    "all_acc": 0.96519,
+    "digits_only_n": 328,
+    "digits_only_acc": 0.95122,
+    "digits_p85_cov": 0.8841,
+    "digits_p85_acc": 0.98621,
+    "digits_p95_cov": 0.8171,
+    "digits_p95_acc": 0.98507,
+    "per_class": {
+      "a0": {
+        "n": 22,
+        "precision": 0.6429,
+        "recall": 0.8182
+      },
+      "a1": {
+        "n": 70,
+        "precision": 0.8831,
+        "recall": 0.9714
+      },
+      "a2": {
+        "n": 35,
+        "precision": 0.9459,
+        "recall": 1.0
+      },
+      "a3": {
+        "n": 48,
+        "precision": 0.92,
+        "recall": 0.9583
+      },
+      "a4": {
+        "n": 59,
+        "precision": 0.8615,
+        "recall": 0.9492
+      },
+      "a5": {
+        "n": 26,
+        "precision": 0.6944,
+        "recall": 0.9615
+      },
+      "a6": {
+        "n": 15,
+        "precision": 0.875,
+        "recall": 0.9333
+      },
+      "a7": {
+        "n": 13,
+        "precision": 1.0,
+        "recall": 0.9231
+      },
+      "a8": {
+        "n": 22,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a9": {
+        "n": 18,
+        "precision": 0.8421,
+        "recall": 0.8889
+      },
+      "other_arabic": {
+        "n": 1166,
+        "precision": 0.9982,
+        "recall": 0.9691
+      }
+    }
+  },
+  "heldout_tusi_1891_constantinople": {
+    "n_total": 394,
+    "all_acc": 0.98731,
+    "digits_only_n": 108,
+    "digits_only_acc": 1.0,
+    "digits_p85_cov": 0.9907,
+    "digits_p85_acc": 1.0,
+    "digits_p95_cov": 0.9907,
+    "digits_p95_acc": 1.0,
+    "per_class": {
+      "a0": {
+        "n": 4,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a1": {
+        "n": 42,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a2": {
+        "n": 14,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a3": {
+        "n": 14,
+        "precision": 0.9333,
+        "recall": 1.0
+      },
+      "a4": {
+        "n": 13,
+        "precision": 0.7647,
+        "recall": 1.0
+      },
+      "a5": {
+        "n": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a6": {
+        "n": 3,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a7": {
+        "n": 3,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a8": {
+        "n": 4,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a9": {
+        "n": 3,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "other_arabic": {
+        "n": 286,
+        "precision": 1.0,
+        "recall": 0.9825
+      }
+    }
+  },
+  "heldout_farisi_1928_v1_hyderabad": {
+    "n_total": 616,
+    "all_acc": 0.95942,
+    "digits_only_n": 132,
+    "digits_only_acc": 0.91667,
+    "digits_p85_cov": 0.8788,
+    "digits_p85_acc": 0.96552,
+    "digits_p95_cov": 0.7955,
+    "digits_p95_acc": 0.9619,
+    "per_class": {
+      "a0": {
+        "n": 12,
+        "precision": 0.9,
+        "recall": 0.75
+      },
+      "a1": {
+        "n": 15,
+        "precision": 0.6667,
+        "recall": 0.9333
+      },
+      "a2": {
+        "n": 10,
+        "precision": 0.8333,
+        "recall": 1.0
+      },
+      "a3": {
+        "n": 28,
+        "precision": 0.9286,
+        "recall": 0.9286
+      },
+      "a4": {
+        "n": 30,
+        "precision": 1.0,
+        "recall": 0.9
+      },
+      "a5": {
+        "n": 6,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "a6": {
+        "n": 2,
+        "precision": 1.0,
+        "recall": 0.5
+      },
+      "a7": {
+        "n": 7,
+        "precision": 1.0,
+        "recall": 0.8571
+      },
+      "a8": {
+        "n": 12,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a9": {
+        "n": 10,
+        "precision": 0.8333,
+        "recall": 1.0
+      },
+      "other_arabic": {
+        "n": 484,
+        "precision": 0.9958,
+        "recall": 0.9711
+      }
+    }
+  },
+  "heldout_farisi_1929_v2_unseen_volume": {
+    "n_total": 138,
+    "all_acc": 0.94203,
+    "digits_only_n": 28,
+    "digits_only_acc": 0.89286,
+    "digits_p85_cov": 0.7857,
+    "digits_p85_acc": 1.0,
+    "digits_p95_cov": 0.6786,
+    "digits_p95_acc": 1.0,
+    "per_class": {
+      "a0": {
+        "n": 2,
+        "precision": 0.2857,
+        "recall": 1.0
+      },
+      "a1": {
+        "n": 10,
+        "precision": 1.0,
+        "recall": 0.9
+      },
+      "a2": {
+        "n": 7,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a3": {
+        "n": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a4": {
+        "n": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a5": {
+        "n": 2,
+        "precision": 0.5,
+        "recall": 0.5
+      },
+      "a6": {
+        "n": 1,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      "a8": {
+        "n": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a9": {
+        "n": 2,
+        "precision": 0.5,
+        "recall": 0.5
+      },
+      "other_arabic": {
+        "n": 110,
+        "precision": 1.0,
+        "recall": 0.9545
+      }
+    }
+  },
+  "heldout_woepcke_1851_paris": {
+    "n_total": 162,
+    "all_acc": 0.96296,
+    "digits_only_n": 30,
+    "digits_only_acc": 0.93333,
+    "digits_p85_cov": 0.9,
+    "digits_p85_acc": 1.0,
+    "digits_p95_cov": 0.8,
+    "digits_p95_acc": 1.0,
+    "per_class": {
+      "a0": {
+        "n": 2,
+        "precision": 0.25,
+        "recall": 0.5
+      },
+      "a1": {
+        "n": 2,
+        "precision": 0.6667,
+        "recall": 1.0
+      },
+      "a2": {
+        "n": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a3": {
+        "n": 3,
+        "precision": 0.75,
+        "recall": 1.0
+      },
+      "a4": {
+        "n": 11,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a5": {
+        "n": 4,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a6": {
+        "n": 1,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      "a7": {
+        "n": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a8": {
+        "n": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a9": {
+        "n": 2,
+        "precision": 1.0,
+        "recall": 0.5
+      },
+      "other_arabic": {
+        "n": 132,
+        "precision": 1.0,
+        "recall": 0.9697
+      }
+    }
+  },
+  "heldout_qalasadi_1908_cairo": {
+    "n_total": 184,
+    "all_acc": 0.95652,
+    "digits_only_n": 30,
+    "digits_only_acc": 1.0,
+    "digits_p85_cov": 0.6,
+    "digits_p85_acc": 1.0,
+    "digits_p95_cov": 0.4333,
+    "digits_p95_acc": 1.0,
+    "per_class": {
+      "a0": {
+        "n": 2,
+        "precision": 0.6667,
+        "recall": 1.0
+      },
+      "a1": {
+        "n": 1,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      "a2": {
+        "n": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a3": {
+        "n": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a4": {
+        "n": 3,
+        "precision": 0.375,
+        "recall": 1.0
+      },
+      "a5": {
+        "n": 6,
+        "precision": 0.8571,
+        "recall": 1.0
+      },
+      "a6": {
+        "n": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a7": {
+        "n": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a8": {
+        "n": 3,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "a9": {
+        "n": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "other_arabic": {
+        "n": 154,
+        "precision": 1.0,
+        "recall": 0.9481
+      }
+    }
+  }
+}
