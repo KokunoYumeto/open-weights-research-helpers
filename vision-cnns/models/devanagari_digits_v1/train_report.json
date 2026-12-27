@@ -1,0 +1,159 @@
+{
+  "class_names": [
+    "d0",
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6",
+    "d7",
+    "d8",
+    "d9",
+    "other_devanagari"
+  ],
+  "params": 507851,
+  "in_channels": 1,
+  "device": "cpu",
+  "elapsed_sec": 752.9,
+  "train_books": [
+    "kamalakara_1885 (Benares)",
+    "bhaskara_1891 (Benares)",
+    "jagannatha_1901 (Bombay)"
+  ],
+  "n_train_raw": 6544,
+  "n_dropped_r1": 257,
+  "n_train_r2_clean": 6287,
+  "round1_oof_acc": 0.95477,
+  "round2_oof_acc": 0.99586,
+  "heldout_jagannatha_1902": {
+    "n_total": 1404,
+    "all_acc": 0.99644,
+    "digits_only_n": 364,
+    "digits_only_acc": 0.99725,
+    "digits_p95_cov": 0.5082,
+    "digits_p95_acc": 1.0,
+    "per_class": {
+      "d0": {
+        "n": 30,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "d1": {
+        "n": 92,
+        "precision": 0.9892,
+        "recall": 1.0
+      },
+      "d2": {
+        "n": 43,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "d3": {
+        "n": 31,
+        "precision": 0.9375,
+        "recall": 0.9677
+      },
+      "d4": {
+        "n": 30,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "d5": {
+        "n": 35,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "d6": {
+        "n": 26,
+        "precision": 0.963,
+        "recall": 1.0
+      },
+      "d7": {
+        "n": 11,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "d8": {
+        "n": 34,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "d9": {
+        "n": 32,
+        "precision": 0.9697,
+        "recall": 1.0
+      },
+      "other_devanagari": {
+        "n": 1040,
+        "precision": 1.0,
+        "recall": 0.9962
+      }
+    }
+  },
+  "heldout_cross_publisher_bhaskara_1917": {
+    "n_total": 563,
+    "all_acc": 0.98934,
+    "digits_only_n": 83,
+    "digits_only_acc": 0.98795,
+    "digits_p95_cov": 0.759,
+    "digits_p95_acc": 1.0,
+    "per_class": {
+      "d0": {
+        "n": 9,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "d1": {
+        "n": 14,
+        "precision": 0.9333,
+        "recall": 1.0
+      },
+      "d2": {
+        "n": 12,
+        "precision": 1.0,
+        "recall": 0.9167
+      },
+      "d3": {
+        "n": 8,
+        "precision": 0.8889,
+        "recall": 1.0
+      },
+      "d4": {
+        "n": 10,
+        "precision": 0.9091,
+        "recall": 1.0
+      },
+      "d5": {
+        "n": 10,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "d6": {
+        "n": 7,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "d7": {
+        "n": 2,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      "d8": {
+        "n": 2,
+        "precision": 0.6667,
+        "recall": 1.0
+      },
+      "d9": {
+        "n": 9,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "other_devanagari": {
+        "n": 480,
+        "precision": 1.0,
+        "recall": 0.9896
+      }
+    }
+  }
+}

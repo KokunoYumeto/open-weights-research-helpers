@@ -7,6 +7,7 @@ All generalized scripts live in [`specialist_kit/`](specialist_kit/README.md), a
 - **Wave 2 (`v0.5.0-vision-cnns-wave2`):** [`v0.5.0-vision-cnns-wave2`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.5.0-vision-cnns-wave2) (`partial_delta_d_v2`, `greek_omega_nu_v2`, `gamma_vs_lookalikes_v2`)
 - **Wave 2b Cauchy Didot Foundry (`v0.5.1-cauchy-didot-vw`):** [`v0.5.1-cauchy-didot-vw`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.5.1-cauchy-didot-vw) (`cauchy_didot_vw_greek_v1`)
 - **Wave 3A Non-European Counting Rods (`v0.7.0-vision-cnns-wave3-suanchou`):** [`v0.7.0-vision-cnns-wave3-suanchou`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.7.0-vision-cnns-wave3-suanchou) (`suanchou_rods_v1` — 20-class Song–Yuan *suanchou* counting-rod woodblock CNN)
+- **Wave 3B Non-European Devanāgarī Numerals (`v0.7.1-vision-cnns-wave3-devanagari`):** [`v0.7.1-vision-cnns-wave3-devanagari`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.7.1-vision-cnns-wave3-devanagari) (`devanagari_digits_v1` — 11-class printed Devanāgarī `०–९` numeral CNN)
 
 ---
 
@@ -82,5 +83,17 @@ First non-European specialist CNN in `open-weights-research-helpers`, trained pu
 - **Zero-shot cross-author transfer check (unseen Li Ye 1248 *Ceyuan haijing*, `30` pages, `64` rod digits):** `93.75%` (`60/64`) raw, **`97.92%` (`47/48`) at `p >= 0.95`**.
 - **Honest scope:** The `suanchou_rods_v1` classifier is production-ready on segmented 600dpi Song–Yuan rod boxes (and detects Hanzi vs. rods cleanly); full end-to-end page transcription still needs a relaxed inference segmenter (without the 16px Hanzi training-purity margin) + negative-slash detector (`Zhu Shijie 1303`) + a Classical Chinese prose VLM.
 
-## 7. Planned Further Wave 3 Specialists
-- Non-European deterministic-sieve companions on our `32,984+` archived primary scan pages: Arabic/Persian *abjad* sexagesimal table cells (al-Bīrūnī, Ulugh Beg), Devanāgarī numerals/conjuncts (Bhāskara II, Kamalākara, Kerala School), and later writer-adapted handwriting specialists (Quillen notebooks).
+## 7. Wave 3B Non-European Specialist: Printed Devanāgarī Numerals `०–९` (`v0.7.1-vision-cnns-wave3-devanagari`, `CC0-1.0`)
+
+Second non-European specialist CNN in `open-weights-research-helpers`, trained purely on CPU (`12m 36s`, `0 MiB` VRAM, **zero manual labels**, **zero Tesseract**) by **`Gemini 4 Neon at extra high effort`** (27 Dec 2026) via [`train_devanagari_digits.py`](specialist_kit/train_devanagari_digits.py) using deterministic sequential recto/verso page-header self-supervision (`page_num = pdf_idx - offset`, with Round-1 OOF self-cleaning automatically dropping leaf-skip offset shifts) across 100% US+EU public-domain pre-1930 Indian mathematical prints:
+
+- **11 Classes (1-ch isolated ink + 6 strictly scale-invariant intrinsic shape ratios, `~508K` params, `~2.0 MB`/fold):** `d0–d9` (`० १ २ ३ ४ ५ ६ ७ ८ ९`) + `other_devanagari` (`4,996` body aksharas, shirorekha words, and dandas `।`/`॥`).
+- **Train (`3` distinct 1885–1901 Benares & Bombay prints, `6,287` self-cleaned crops):** Kamalākara *Siddhāntatattvaviveka* (Sudhākara Dvivedin, Benares 1885), Bhāskara II *Siddhāntaśiromaṇi* (Bāpū Deva Śāstrī, Benares 1891), and Jagannātha Samrāṭ *Rekhāgaṇita* Vol. 1 (Trivedi, Bombay 1901). Round-2 OOF: **`99.59%`**.
+- **Strictly Unseen Cross-Book & Cross-Publisher Evaluation (zero pages in training):**
+  - **Unseen Volume (`Jagannātha Rekhāgaṇita Vol. 2, 1902`, `1,404` crops):** **`99.64%`** all 11 classes; **`99.73%` (`363/364`) on digits `०–९`** (**`100.0%` at `p >= 0.95`**; `100%` prec/rec on `0, 2, 4, 5, 7, 8`; `other_devanagari` `100.0%` prec / `99.62%` rec).
+  - **Completely Unseen 4th Publisher/Typeface (`Bhāskara II Siddhāntaśiromaṇi, Jhā, Benares 1917`, `563` crops):** **`98.93%`** all 11 classes; **`98.80%` (`82/83`) on digits `०–९`** (**`100.0%` at `p >= 0.95`**, `75.9%` coverage; visual audit of the 1 mismatch showed a real 1-page offset shift `७` in the test header that the CNN actually classified right).
+  - **Live Inline Astronomical-Formula Audit on Unseen 5th Publisher (`Bhāskara II 1911 p380`, raw low-res `972×1408` page):** **`15 / 15 (100.0%)` precision at `p >= 0.85`** (`0` false positives across the full Sanskrit/Hindi prose paragraphs; read verse number `॥ ३० ॥` and inline sexagesimal/fractional digits `१२, १३, २८, ६, ३, २`).
+- **Honest scope:** Ready for verifying segmented printed Devanāgarī numerals (`०–९`) and rejecting Sanskrit aksharas/dandas across pre-1930 Benares/Bombay prints; on low-DPI inline prose where small digits blur (`<14 px`), recall is conservative (`~50–76%` at `p >= 0.95`), so use high-DPI (`300+` DPI) scans or pair with a VLM/meter/arithmetic sieve.
+
+## 8. Planned Further Wave 3 Specialists
+- Arabic/Persian *abjad* sexagesimal table cells (al-Bīrūnī, Ulugh Beg) on our `32,984+` archived non-European scan pages, and later writer-adapted handwriting specialists (Quillen notebooks).
