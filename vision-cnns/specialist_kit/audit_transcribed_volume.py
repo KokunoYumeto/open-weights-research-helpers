@@ -39,6 +39,7 @@ from PIL import Image
 KIT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(KIT_DIR))
 import extract as E
+import harvest_wave2_math as H2
 import oof_trainer as T
 
 MODELS_ROOT = KIT_DIR.parent / "models"
@@ -64,13 +65,79 @@ def _load_page_gray(source: Path, page_num: int, jp2_list: list[str] | None) -> 
     return None
 
 
-def _extract_page_candidates(args: tuple[int, str, str, str | None, bool]) -> dict[str, Any]:
-    """CPU worker: extracts prose accent, prose u/n, and isolated-math-o candidates for one page."""
+def _iter_balanced_fracs(tex: str):
+    """Yield (num, den) for every \\frac/\\dfrac/\\tfrac with arbitrary nested braces."""
+    i, n = 0, len(tex)
+    pat = re.compile(r"\\(?:d|t)?frac\b")
+    while True:
+        m = pat.search(tex, i)
+        if not m:
+            break
+        pos = m.end()
+        args: list[str] = []
+        ok = True
+        for _ in range(2):
+            while pos < n and tex[pos].isspace():
+                pos += 1
+            if pos >= n or tex[pos] != "{":
+                ok = False
+                break
+            depth, start = 0, pos + 1
+            while pos < n:
+                ch = tex[pos]
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        args.append(tex[start:pos])
+                        pos += 1
+                        break
+                pos += 1
+            else:
+                ok = False
+                break
+        if ok and len(args) == 2:
+            yield args[0].strip(), args[1].strip()
+        i = m.end()
+
+
+def _deriv_op_of(expr: str) -> str | None:
+    s = re.sub(r"^\\(?:mathrm|operatorname|text)\{([^{}]+)\}", r"\1", expr.lstrip())
+    if re.match(r"^\\partial\b", s):
+        return "partial"
+    if re.match(r"^\\delta\b", s):
+        return "delta"
+    if re.match(r"^d(?!(?:et|iv|im|eg|ist|ot|ots|elta)\b)(?:[^A-Za-z]|[A-Za-z](?![A-Za-z]))", s):
+        return "math_d"
+    return None
+
+
+def _count_tex_deriv_fracs(tex: str) -> tuple[dict[str, int], list[str]]:
+    counts = {"partial": 0, "delta": 0, "math_d": 0}
+    examples: list[str] = []
+    for num, den in _iter_balanced_fracs(tex):
+        n_op, d_op = _deriv_op_of(num), _deriv_op_of(den)
+        if n_op or d_op:
+            if len(examples) < 6:
+                examples.append(f"\\frac{{{num[:24]}}}{{{den[:24]}}}".replace("\n", " "))
+            if n_op == d_op and n_op is not None:
+                counts[n_op] += 1
+    return counts, examples
+
+
+def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, bool]) -> dict[str, Any]:
+    """CPU worker: extracts prose accent, prose u/n, isolated-math-o, and derivative-fraction candidates."""
     T.set_below_normal_priority()
-    page_num, source_s, tex_s, jp2_name, check_didot_0o = args
+    page_num, source_s, tex_s, jp2_name, check_didot_0o, check_math_deriv, skip_prose = args
     tex_p = Path(tex_s)
     tex = tex_p.read_text(encoding="utf-8", errors="ignore")
     if len(tex.strip()) < 40:
+        return {"page": page_num, "skipped": True}
+
+    tex_deriv_counts, tex_deriv_examples = _count_tex_deriv_fracs(tex) if check_math_deriv else ({"partial": 0, "delta": 0, "math_d": 0}, [])
+    has_any_frac = bool(re.search(r"\\(?:d|t)?frac\s*\{", tex)) if check_math_deriv else False
+    if skip_prose and (not check_didot_0o) and (not has_any_frac):
         return {"page": page_num, "skipped": True}
 
     source = Path(source_s)
@@ -92,60 +159,61 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool]) -> di
         return {"page": page_num, "skipped": True}
     med_h = E.estimate_med_h(bw, tsv_lines)
 
-    # 1. Prose word candidates for accent (`e`/`é`/`è`) and `u`/`n`
-    # IMPORTANT: keep separate folding keys so accent checks NEVER collide across u<->n
-    # (e.g. 'donc' misread by Tesseract as 'done' must never match 'doué'!) and u/n checks
-    # NEVER collide across accents!
-    prose_plain = re.sub(r"\\\[.*?\\\]|\\\(.*?\\\)|\$\$.*?\$\$|\$[^$\n]+?\$", " ", tex, flags=re.S)
-    prose_plain = re.sub(r"\\(?:Sperr|emph|textit|textbf|textsc)\{([^{}]*)\}", r" \1 ", prose_plain)
-    prose_plain = re.sub(r"\\[A-Za-z]+\*?(?:\[[^\]]*\])?", " ", prose_plain)
-    by_acc_key: dict[str, set[str]] = collections.defaultdict(set)
-    by_un_key: dict[str, set[str]] = collections.defaultdict(set)
-    for m in re.finditer(r"\b([A-Za-zÀ-ÖØ-öø-ÿ]{4,})\b", prose_plain):
-        gw = m.group(1)
-        by_acc_key[re.sub(r"[^a-z]", "", E.strip_accents(gw).lower())].add(gw)
-        by_un_key[gw.lower().replace("u", "n")].add(gw)
-
     acc_items = []
     un_items = []
-    for ln in tsv_lines:
-        ly0, ly1 = ln["y0"], ln["y1"]
-        for w in ln["words"]:
-            if w["conf"] < 60:
-                continue
-            raw_w = re.sub(r"^[^A-Za-zÀ-ÖØ-öø-ÿ]+|[^A-Za-zÀ-ÖØ-öø-ÿ]+$", "", w["text"])
-            if len(raw_w) < 4:
-                continue
-            acc_cands = by_acc_key.get(re.sub(r"[^a-z]", "", E.strip_accents(raw_w).lower()))
-            un_cands = by_un_key.get(raw_w.lower().replace("u", "n"))
-            gw_acc = next(iter(acc_cands)) if (acc_cands and len(acc_cands) == 1) else None
-            gw_un = next(iter(un_cands)) if (un_cands and len(un_cands) == 1) else None
-            if gw_acc and (len(gw_acc) != len(raw_w) or any(lig in gw_acc.lower() for lig in ("fi", "fl", "ff", "ß")) or not any(ch in ACCENT_MAP for ch in gw_acc)):
-                gw_acc = None
-            if gw_un and (len(gw_un) != len(raw_w) or any(lig in gw_un.lower() for lig in ("fi", "fl", "ff", "ß")) or not any(ch in ("u", "n") for ch in gw_un)):
-                gw_un = None
-            if not (gw_acc or gw_un):
-                continue
-            x0, x1 = max(0, w["x0"] - 3), min(W, w["x1"] + 3)
-            y0, y1 = max(0, w["y0"] - int(0.45 * med_h)), min(H, w["y1"] + int(0.30 * med_h))
-            ccs = E.merge_vertical_components(bw[y0:y1, x0:x1], x0, y0, med_h)
-            ccs = [c for c in ccs if c["h"] >= 0.45 * med_h and c["w"] >= 0.14 * med_h]
-            if gw_acc and len(ccs) == len(gw_acc):
-                for idx, (ch, cc) in enumerate(zip(gw_acc, ccs)):
-                    if ch in ACCENT_MAP:
-                        p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
-                        acc_items.append({
-                            "page": page_num, "word": gw_acc, "char_idx": idx, "draft_char": ch,
-                            "box": [cc["x"], cc["y"], cc["w"], cc["h"]], "patch": p2, "geo": g6,
-                        })
-            if gw_un and len(ccs) == len(gw_un):
-                for idx, (ch, cc) in enumerate(zip(gw_un, ccs)):
-                    if ch in ("u", "n"):
-                        p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
-                        un_items.append({
-                            "page": page_num, "word": gw_un, "char_idx": idx, "draft_char": ch,
-                            "box": [cc["x"], cc["y"], cc["w"], cc["h"]], "patch": p2, "geo": g6,
-                        })
+    if not skip_prose:
+        # 1. Prose word candidates for accent (`e`/`é`/`è`) and `u`/`n`
+        # IMPORTANT: keep separate folding keys so accent checks NEVER collide across u<->n
+        # (e.g. 'donc' misread by Tesseract as 'done' must never match 'doué'!) and u/n checks
+        # NEVER collide across accents!
+        prose_plain = re.sub(r"\\\[.*?\\\]|\\\(.*?\\\)|\$\$.*?\$\$|\$[^$\n]+?\$", " ", tex, flags=re.S)
+        prose_plain = re.sub(r"\\(?:Sperr|emph|textit|textbf|textsc)\{([^{}]*)\}", r" \1 ", prose_plain)
+        prose_plain = re.sub(r"\\[A-Za-z]+\*?(?:\[[^\]]*\])?", " ", prose_plain)
+        by_acc_key: dict[str, set[str]] = collections.defaultdict(set)
+        by_un_key: dict[str, set[str]] = collections.defaultdict(set)
+        for m in re.finditer(r"\b([A-Za-zÀ-ÖØ-öø-ÿ]{4,})\b", prose_plain):
+            gw = m.group(1)
+            by_acc_key[re.sub(r"[^a-z]", "", E.strip_accents(gw).lower())].add(gw)
+            by_un_key[gw.lower().replace("u", "n")].add(gw)
+
+        for ln in tsv_lines:
+            ly0, ly1 = ln["y0"], ln["y1"]
+            for w in ln["words"]:
+                if w["conf"] < 60:
+                    continue
+                raw_w = re.sub(r"^[^A-Za-zÀ-ÖØ-öø-ÿ]+|[^A-Za-zÀ-ÖØ-öø-ÿ]+$", "", w["text"])
+                if len(raw_w) < 4:
+                    continue
+                acc_cands = by_acc_key.get(re.sub(r"[^a-z]", "", E.strip_accents(raw_w).lower()))
+                un_cands = by_un_key.get(raw_w.lower().replace("u", "n"))
+                gw_acc = next(iter(acc_cands)) if (acc_cands and len(acc_cands) == 1) else None
+                gw_un = next(iter(un_cands)) if (un_cands and len(un_cands) == 1) else None
+                if gw_acc and (len(gw_acc) != len(raw_w) or any(lig in gw_acc.lower() for lig in ("fi", "fl", "ff", "ß")) or not any(ch in ACCENT_MAP for ch in gw_acc)):
+                    gw_acc = None
+                if gw_un and (len(gw_un) != len(raw_w) or any(lig in gw_un.lower() for lig in ("fi", "fl", "ff", "ß")) or not any(ch in ("u", "n") for ch in gw_un)):
+                    gw_un = None
+                if not (gw_acc or gw_un):
+                    continue
+                x0, x1 = max(0, w["x0"] - 3), min(W, w["x1"] + 3)
+                y0, y1 = max(0, w["y0"] - int(0.45 * med_h)), min(H, w["y1"] + int(0.30 * med_h))
+                ccs = E.merge_vertical_components(bw[y0:y1, x0:x1], x0, y0, med_h)
+                ccs = [c for c in ccs if c["h"] >= 0.45 * med_h and c["w"] >= 0.14 * med_h]
+                if gw_acc and len(ccs) == len(gw_acc):
+                    for idx, (ch, cc) in enumerate(zip(gw_acc, ccs)):
+                        if ch in ACCENT_MAP:
+                            p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
+                            acc_items.append({
+                                "page": page_num, "word": gw_acc, "char_idx": idx, "draft_char": ch,
+                                "box": [cc["x"], cc["y"], cc["w"], cc["h"]], "patch": p2, "geo": g6,
+                            })
+                if gw_un and len(ccs) == len(gw_un):
+                    for idx, (ch, cc) in enumerate(zip(gw_un, ccs)):
+                        if ch in ("u", "n"):
+                            p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
+                            un_items.append({
+                                "page": page_num, "word": gw_un, "char_idx": idx, "draft_char": ch,
+                                "box": [cc["x"], cc["y"], cc["w"], cc["h"]], "patch": p2, "geo": g6,
+                            })
 
     # 2. Isolated math `o` candidates in `.tex` (possible Gauthier-Villars oldstyle `0` misreads!)
     math_o_contexts = []
@@ -157,14 +225,12 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool]) -> di
                 ctx = cleaned[max(0, m.start() - 20) : min(len(cleaned), m.end() + 20)].replace("\n", " ").strip()
                 math_o_contexts.append(ctx)
         if math_o_contexts:
-            # Locate standalone `0`/`o`/`O` tokens on this page and score their physical ink with cauchy_didot_0o_iso_v1
             for ln in tsv_lines:
                 ly0, ly1 = ln["y0"], ln["y1"]
                 ltxt = " ".join(w["text"] for w in ln["words"])
                 for wi, w in enumerate(ln["words"]):
                     tok = w["text"].strip(",.;:()[]")
                     if tok in ("0", "o", "O"):
-                        # Skip running page header at very top of page
                         if ly0 < 0.08 * H:
                             continue
                         x0, x1 = max(0, w["x0"] - 4), min(W, w["x1"] + 4)
@@ -179,6 +245,43 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool]) -> di
                                 "box": [cc["x"], cc["y"], cc["w"], cc["h"]], "patch": p2, "geo": g6,
                             })
 
+    # 3. Wave 2 derivative-fraction bar extraction (numerator & denominator leftmost self-similar glyph)
+    deriv_bars = []
+    if check_math_deriv and has_any_frac:
+        bars = H2.detect_fraction_bars(bw, med_h)
+        for bx, by, bw1, bh1 in bars:
+            ry0_n, ry1_n = max(0, by - int(2.0 * med_h)), max(0, by - 2)
+            ry0_d, ry1_d = min(H, by + bh1 + 2), min(H, by + bh1 + int(2.0 * med_h))
+            if (ry1_n - ry0_n) < int(0.65 * med_h) or (ry1_d - ry0_d) < int(0.65 * med_h):
+                continue
+            rx0, rx1 = max(0, bx - 4), min(W, bx + bw1 + 4)
+            ccs_n = [c for c in E.merge_vertical_components(bw[ry0_n:ry1_n, rx0:rx1], rx0, ry0_n, med_h)
+                     if 0.65 * med_h <= c["h"] <= 1.75 * med_h and 0.25 * med_h <= c["w"] <= 1.25 * med_h]
+            ccs_d = [c for c in E.merge_vertical_components(bw[ry0_d:ry1_d, rx0:rx1], rx0, ry0_d, med_h)
+                     if 0.65 * med_h <= c["h"] <= 1.75 * med_h and 0.25 * med_h <= c["w"] <= 1.25 * med_h]
+            if not (2 <= len(ccs_n) <= 7 and 2 <= len(ccs_d) <= 7):
+                continue
+            cn, cd = ccs_n[0], ccs_d[0]
+            if (by - (cn["y"] + cn["h"])) > 0.70 * med_h or (cd["y"] - (by + bh1)) > 0.70 * med_h:
+                continue
+            if abs(cn["w"] - cd["w"]) / max(1.0, float(max(cn["w"], cd["w"]))) > 0.30:
+                continue
+            if abs(cn["h"] - cd["h"]) / max(1.0, float(max(cn["h"], cd["h"]))) > 0.30:
+                continue
+            pn, gn = E.make_2ch_patch(gray, cn, med_h, ry0_n, ry1_n)
+            pd, gd = E.make_2ch_patch(gray, cd, med_h, ry0_d, ry1_d)
+            a0, b0 = pn[0].astype(np.float32).ravel(), pd[0].astype(np.float32).ravel()
+            a0 -= a0.mean(); b0 -= b0.mean()
+            denom = float(np.linalg.norm(a0) * np.linalg.norm(b0))
+            if denom <= 1e-6 or float(np.dot(a0, b0) / denom) < 0.55:
+                continue
+            deriv_bars.append({
+                "page": page_num,
+                "bar_box": [int(bx), int(by), int(bw1), int(bh1)],
+                "patch_num": pn, "geo_num": gn,
+                "patch_den": pd, "geo_den": gd,
+            })
+
     return {
         "page": page_num,
         "skipped": False,
@@ -186,6 +289,9 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool]) -> di
         "un_items": un_items,
         "math_o_contexts": math_o_contexts,
         "math_o_items": math_o_items,
+        "deriv_bars": deriv_bars,
+        "tex_deriv_counts": tex_deriv_counts,
+        "tex_deriv_examples": tex_deriv_examples,
     }
 
 
@@ -214,9 +320,12 @@ def main() -> None:
     ap.add_argument("--tex-dir", type=Path, required=True, help="Directory of transcribed pNNNN.tex files")
     ap.add_argument("--out-dir", type=Path, required=True, help="Output directory for JSON audit + visual sheet")
     ap.add_argument("--didot-0o", action="store_true", help="Enable Gauthier-Villars oldstyle 0 vs o specialist")
+    ap.add_argument("--math-deriv", action="store_true", help="Enable Wave 2 partial_delta_d_v2 derivative-fraction auditor")
+    ap.add_argument("--skip-prose", action="store_true", help="Skip prose accent/u-n passes (fast standalone math sweep)")
     ap.add_argument("--accent-thresh", type=float, default=0.96, help="Min CNN confidence to flag accent disagreement")
     ap.add_argument("--un-thresh", type=float, default=0.96, help="Min CNN confidence to flag u/n disagreement")
     ap.add_argument("--zero-thresh", type=float, default=0.65, help="Min oldstyle_0 prob to flag math o -> 0")
+    ap.add_argument("--deriv-thresh", type=float, default=0.92, help="Min CNN prob on BOTH num & den for derivative-fraction flags")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--threads", type=int, default=8)
     args = ap.parse_args()
@@ -240,15 +349,17 @@ def main() -> None:
         pg = int(m.group(1))
         if jp2_list is not None:
             if 1 <= pg <= len(jp2_list):
-                jobs.append((pg, str(args.source), str(tf), jp2_list[pg - 1], args.didot_0o))
+                jobs.append((pg, str(args.source), str(tf), jp2_list[pg - 1], args.didot_0o, args.math_deriv, args.skip_prose))
         else:
             img_p = args.source / f"{tf.stem}.png"
             if img_p.exists():
-                jobs.append((pg, str(img_p), str(tf), None, args.didot_0o))
+                jobs.append((pg, str(img_p), str(tf), None, args.didot_0o, args.math_deriv, args.skip_prose))
 
     print(f"Auditing {len(jobs)} transcribed pages on {args.workers} CPU workers (0 MiB VRAM)...", flush=True)
-    acc_all, un_all, mo_all = [], [], []
+    acc_all, un_all, mo_all, deriv_all = [], [], [], []
     pages_with_math_o = {}
+    tex_deriv_by_page: dict[int, dict[str, int]] = {}
+    tex_deriv_ex_by_page: dict[int, list[str]] = {}
     pages_done = 0
     with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
         for i, res in enumerate(ex.map(_extract_page_candidates, jobs, chunksize=6), 1):
@@ -257,13 +368,16 @@ def main() -> None:
                 acc_all.extend(res["acc_items"])
                 un_all.extend(res["un_items"])
                 mo_all.extend(res["math_o_items"])
+                deriv_all.extend(res["deriv_bars"])
+                tex_deriv_by_page[res["page"]] = res["tex_deriv_counts"]
+                tex_deriv_ex_by_page[res["page"]] = res["tex_deriv_examples"]
                 if res["math_o_contexts"]:
                     pages_with_math_o[res["page"]] = res["math_o_contexts"]
             if i % 100 == 0 or i == len(jobs):
-                print(f"  extracted {i}/{len(jobs)} pp ({time.time()-t0:.1f}s) | acc={len(acc_all)} un={len(un_all)} math_o_crops={len(mo_all)}", flush=True)
+                print(f"  extracted {i}/{len(jobs)} pp ({time.time()-t0:.1f}s) | acc={len(acc_all)} un={len(un_all)} math_o={len(mo_all)} deriv_bars={len(deriv_all)}", flush=True)
 
     flags_vis = []
-    flags_json: dict[str, list[dict]] = {"accent_flags": [], "turn_un_flags": [], "didot_0o_flags": []}
+    flags_json: dict[str, list[dict]] = {"accent_flags": [], "turn_un_flags": [], "didot_0o_flags": [], "math_deriv_flags": []}
 
     # Score Pass A: accent_eu_v1
     if acc_all:
@@ -337,6 +451,51 @@ def main() -> None:
                 })
         print(f"[{time.time()-t0:.1f}s] cauchy_didot_0o_iso_v1 scored {len(mo_all)} candidates across {len(pages_with_math_o)} math-'o' pages -> {len(flags_json['didot_0o_flags'])} confirmed oldstyle_0 (p>={args.zero_thresh})", flush=True)
 
+    # Score Pass D: Wave 2 partial_delta_d_v2 on self-similar derivative fraction bars
+    if args.math_deriv and deriv_all and (MODELS_ROOT / "partial_delta_d_v2" / "round2" / "net_2.pt").exists():
+        m_pd, c_pd = T.load_ensemble(MODELS_ROOT / "partial_delta_d_v2", device="cpu")
+        Xn = np.stack([x["patch_num"] for x in deriv_all], axis=0)
+        Gn = np.stack([x["geo_num"] for x in deriv_all], axis=0)
+        Xd = np.stack([x["patch_den"] for x in deriv_all], axis=0)
+        Gd = np.stack([x["geo_den"] for x in deriv_all], axis=0)
+        pr_n = T.ensemble_predict(m_pd, Xn, Gn, device="cpu")
+        pr_d = T.ensemble_predict(m_pd, Xd, Gd, device="cpu")
+
+        by_page_hits: dict[int, list[dict]] = collections.defaultdict(list)
+        for it, pn, pd in zip(deriv_all, pr_n, pr_d):
+            cn_i, cd_i = int(pn.argmax()), int(pd.argmax())
+            op_n, op_d = c_pd[cn_i], c_pd[cd_i]
+            if op_n == op_d and op_n in ("partial", "delta", "math_d") and float(pn[cn_i]) >= args.deriv_thresh and float(pd[cd_i]) >= args.deriv_thresh:
+                by_page_hits[it["page"]].append({
+                    "op": op_n, "p_num": round(float(pn[cn_i]), 4), "p_den": round(float(pd[cd_i]), 4),
+                    "bar_box": it["bar_box"], "patch_num": it["patch_num"], "patch_den": it["patch_den"],
+                })
+        for pg, hits in sorted(by_page_hits.items()):
+            cnn_cnt = collections.Counter(h["op"] for h in hits)
+            tex_cnt = tex_deriv_by_page.get(pg, {"partial": 0, "delta": 0, "math_d": 0})
+            tex_ex = tex_deriv_ex_by_page.get(pg, [])
+            # Note: flag `partial` and `delta` discrepancies directly (0 FPs across 1,434 Cauchy
+            # fraction bars); keep `math_d` off blind fraction-bar alerting until non-derivative
+            # fraction bars (`h/h^2`, `1/(1-x)`) are added to `other_glyph` in Wave 2.1.
+            for op in ("partial", "delta"):
+                if cnn_cnt[op] > tex_cnt.get(op, 0):
+                    op_hits = [h for h in hits if h["op"] == op]
+                    rec = {
+                        "page": pg, "cnn_op": op, "cnn_confirmed_bars": int(cnn_cnt[op]),
+                        "tex_counts": tex_cnt, "tex_examples": tex_ex[:4],
+                        "bars": [{"box": h["bar_box"], "p_num": h["p_num"], "p_den": h["p_den"]} for h in op_hits[:6]],
+                    }
+                    flags_json["math_deriv_flags"].append(rec)
+                    h0 = op_hits[0]
+                    # Show numerator isolated in Ch0 slot and denominator context in Ch1 slot for crisp 1:1 inspection
+                    pair_vis = np.stack([h0["patch_num"][0], h0["patch_den"][1]], axis=0)
+                    flags_vis.append({
+                        "page": pg, "kind": "deriv", "patch": pair_vis,
+                        "headline": f"CNN {cnn_cnt[op]}x {op} (p={h0['p_num']:.3f}/{h0['p_den']:.3f}) vs tex {tex_cnt}",
+                        "detail": (" | ".join(tex_ex[:3]))[:92],
+                    })
+        print(f"[{time.time()-t0:.1f}s] partial_delta_d_v2 scored {len(deriv_all)} derivative bars -> {len(flags_json['math_deriv_flags'])} page discrepancies (p>={args.deriv_thresh})", flush=True)
+
     args.out_dir.mkdir(parents=True, exist_ok=True)
     summary = {
         "source": str(args.source.name),
@@ -344,7 +503,7 @@ def main() -> None:
         "pages_total": len(jobs),
         "pages_audited": pages_done,
         "elapsed_sec": round(time.time() - t0, 1),
-        "glyphs_checked": {"accent_eu": len(acc_all), "turn_un": len(un_all), "didot_0o_candidates": len(mo_all)},
+        "glyphs_checked": {"accent_eu": len(acc_all), "turn_un": len(un_all), "didot_0o_candidates": len(mo_all), "deriv_bars": len(deriv_all)},
         "pages_with_isolated_math_o_in_tex": {str(k): v for k, v in sorted(pages_with_math_o.items())},
         "counts": {k: len(v) for k, v in flags_json.items()},
         **flags_json,
