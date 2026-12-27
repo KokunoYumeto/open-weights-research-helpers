@@ -11,6 +11,7 @@ Generalized, DPI-independent 2-round self-cleaning 3-fold out-of-fold micro-CNN 
 - `train_turn_un_iso.py`: 1-channel isolated-ink `u` vs `n` ablation.
 - `train_cauchy_didot_0o.py`: Self-supervised foundry-specific adaptation on 1882 Gauthier-Villars Cauchy S1 V01 `pp. 46–536` (strictly holding out `pp. 1–45` unseen).
 - `audit_unseen_traps.py`: Live unseen-scan trap verification with 1:1 visual crop sheets.
+- `audit_transcribed_volume.py`: Zero-VRAM CPU post-OCR volume auditor (`~2.5–3 min` per 400–500 page volume) running `accent_eu_v1`, `turn_un_iso_v1`, and optional `--didot-0o` (`cauchy_didot_0o_iso_v1`) over an entire transcribed volume (JP2 zip or PNG dir + `.tex` dir) and emitting a structured JSON ledger + 1:1 zoomed visual verification contact sheet.
 - `make_checksums.py`: SHA-256 verification ledger for all saved `.pt` checkpoints.
 
 ## License

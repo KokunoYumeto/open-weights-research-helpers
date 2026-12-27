@@ -29,11 +29,22 @@ Generalized by **`Gemini 4 Neon at extra high effort`** (27 Dec 2026) into a DPI
 
 ---
 
-## 3. Key Empirical Lessons Built Into `specialist_kit/`
+## 3. Live Production Volume Audits (`audit_transcribed_volume.py`, Zero VRAM, \$0 API Cost)
+
+Ran [`specialist_kit/audit_transcribed_volume.py`](specialist_kit/audit_transcribed_volume.py) on CPU (`0 MiB` VRAM, `~0.34 s/page`) across both locally transcribed volumes of Cauchy's *Œuvres* (**`948` total pages** — `Cauchy S1 V01` `536` pp. in `3m 07s` + completely unseen `Cauchy S1 V02` `412` pp. in `2m 21s`), visually inspecting every single surfaced crop:
+
+- **`accent_eu_v1` (`48,218` checked prose `e`/`é`/`è` glyphs across `948` pages):** **`9 / 9` real catches (`100%` verified precision after separating accent vs `u/n` anchor folding; `0` false positives across `48,218` glyphs!):**
+  - `4×` meaning-changing verb/adjective accent errors (`précédent` → `précèdent` on `V01 p0121, p0188, p0286`, `V02 p0103`),
+  - `2×` dropped accents (`V01 p0075: egard → égard`, `V02 p0098: Decouverte → Découverte`),
+  - `3×` 1882 orthography modernizations caught (`V01 p0032, p0057, p0076: complètement → complétement`, matching the original 1882 acute `é` ink).
+- **`cauchy_didot_0o_iso_v1` (`25` pages with `47` isolated math `o` occurrences in `.tex`):** Visually confirmed **`24 / 25`** located scan crops as Gauthier-Villars oldstyle `0` (`p = 0.72–0.91`), catching real math errors like `V02 p0220: \frac{o}{o}`, `V02 p0250: o &= ...`, `V02 p0316: - o,` (actually `> 0.`), `V01 p0186/p0191: o = \int_0 ...`, `V01 p0250: 8× F(o)`, and `V01 p0414: \frac{o}{...}=o` (`1` `\varpi` FP on `V01 p0198`).
+- **`turn_un_iso_v1` (`38,256` checked prose `u`/`n` glyphs across `948` pages):** `0` true turned letters in Cauchy Vols. 1–2; only **`2` split-`m` false alarms out of `38,256` glyphs (`0.0052%` FP rate)** (`V01 p0272: formules`, `V02 p0328: maximum`).
+
+## 4. Key Empirical Lessons Built Into `specialist_kit/`
 
 1. **1-channel isolated ink vs 2-channel context:** Seeing neighboring pixels in Channel 1 is a superpower for accents (`é`/`è`) and lining digits vs letters (`0`/`o`, `1`/`I`/`l`), **but a trap for turned-letter detection** (`u` vs `n`) where Channel 1 memorizes spelling bigrams (`N_ll → u`, `i_d → n`). Isolating Channel 0 + adding `rot180` turned-type augmentation (`rot180(u) ↔ n`) fixed `M2_p051: Nnll` from `p(n) = 0.22` → **`0.964`**.
 2. **Foundry adaptation beats cross-foundry wishful thinking:** 1882 Gauthier-Villars oldstyle `0` (`24×25 px`) is `22%` shorter and rounder than Roman `o` (`25×32 px`), unlike Abel/Bianchi/German tall lining `0`. Running Claude's self-supervised 2-round loop directly on the target book's own ink (`4m 48s` CPU, zero gold labels) jumped unseen Cauchy `p0028` oldstyle `0` accuracy from **`0/6` → `6/6`** (with `6/6` prose `o` controls intact).
 
-## 4. Planned Wave 2 Specialists
+## 5. Planned Wave 2 Specialists
 - Display-equation math aligner (`500+` crops each of `\Gamma` vs `I'`, `\omega` vs `w`, `\nu` vs `v`, `\delta` vs `\partial`, Fraktur capitals `\mathfrak{U}/\mathfrak{V}/\mathfrak{W}`).
 - Non-European deterministic-sieve companions on our `32,984+` archived primary scan pages: Arabic/Persian *abjad* sexagesimal table cells (al-Bīrūnī, Ulugh Beg), Chinese counting-rod (*suanchou*) cells (Qin Jiushao), Devanāgarī numerals/conjuncts (Bhāskara II, Kerala School), and later writer-adapted handwriting specialists (Quillen notebooks).

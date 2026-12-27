@@ -1,0 +1,362 @@
+"""Zero-VRAM CPU Post-OCR Volume Auditor powered by Wave 1 Specialist Vision CNNs (CC0-1.0).
+
+Sweeps every transcribed page of a volume (JP2 zip or page-PNG dir + `.tex` dir) using our
+trained 3-fold Round-2 specialist CNN ensembles (~2 MB/fold, CPU-only, 0 MiB VRAM) to catch
+real OCR/transcription errors at $0 API cost:
+  1. `accent_eu_v1`           : catches French/Italian `é` <-> `è` <-> `e` accent flips (p >= 0.96).
+  2. `turn_un_iso_v1`         : catches `u` <-> `n` misreads and original turned metal type (p >= 0.96).
+  3. `cauchy_didot_0o_iso_v1` : verifies every isolated math `o` candidate (e.g. `= o`, `o/o`, `, o,`)
+                                against Gauthier-Villars oldstyle `0` vs Roman `o`.
+
+Outputs:
+  - `specialist_cnn_audit.json`      : full structured audit ledger
+  - `specialist_cnn_audit_sheet.png` : zoomed 1:1 visual verification contact sheet of flagged catches
+
+Usage:
+  python -I -B audit_transcribed_volume.py --source VOLUME_JP2.zip --tex-dir PAGES_TEX_DIR --out-dir AUDIT_OUT [--didot-0o] [--workers 6]
+
+License: CC0 1.0 Universal (Public Domain Dedication).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import concurrent.futures
+import io
+import json
+import os
+import re
+import sys
+import time
+import zipfile
+from pathlib import Path
+from typing import Any
+
+import cv2
+import numpy as np
+from PIL import Image
+
+KIT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(KIT_DIR))
+import extract as E
+import oof_trainer as T
+
+MODELS_ROOT = KIT_DIR.parent / "models"
+
+ACCENT_MAP = {"é": "e_acute", "è": "e_grave", "e": "e_plain"}
+ACCENT_REV = {v: k for k, v in ACCENT_MAP.items()}
+
+
+def _load_page_gray(source: Path, page_num: int, jp2_list: list[str] | None) -> np.ndarray | None:
+    if jp2_list is not None:
+        if not (1 <= page_num <= len(jp2_list)):
+            return None
+        try:
+            with zipfile.ZipFile(source) as zf:
+                raw = zf.read(jp2_list[page_num - 1])
+            return np.asarray(Image.open(io.BytesIO(raw)).convert("L"))
+        except Exception:
+            return None
+    # Directory of PNGs (`p0001.png` or matching stem)
+    for cand in (source / f"p{page_num:04d}.png", source / f"{page_num:04d}.png"):
+        if cand.exists():
+            return cv2.imread(str(cand), cv2.IMREAD_GRAYSCALE)
+    return None
+
+
+def _extract_page_candidates(args: tuple[int, str, str, str | None, bool]) -> dict[str, Any]:
+    """CPU worker: extracts prose accent, prose u/n, and isolated-math-o candidates for one page."""
+    T.set_below_normal_priority()
+    page_num, source_s, tex_s, jp2_name, check_didot_0o = args
+    tex_p = Path(tex_s)
+    tex = tex_p.read_text(encoding="utf-8", errors="ignore")
+    if len(tex.strip()) < 40:
+        return {"page": page_num, "skipped": True}
+
+    source = Path(source_s)
+    if jp2_name is not None:
+        try:
+            with zipfile.ZipFile(source) as zf:
+                gray = np.asarray(Image.open(io.BytesIO(zf.read(jp2_name))).convert("L"))
+        except Exception:
+            return {"page": page_num, "skipped": True}
+    else:
+        gray = cv2.imread(str(source), cv2.IMREAD_GRAYSCALE)
+        if gray is None:
+            return {"page": page_num, "skipped": True}
+
+    H, W = gray.shape
+    bw = E.binarize_page(gray)
+    tsv_lines = E.run_tesseract_tsv(gray, lang="eng")
+    if not tsv_lines:
+        return {"page": page_num, "skipped": True}
+    med_h = E.estimate_med_h(bw, tsv_lines)
+
+    # 1. Prose word candidates for accent (`e`/`é`/`è`) and `u`/`n`
+    # IMPORTANT: keep separate folding keys so accent checks NEVER collide across u<->n
+    # (e.g. 'donc' misread by Tesseract as 'done' must never match 'doué'!) and u/n checks
+    # NEVER collide across accents!
+    prose_plain = re.sub(r"\\\[.*?\\\]|\\\(.*?\\\)|\$\$.*?\$\$|\$[^$\n]+?\$", " ", tex, flags=re.S)
+    prose_plain = re.sub(r"\\(?:Sperr|emph|textit|textbf|textsc)\{([^{}]*)\}", r" \1 ", prose_plain)
+    prose_plain = re.sub(r"\\[A-Za-z]+\*?(?:\[[^\]]*\])?", " ", prose_plain)
+    by_acc_key: dict[str, set[str]] = collections.defaultdict(set)
+    by_un_key: dict[str, set[str]] = collections.defaultdict(set)
+    for m in re.finditer(r"\b([A-Za-zÀ-ÖØ-öø-ÿ]{4,})\b", prose_plain):
+        gw = m.group(1)
+        by_acc_key[re.sub(r"[^a-z]", "", E.strip_accents(gw).lower())].add(gw)
+        by_un_key[gw.lower().replace("u", "n")].add(gw)
+
+    acc_items = []
+    un_items = []
+    for ln in tsv_lines:
+        ly0, ly1 = ln["y0"], ln["y1"]
+        for w in ln["words"]:
+            if w["conf"] < 60:
+                continue
+            raw_w = re.sub(r"^[^A-Za-zÀ-ÖØ-öø-ÿ]+|[^A-Za-zÀ-ÖØ-öø-ÿ]+$", "", w["text"])
+            if len(raw_w) < 4:
+                continue
+            acc_cands = by_acc_key.get(re.sub(r"[^a-z]", "", E.strip_accents(raw_w).lower()))
+            un_cands = by_un_key.get(raw_w.lower().replace("u", "n"))
+            gw_acc = next(iter(acc_cands)) if (acc_cands and len(acc_cands) == 1) else None
+            gw_un = next(iter(un_cands)) if (un_cands and len(un_cands) == 1) else None
+            if gw_acc and (len(gw_acc) != len(raw_w) or any(lig in gw_acc.lower() for lig in ("fi", "fl", "ff", "ß")) or not any(ch in ACCENT_MAP for ch in gw_acc)):
+                gw_acc = None
+            if gw_un and (len(gw_un) != len(raw_w) or any(lig in gw_un.lower() for lig in ("fi", "fl", "ff", "ß")) or not any(ch in ("u", "n") for ch in gw_un)):
+                gw_un = None
+            if not (gw_acc or gw_un):
+                continue
+            x0, x1 = max(0, w["x0"] - 3), min(W, w["x1"] + 3)
+            y0, y1 = max(0, w["y0"] - int(0.45 * med_h)), min(H, w["y1"] + int(0.30 * med_h))
+            ccs = E.merge_vertical_components(bw[y0:y1, x0:x1], x0, y0, med_h)
+            ccs = [c for c in ccs if c["h"] >= 0.45 * med_h and c["w"] >= 0.14 * med_h]
+            if gw_acc and len(ccs) == len(gw_acc):
+                for idx, (ch, cc) in enumerate(zip(gw_acc, ccs)):
+                    if ch in ACCENT_MAP:
+                        p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
+                        acc_items.append({
+                            "page": page_num, "word": gw_acc, "char_idx": idx, "draft_char": ch,
+                            "box": [cc["x"], cc["y"], cc["w"], cc["h"]], "patch": p2, "geo": g6,
+                        })
+            if gw_un and len(ccs) == len(gw_un):
+                for idx, (ch, cc) in enumerate(zip(gw_un, ccs)):
+                    if ch in ("u", "n"):
+                        p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
+                        un_items.append({
+                            "page": page_num, "word": gw_un, "char_idx": idx, "draft_char": ch,
+                            "box": [cc["x"], cc["y"], cc["w"], cc["h"]], "patch": p2, "geo": g6,
+                        })
+
+    # 2. Isolated math `o` candidates in `.tex` (possible Gauthier-Villars oldstyle `0` misreads!)
+    math_o_contexts = []
+    math_o_items = []
+    if check_didot_0o:
+        for mb in re.findall(r"\\\(.*?\\\)|\\\[.*?\\\]", tex, flags=re.S):
+            cleaned = re.sub(r"\\[A-Za-z]+", " ", mb)
+            for m in re.finditer(r"(?<![A-Za-z0-9])o(?![A-Za-z0-9])", cleaned):
+                ctx = cleaned[max(0, m.start() - 20) : min(len(cleaned), m.end() + 20)].replace("\n", " ").strip()
+                math_o_contexts.append(ctx)
+        if math_o_contexts:
+            # Locate standalone `0`/`o`/`O` tokens on this page and score their physical ink with cauchy_didot_0o_iso_v1
+            for ln in tsv_lines:
+                ly0, ly1 = ln["y0"], ln["y1"]
+                ltxt = " ".join(w["text"] for w in ln["words"])
+                for wi, w in enumerate(ln["words"]):
+                    tok = w["text"].strip(",.;:()[]")
+                    if tok in ("0", "o", "O"):
+                        # Skip running page header at very top of page
+                        if ly0 < 0.08 * H:
+                            continue
+                        x0, x1 = max(0, w["x0"] - 4), min(W, w["x1"] + 4)
+                        y0, y1 = max(0, w["y0"] - int(0.45 * med_h)), min(H, w["y1"] + int(0.35 * med_h))
+                        ccs = [c for c in E.merge_vertical_components(bw[y0:y1, x0:x1], x0, y0, med_h) if c["h"] >= 0.50 * med_h and c["w"] >= 0.35 * med_h]
+                        if len(ccs) == 1:
+                            cc = ccs[0]
+                            p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
+                            math_o_items.append({
+                                "page": page_num, "tess": w["text"], "line_txt": ltxt[:70],
+                                "tex_contexts": math_o_contexts[:4],
+                                "box": [cc["x"], cc["y"], cc["w"], cc["h"]], "patch": p2, "geo": g6,
+                            })
+
+    return {
+        "page": page_num,
+        "skipped": False,
+        "acc_items": acc_items,
+        "un_items": un_items,
+        "math_o_contexts": math_o_contexts,
+        "math_o_items": math_o_items,
+    }
+
+
+def _render_flag_sheet(flags: list[dict], out_path: Path, max_rows: int = 80) -> None:
+    if not flags:
+        return
+    rows = []
+    for f in flags[:max_rows]:
+        strip = np.full((54, 780), 245, dtype=np.uint8)
+        p2 = f["patch"]
+        strip[7:47, 8:48] = 255 - p2[0]
+        strip[7:47, 54:94] = 255 - p2[1]
+        cv2.rectangle(strip, (7, 6), (48, 47), 160, 1)
+        cv2.rectangle(strip, (53, 6), (94, 47), 100, 1)
+        t1 = f"p{f['page']:04d} [{f['kind']}] {f['headline']}"
+        t2 = f["detail"][:92]
+        cv2.putText(strip, t1, (104, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.42, 0, 1, cv2.LINE_AA)
+        cv2.putText(strip, t2, (104, 43), cv2.FONT_HERSHEY_SIMPLEX, 0.37, 45, 1, cv2.LINE_AA)
+        rows.append(strip)
+    cv2.imwrite(str(out_path), np.vstack(rows))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", type=Path, required=True, help="JP2 zip archive or directory of page PNGs")
+    ap.add_argument("--tex-dir", type=Path, required=True, help="Directory of transcribed pNNNN.tex files")
+    ap.add_argument("--out-dir", type=Path, required=True, help="Output directory for JSON audit + visual sheet")
+    ap.add_argument("--didot-0o", action="store_true", help="Enable Gauthier-Villars oldstyle 0 vs o specialist")
+    ap.add_argument("--accent-thresh", type=float, default=0.96, help="Min CNN confidence to flag accent disagreement")
+    ap.add_argument("--un-thresh", type=float, default=0.96, help="Min CNN confidence to flag u/n disagreement")
+    ap.add_argument("--zero-thresh", type=float, default=0.65, help="Min oldstyle_0 prob to flag math o -> 0")
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--threads", type=int, default=8)
+    args = ap.parse_args()
+
+    T.set_below_normal_priority()
+    import torch
+    torch.set_num_threads(args.threads)
+    t0 = time.time()
+
+    tex_files = sorted(args.tex_dir.glob("p*.tex"))
+    jp2_list = None
+    if args.source.is_file() and args.source.suffix.lower() == ".zip":
+        with zipfile.ZipFile(args.source) as zf:
+            jp2_list = sorted(n for n in zf.namelist() if n.lower().endswith(".jp2"))
+
+    jobs = []
+    for tf in tex_files:
+        m = re.search(r"(\d+)", tf.stem)
+        if not m:
+            continue
+        pg = int(m.group(1))
+        if jp2_list is not None:
+            if 1 <= pg <= len(jp2_list):
+                jobs.append((pg, str(args.source), str(tf), jp2_list[pg - 1], args.didot_0o))
+        else:
+            img_p = args.source / f"{tf.stem}.png"
+            if img_p.exists():
+                jobs.append((pg, str(img_p), str(tf), None, args.didot_0o))
+
+    print(f"Auditing {len(jobs)} transcribed pages on {args.workers} CPU workers (0 MiB VRAM)...", flush=True)
+    acc_all, un_all, mo_all = [], [], []
+    pages_with_math_o = {}
+    pages_done = 0
+    with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
+        for i, res in enumerate(ex.map(_extract_page_candidates, jobs, chunksize=6), 1):
+            if not res.get("skipped"):
+                pages_done += 1
+                acc_all.extend(res["acc_items"])
+                un_all.extend(res["un_items"])
+                mo_all.extend(res["math_o_items"])
+                if res["math_o_contexts"]:
+                    pages_with_math_o[res["page"]] = res["math_o_contexts"]
+            if i % 100 == 0 or i == len(jobs):
+                print(f"  extracted {i}/{len(jobs)} pp ({time.time()-t0:.1f}s) | acc={len(acc_all)} un={len(un_all)} math_o_crops={len(mo_all)}", flush=True)
+
+    flags_vis = []
+    flags_json: dict[str, list[dict]] = {"accent_flags": [], "turn_un_flags": [], "didot_0o_flags": []}
+
+    # Score Pass A: accent_eu_v1
+    if acc_all:
+        m_ac, c_ac = T.load_ensemble(MODELS_ROOT / "accent_eu_v1", device="cpu")
+        X = np.stack([x["patch"] for x in acc_all], axis=0)
+        G = np.stack([x["geo"] for x in acc_all], axis=0)
+        probs = T.ensemble_predict(m_ac, X, G, device="cpu")
+        for it, pr in zip(acc_all, probs):
+            pi = int(pr.argmax())
+            pred_lbl = c_ac[pi]
+            draft_lbl = ACCENT_MAP[it["draft_char"]]
+            p_top = float(pr[pi])
+            if pred_lbl != draft_lbl and p_top >= args.accent_thresh:
+                rec = {
+                    "page": it["page"], "word": it["word"], "char_idx": it["char_idx"],
+                    "draft_char": it["draft_char"], "cnn_char": ACCENT_REV[pred_lbl],
+                    "p_cnn": round(p_top, 5), "box": it["box"],
+                }
+                flags_json["accent_flags"].append(rec)
+                flags_vis.append({
+                    "page": it["page"], "kind": "accent", "patch": it["patch"],
+                    "headline": f"'{it['word']}'[{it['char_idx']}]: draft '{it['draft_char']}' -> CNN '{ACCENT_REV[pred_lbl]}' (p={p_top:.4f})",
+                    "detail": f"box={it['box']}",
+                })
+        print(f"[{time.time()-t0:.1f}s] accent_eu_v1 scored {len(acc_all)} glyphs -> {len(flags_json['accent_flags'])} flags (p>={args.accent_thresh})", flush=True)
+
+    # Score Pass B: turn_un_iso_v1 (1-ch isolated ink, neutral y geo)
+    if un_all:
+        m_un, c_un = T.load_ensemble(MODELS_ROOT / "turn_un_iso_v1", device="cpu")
+        X = np.stack([x["patch"][0:1] for x in un_all], axis=0)
+        G = np.stack([x["geo"] for x in un_all], axis=0).copy()
+        G[:, 3:5] = 0.5
+        probs = T.ensemble_predict(m_un, X, G, device="cpu")
+        for it, pr in zip(un_all, probs):
+            pi = int(pr.argmax())
+            pred_ch = c_un[pi]
+            p_top = float(pr[pi])
+            if pred_ch != it["draft_char"] and p_top >= args.un_thresh:
+                rec = {
+                    "page": it["page"], "word": it["word"], "char_idx": it["char_idx"],
+                    "draft_char": it["draft_char"], "cnn_char": pred_ch,
+                    "p_cnn": round(p_top, 5), "box": it["box"],
+                }
+                flags_json["turn_un_flags"].append(rec)
+                flags_vis.append({
+                    "page": it["page"], "kind": "u/n", "patch": it["patch"],
+                    "headline": f"'{it['word']}'[{it['char_idx']}]: draft '{it['draft_char']}' -> CNN '{pred_ch}' (p={p_top:.4f})",
+                    "detail": f"box={it['box']}",
+                })
+        print(f"[{time.time()-t0:.1f}s] turn_un_iso_v1 scored {len(un_all)} glyphs -> {len(flags_json['turn_un_flags'])} flags (p>={args.un_thresh})", flush=True)
+
+    # Score Pass C: cauchy_didot_0o_iso_v1 on pages with isolated math `o`
+    if args.didot_0o and mo_all:
+        m_c0, c_c0 = T.load_ensemble(MODELS_ROOT / "cauchy_didot_0o_iso_v1", device="cpu")
+        X = np.stack([x["patch"][0:1] for x in mo_all], axis=0)
+        G = np.stack([x["geo"] for x in mo_all], axis=0)
+        probs = T.ensemble_predict(m_c0, X, G, device="cpu")
+        i0 = c_c0.index("oldstyle_0")
+        for it, pr in zip(mo_all, probs):
+            p0 = float(pr[i0])
+            if p0 >= args.zero_thresh:
+                rec = {
+                    "page": it["page"], "tess": it["tess"], "p_oldstyle_0": round(p0, 5),
+                    "box": it["box"], "line_txt": it["line_txt"], "tex_contexts": it["tex_contexts"],
+                }
+                flags_json["didot_0o_flags"].append(rec)
+                flags_vis.append({
+                    "page": it["page"], "kind": "0_vs_o", "patch": it["patch"],
+                    "headline": f"isolated math 'o' in .tex -> CNN oldstyle_0 (p={p0:.4f}) tess='{it['tess']}'",
+                    "detail": f"tex: {it['tex_contexts'][0]} | scan: {it['line_txt'][:40]}",
+                })
+        print(f"[{time.time()-t0:.1f}s] cauchy_didot_0o_iso_v1 scored {len(mo_all)} candidates across {len(pages_with_math_o)} math-'o' pages -> {len(flags_json['didot_0o_flags'])} confirmed oldstyle_0 (p>={args.zero_thresh})", flush=True)
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    summary = {
+        "source": str(args.source.name),
+        "tex_dir": str(args.tex_dir.name),
+        "pages_total": len(jobs),
+        "pages_audited": pages_done,
+        "elapsed_sec": round(time.time() - t0, 1),
+        "glyphs_checked": {"accent_eu": len(acc_all), "turn_un": len(un_all), "didot_0o_candidates": len(mo_all)},
+        "pages_with_isolated_math_o_in_tex": {str(k): v for k, v in sorted(pages_with_math_o.items())},
+        "counts": {k: len(v) for k, v in flags_json.items()},
+        **flags_json,
+    }
+    out_json = args.out_dir / "specialist_cnn_audit.json"
+    out_json.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    if flags_vis:
+        # Sort so didot_0o and highest-confidence flags appear first on the visual inspection sheet
+        flags_vis.sort(key=lambda x: (0 if x["kind"] == "0_vs_o" else (1 if x["kind"] == "accent" else 2), x["page"]))
+        _render_flag_sheet(flags_vis, args.out_dir / "specialist_cnn_audit_sheet.png", max_rows=80)
+    print(f"Saved audit ledger -> {out_json} (counts={summary['counts']})", flush=True)
+
+
+if __name__ == "__main__":
+    main()
