@@ -1,0 +1,112 @@
+{
+  "model_tag": "ministral3_8b_pure_cpt_lr3e5",
+  "n_train": 1800,
+  "train_modes": {
+    "cpt": 1800
+  },
+  "n_val": 181,
+  "max_length": 1024,
+  "lora_r": 16,
+  "lr": 3e-05,
+  "zeroshot": {
+    "overall_nll": 1.8474,
+    "overall_ppl": 6.343,
+    "mean_track_nll": 2.26,
+    "mean_track_ppl": 9.583,
+    "total_target_tokens": 78788,
+    "elapsed_sec": 44.2,
+    "by_track": {
+      "M1_openai_atg_sac_bsd": {
+        "n_records": 50,
+        "n_target_tokens": 13300,
+        "mean_nll": 2.4696,
+        "perplexity": 11.818
+      },
+      "M2_cc0_verified_proofs": {
+        "n_records": 50,
+        "n_target_tokens": 20089,
+        "mean_nll": 2.0256,
+        "perplexity": 7.581
+      },
+      "M3_cc0_refutation_repair": {
+        "n_records": 21,
+        "n_target_tokens": 8483,
+        "mean_nll": 2.2226,
+        "perplexity": 9.231
+      },
+      "M4_openai_lean4_statements": {
+        "n_records": 50,
+        "n_target_tokens": 33697,
+        "mean_nll": 1.2603,
+        "perplexity": 3.527
+      },
+      "M5_real_reasoning_chains": {
+        "n_records": 10,
+        "n_target_tokens": 3219,
+        "mean_nll": 3.3217,
+        "perplexity": 27.709
+      }
+    }
+  },
+  "qlora_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.9891,
+      "ooms": 11,
+      "overall_nll": 1.6873,
+      "overall_ppl": 5.405,
+      "mean_track_nll": 2.1015,
+      "mean_track_ppl": 8.178,
+      "total_target_tokens": 78788,
+      "elapsed_sec": 52.8,
+      "by_track": {
+        "M1_openai_atg_sac_bsd": {
+          "n_records": 50,
+          "n_target_tokens": 13300,
+          "mean_nll": 2.2327,
+          "perplexity": 9.325
+        },
+        "M2_cc0_verified_proofs": {
+          "n_records": 50,
+          "n_target_tokens": 20089,
+          "mean_nll": 1.7931,
+          "perplexity": 6.008
+        },
+        "M3_cc0_refutation_repair": {
+          "n_records": 21,
+          "n_target_tokens": 8483,
+          "mean_nll": 2.0691,
+          "perplexity": 7.918
+        },
+        "M4_openai_lean4_statements": {
+          "n_records": 50,
+          "n_target_tokens": 33697,
+          "mean_nll": 1.1636,
+          "perplexity": 3.202
+        },
+        "M5_real_reasoning_chains": {
+          "n_records": 10,
+          "n_target_tokens": 3219,
+          "mean_nll": 3.249,
+          "perplexity": 25.764
+        }
+      }
+    }
+  ],
+  "train_sec": 2013.2,
+  "peak_vram_alloc_gb": 9.04,
+  "probe_think_stats": {
+    "zeroshot_open_think": 6,
+    "zeroshot_closed_think": 0,
+    "zeroshot_mean_think_chars": 7235,
+    "finetuned_open_think": 6,
+    "finetuned_closed_think": 4,
+    "finetuned_mean_think_chars": 5919,
+    "n_probes": 6
+  },
+  "base_model": "mistralai/Ministral-3-8B-Reasoning-2512",
+  "license": "Apache-2.0",
+  "release_asset": "ministral3_8b_pure_cpt_qlora.zip",
+  "release_bytes": 165146118,
+  "release_sha256": "a97afb50e0c32c122455d7ba9972a5b60392dc9c2700de68a24ec3f712065432"
+}

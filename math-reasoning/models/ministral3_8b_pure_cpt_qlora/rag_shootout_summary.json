@@ -1,0 +1,146 @@
+{
+  "index_docs": 38159,
+  "index_breakdown": {
+    "openai_catalog": 382,
+    "openai_preprint_abstract": 579,
+    "openai_preprint_env": 7572,
+    "openai_lean4": 733,
+    "cc0_results": 22728,
+    "cc0_questions": 6097,
+    "cc0_argument_chains": 68
+  },
+  "max_new_tokens": 1536,
+  "base_8b_plus_rag": [
+    {
+      "id": "probe::strong_bsd_synthetic_cohomology",
+      "elapsed_sec": 147.3,
+      "closed_think": false,
+      "think_chars": 6598,
+      "total_chars": 6598,
+      "retrieved_doc_ids": [
+        "openai_cat::387",
+        "openai_abs::Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026",
+        "openai_env::The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026::thm:bsd",
+        "openai_env::Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026::cor:elliptic-factors"
+      ]
+    },
+    {
+      "id": "probe::atg_adelic_comparison_schanuel",
+      "elapsed_sec": 159.5,
+      "closed_think": false,
+      "think_chars": 6915,
+      "total_chars": 6915,
+      "retrieved_doc_ids": [
+        "openai_cat::382",
+        "openai_env::Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026::lem:Apreorder",
+        "openai_env::Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026::def:defect",
+        "openai_env::Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026::def:term-cong"
+      ]
+    },
+    {
+      "id": "probe::f1_geometry_complexity_barriers",
+      "elapsed_sec": 176.4,
+      "closed_think": false,
+      "think_chars": 7500,
+      "total_chars": 7500,
+      "retrieved_doc_ids": [
+        "cc0_res::E:VOL_III_D_SCHEMES_papers:thm:punctured-biring",
+        "cc0_res::E:BEYOND_DIRICHLET:th:category@proposed_structural_comparisons",
+        "cc0_res::E:VOL_III_D_SCHEMES:main:D",
+        "openai_env::Stabilizer-Orbits-and-Thick-Tensor-Ideals-of-Dualizable-Kn-Local-Spectra-September-24-2026::def:algebraization"
+      ]
+    },
+    {
+      "id": "probe::refutation_audit_nilpotent_monoid",
+      "elapsed_sec": 164.1,
+      "closed_think": true,
+      "think_chars": 5848,
+      "total_chars": 6296,
+      "retrieved_doc_ids": [
+        "cc0_chain::CHAIN-001",
+        "cc0_res::E:FINMON:A:bounded",
+        "cc0_res::E:FINMON_CP2:CP2:C-minimal-corner"
+      ]
+    },
+    {
+      "id": "cc0_open::f1_lambda_tensor::Q:lambda-schemes-bad-factors",
+      "elapsed_sec": 149.3,
+      "closed_think": false,
+      "think_chars": 5679,
+      "total_chars": 5679,
+      "retrieved_doc_ids": [
+        "cc0_res::E:SER_CONNES:cor-lam-divisor",
+        "cc0_res::E:ZETA_NEXT:NX-L06",
+        "cc0_res::E:ZETA_NEXT:NX-L01",
+        "cc0_res::E:SER_CONNES:thm-lam-bad-splitting"
+      ]
+    }
+  ],
+  "pure_cpt_8b_plus_rag": [
+    {
+      "id": "probe::strong_bsd_synthetic_cohomology",
+      "elapsed_sec": 316.4,
+      "closed_think": false,
+      "think_chars": 6913,
+      "total_chars": 6913,
+      "retrieved_doc_ids": [
+        "openai_cat::387",
+        "openai_abs::Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026",
+        "openai_env::The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026::thm:bsd",
+        "openai_env::Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026::cor:elliptic-factors"
+      ]
+    },
+    {
+      "id": "probe::atg_adelic_comparison_schanuel",
+      "elapsed_sec": 299.3,
+      "closed_think": true,
+      "think_chars": 5845,
+      "total_chars": 6982,
+      "retrieved_doc_ids": [
+        "openai_cat::382",
+        "openai_env::Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026::lem:Apreorder",
+        "openai_env::Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026::def:defect",
+        "openai_env::Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026::def:term-cong"
+      ]
+    },
+    {
+      "id": "probe::f1_geometry_complexity_barriers",
+      "elapsed_sec": 306.2,
+      "closed_think": true,
+      "think_chars": 7898,
+      "total_chars": 8009,
+      "retrieved_doc_ids": [
+        "cc0_res::E:VOL_III_D_SCHEMES_papers:thm:punctured-biring",
+        "cc0_res::E:BEYOND_DIRICHLET:th:category@proposed_structural_comparisons",
+        "cc0_res::E:VOL_III_D_SCHEMES:main:D",
+        "openai_env::Stabilizer-Orbits-and-Thick-Tensor-Ideals-of-Dualizable-Kn-Local-Spectra-September-24-2026::def:algebraization"
+      ]
+    },
+    {
+      "id": "probe::refutation_audit_nilpotent_monoid",
+      "elapsed_sec": 187.7,
+      "closed_think": true,
+      "think_chars": 2748,
+      "total_chars": 3547,
+      "retrieved_doc_ids": [
+        "cc0_chain::CHAIN-001",
+        "cc0_res::E:FINMON:A:bounded",
+        "cc0_res::E:FINMON_CP2:CP2:C-minimal-corner"
+      ]
+    },
+    {
+      "id": "cc0_open::f1_lambda_tensor::Q:lambda-schemes-bad-factors",
+      "elapsed_sec": 309.3,
+      "closed_think": false,
+      "think_chars": 5798,
+      "total_chars": 5798,
+      "retrieved_doc_ids": [
+        "cc0_res::E:SER_CONNES:cor-lam-divisor",
+        "cc0_res::E:ZETA_NEXT:NX-L06",
+        "cc0_res::E:ZETA_NEXT:NX-L01",
+        "cc0_res::E:SER_CONNES:thm-lam-bad-splitting"
+      ]
+    }
+  ],
+  "base_14b_plus_rag_note": "Cleanly stopped by wddm_gpu_guard at 9.94 GiB worker cap (9.70 GiB 4-bit weights + 92 MiB KV cache needed on 4-doc prefill; 4.75 GiB remained free for Windows WDDM, 0 nvlddmkm events). Use --rag-k 2 or GGUF partial CPU offload for 14B on 16 GB WDDM display GPUs."
+}
