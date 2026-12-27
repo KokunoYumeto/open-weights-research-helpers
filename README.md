@@ -11,6 +11,29 @@ This unified public repository hosts our locally post-trained open-weight helper
 
 ---
 
+## Plain-English Capability Summary: What These Local Models Can Actually Do Right Now
+
+*(Updated 27 Dec 2026 — honest snapshot without wading through benchmark logs. Full numbers live further down and in [`STATUS.md`](STATUS.md) / [`ocr/LOGBOOK.md`](ocr/LOGBOOK.md).)*
+
+### Already genuinely useful right now
+- **Reading 19th-century printed math books into LaTeX at \$0 API cost (`dots.mocr` 3B MIT LoRAs):** Transcribes German, Italian, English, and French printed math (equations, indices, italics, stripped running headers) locally on one RTX 4080 SUPER at ~20–26 sec/page. Already transcribed **2 complete volumes of Cauchy's *Œuvres*** (Vol. 1: 536 pp., Vol. 2: 412 pp. = **948 pages**) locally at zero API cost; ~1–2% of pages hit repetition loops and need a quick re-read.
+- **Spotting German letter-spaced emphasis (*Sperrdruck*, `\Sperr{...}`) straight from page scans:** Our 3-language `dots.mocr` adapter (`expI1`) caught **7/7 exact German spaced-letter phrases with 0 false positives** directly from pixels — something every frontier Gemini model (`0/7`) and paid Claude Haiku (`3/7`) struggled with.
+- **Auditing dense numerical tables in 19th-century books (`vision-cnns/`):** Tiny 3-fold PyTorch digit CNNs (trained by Claude Opus 5.6) hit **99.62% unseen-page digit accuracy** and caught **217 real transcription errors** (125 wrong digits, 92 dropped decimal points) plus **37 original printer misprints** across Gauss's *Werke* at zero API cost.
+- **Cutting cloud transcription bills by ~36–39% as a free second reader:** Pairing one cheap low-effort cloud reader (`Gemini Helium Low`) with our free local 2-model OCR pair + local zoomed-crop filter (`expJ`) catches **7/8** of the cloud model's real errors (beating paid `Claude Haiku 5.5` at `4/8`) at **`1.60–1.69 ¢/page`** Batch (down from `2.63 ¢/page` for two cloud models).
+
+### Useful in specific cases (with guardrails)
+- **Zoomed-crop disagreement filter (`expJ`, `Qwen3-VL-8B` QLoRA):** Useful **strictly as a triage filter** to cut down how many disagreements get sent to a paid visual checker (`61–66%` fewer crops sent while keeping `73–76%` recall). **Not safe for automatic editing** — on 1882 French Cauchy it silently mis-read Fraktur capitals (`\mathfrak{U},\mathfrak{V},\mathfrak{W}`) and oldstyle `0` vs `o`, and its thresholds still need validation on a fresh held-out pack.
+- **Pure-local 2-model self-checking (zero cloud OCR reader):** Good for cheap rough bulk drafts (`~1.32 ¢/page` to check disagreements), **not reliable enough alone for final publication** because both local models still miss `~0.7–1.1` shared tricky glyphs per page (e.g., Minkowski serif `\Gamma` vs `I'`).
+- **`chandra-ocr-2` 5.3B adapters (`expI2`, `expI3b`):** Very strong accuracy (especially German Fraktur — `12/20` error-free pages on unseen Hecke), **but locked under Datalab's Modified OpenRAIL-M license** (whose Share-Alike clause extends to outputs). Useful for internal research/comparison only — kept strictly out of CC0 public text releases while we train a permissive `Apache-2.0` replacement (`LightOnOCR-3-4B`, Experiment I3c, running now).
+
+### Not reliable / not useful yet
+- **Automated sorting & tagging of research notes and multi-AI debates (`sort-tag/`):** Only the deterministic CPU rights/privacy/prose filter (`stage0_rights_gate.py`) is working so far. No trained local sort/tag LLM exists yet (`Qwen3-14B` tripped Windows desktop GPU memory limits; switching to a safer `Qwen3-4B` pilot next).
+- **Local mathematical translation (`translation/`):** Not trained yet (scaffolding only).
+- **Non-European manuscripts & scripts (Sanskrit, Arabic/Persian, Classical Chinese/Kanbun, Hebrew, Ge'ez, Maya):** `32,984+` primary scan pages are archived locally, but **no local open-weight OCR model has been tested or fine-tuned on non-European scripts yet**.
+- **Hands-off "zero review" book publishing:** None of these 3B–8B helpers can replace independent checking on ambiguous historical typography (Minkowski `\Gamma`/`I'`, Didot `w`/`\omega` & `v`/`\nu`, band-seam footnotes).
+
+---
+
 ## Domain Directory Map
 
 | Directory | Scope | License Boundary | Current Status |
