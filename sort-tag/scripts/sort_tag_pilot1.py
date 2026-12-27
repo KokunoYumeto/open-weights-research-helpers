@@ -247,6 +247,9 @@ def generate_json_tags_batch(model, tok, prompts: list[str], max_new_tokens: int
         txts.append(txt)
     orig_side = tok.padding_side
     tok.padding_side = "left"
+    oom = False
+    inp = None
+    out = None
     try:
         inp = tok(txts, return_tensors="pt", padding=True, truncation=True, max_length=1024).to(model.device)
         tok.padding_side = orig_side
@@ -256,6 +259,7 @@ def generate_json_tags_batch(model, tok, prompts: list[str], max_new_tokens: int
                 **inp,
                 max_new_tokens=max_new_tokens,
                 do_sample=False,
+                use_cache=True,
                 pad_token_id=tok.pad_token_id,
             )
         res = [tok.decode(out[i][in_len:], skip_special_tokens=True) for i in range(len(prompts))]
@@ -263,13 +267,22 @@ def generate_json_tags_batch(model, tok, prompts: list[str], max_new_tokens: int
         return res
     except torch.cuda.OutOfMemoryError:
         tok.padding_side = orig_side
+        oom = True
+        if inp is not None:
+            del inp
+        if out is not None:
+            del out
+    if oom:
+        # Run strictly OUTSIDE the except frame so Python frees all failed CUDA tensors first!
+        gc.collect()
         torch.cuda.empty_cache()
         if len(prompts) == 1:
-            raise
-        out_list = []
-        for p in prompts:
-            out_list.extend(generate_json_tags_batch(model, tok, [p], max_new_tokens=max_new_tokens))
-        return out_list
+            raise torch.cuda.OutOfMemoryError("OOM at batch_size=1 in generate_json_tags_batch")
+        mid = len(prompts) // 2
+        return (
+            generate_json_tags_batch(model, tok, prompts[:mid], max_new_tokens=max_new_tokens)
+            + generate_json_tags_batch(model, tok, prompts[mid:], max_new_tokens=max_new_tokens)
+        )
 
 
 def eval_model_on_val(model, tok, val_items: list[dict], schema_axes: dict[str, list[str]], valid_vocab: dict[str, set[str]], tag: str, batch_size: int = 2) -> tuple[dict, float]:

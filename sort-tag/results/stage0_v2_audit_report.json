@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.1.0",
+  "circulation_leaves_loaded": 175,
+  "prose_index_active": true,
+  "starter_files_scanned": 90,
+  "counts": {
+    "public_cc0_safe": 4061,
+    "conference_threads_public_cc0": 358,
+    "local_research_only": 128,
+    "quarantined_do_not_train": 190
+  },
+  "by_bucket": {
+    "tomes_superstructure_tsv": {
+      "visibility:public_cc0_safe": 2487,
+      "visibility:local_research_only": 68,
+      "visibility:quarantined_do_not_train": 3
+    },
+    "codex_ops_tsv": {
+      "visibility:public_cc0_safe": 115,
+      "visibility:local_research_only": 1
+    },
+    "tomes_ops_inventory_tsv": {
+      "visibility:public_cc0_safe": 474,
+      "visibility:local_research_only": 19
+    },
+    "external_audits_tsv": {
+      "visibility:public_cc0_safe": 117
+    },
+    "what_we_have_md": {
+      "visibility:public_cc0_safe": 765,
+      "visibility:local_research_only": 7,
+      "visibility:quarantined_do_not_train": 187
+    },
+    "training_data_20261115": {
+      "visibility:public_cc0_safe": 45
+    },
+    "training_data_20261118": {
+      "visibility:public_cc0_safe": 10
+    },
+    "fable_hunch_docs": {
+      "visibility:public_cc0_safe": 48
+    }
+  },
+  "conference_threads": {
+    "conf_20261113_derivateurs_exactness": {
+      "visibility:public_cc0_safe": 223,
+      "visibility:local_research_only": 13
+    },
+    "conf_20261114_wargame_debate": {
+      "visibility:public_cc0_safe": 135,
+      "visibility:local_research_only": 20
+    }
+  },
+  "gate_trigger_counts": {
+    "prose_index_spans": 128,
+    "circulation_held_leaf": 4,
+    "req_or_org_redacted": 7,
+    "anti_tdm_or_nc_nd": 186,
+    "email_redacted": 2
+  },
+  "public_zero_violations_verified": true
+}

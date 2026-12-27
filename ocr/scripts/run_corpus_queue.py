@@ -92,9 +92,11 @@ def main():
                     "--out-dir", str(audit_dir),
                     "--workers", "4",
                     "--threads", "6",
+                    "--math-deriv",
+                    "--fraktur",
                 ]
                 if lang == "fr":
-                    acmd.append("--didot-0o")
+                    acmd += ["--didot-0o", "--didot-vw"]
                 try:
                     audit_dir.mkdir(parents=True, exist_ok=True)
                     log_f = (audit_dir / "audit_stdout.log").open("w", encoding="utf-8")

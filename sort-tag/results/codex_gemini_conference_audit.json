@@ -1,0 +1,89 @@
+{
+  "generated_utc": "2026-12-27T09:59:16Z",
+  "schema_version": "2.1.0",
+  "thread_id": "coord_202612_codex_gemini_tomes",
+  "source_files_count": 13,
+  "circulation_leaves_loaded": 175,
+  "prose_index_active": true,
+  "total_extracted_turns": 46,
+  "public_cc0_safe_written": 46,
+  "excluded_count": 0,
+  "excluded_details": [],
+  "sanitization_triggers": {
+    "email_redacted": 1
+  },
+  "char_len_min": 721,
+  "char_len_median": 1772,
+  "char_len_max": 4656,
+  "axis_distributions": {
+    "domain": {
+      "domain:project_ops_governance": 17,
+      "domain:algebraic_geometry_general": 10,
+      "domain:derivateurs_localizers": 7,
+      "domain:crystalline_derham": 3,
+      "domain:tame_topology_exit": 3,
+      "domain:finite_monoids_homotopy": 3,
+      "domain:classical_analysis_pde": 1,
+      "domain:motives_hodge_cycles": 1,
+      "domain:anabelian_sections": 1
+    },
+    "stage": {
+      "stage:6_audit_catch": 40,
+      "stage:2_conference_debate": 16,
+      "stage:7_tome_resolution": 13,
+      "stage:4_prompt_routing": 3
+    },
+    "role": {
+      "role:independent_referee": 26,
+      "role:adversarial_bug_hunter": 17,
+      "role:corpus_curator_tagger": 14,
+      "role:cross_tome_synthesizer": 12,
+      "role:conference_debater": 10,
+      "role:orchestrator_router": 5
+    },
+    "actor": {
+      "actor:openai_gpt6_astra": 37,
+      "actor:google_gemini_neon": 7,
+      "actor:google_gemini_hydrogen": 4,
+      "actor:google_gemini_carbon": 2,
+      "actor:anthropic_opus_5_5": 2,
+      "actor:anthropic_fable_5_2": 1,
+      "actor:google_gemini_helium": 1
+    },
+    "epistemic": {
+      "epistemic:status_or_inventory_record": 16,
+      "epistemic:repaired_statement": 10,
+      "epistemic:counterexample_refutation": 8,
+      "epistemic:calibration_failure": 5,
+      "epistemic:open_disagreement": 3,
+      "epistemic:working_question": 2,
+      "epistemic:theorem_claim": 2
+    },
+    "verdict": {
+      "verdict:not_applicable_ops_record": 16,
+      "verdict:split_partial": 11,
+      "verdict:refuted_repaired": 10,
+      "verdict:proved_modified": 4,
+      "verdict:open_after_run": 2,
+      "verdict:proved_as_stated": 2,
+      "verdict:routed_pending_claim_audit": 1
+    },
+    "check": {
+      "check:T4_checked_in_use": 17,
+      "check:T1_targeted_proof_check": 16,
+      "check:T7_refuted_or_bug_caught": 10,
+      "check:T3_computation_certificate": 2,
+      "check:T6_exposure_only": 1
+    },
+    "training": {
+      "training:cross_model_verification": 30,
+      "training:corpus_sorting_and_routing": 20,
+      "training:refutation_and_repair": 17,
+      "training:antisycophancy_calibration": 12,
+      "training:multi_agent_debate": 6,
+      "training:negative_failure_mode": 2
+    }
+  },
+  "full_file_zero_violations_verified": true,
+  "output_jsonl": "data/sort_tag_stage0_v2/codex_gemini_conference_turns.jsonl"
+}

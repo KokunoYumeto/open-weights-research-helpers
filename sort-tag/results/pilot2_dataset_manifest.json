@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.1.0",
+  "zero_leakage_verified": true,
+  "codex_gemini_turns_included": true,
+  "counts": {
+    "train_total": 2302,
+    "val_total": 425,
+    "by_track_train": {
+      "track_a_fable": 1373,
+      "track_b1_ops_inventory": 507,
+      "track_b2_conference": 333,
+      "track_b3_external_audits": 89
+    },
+    "by_track_val": {
+      "track_a_fable": 223,
+      "track_b1_ops_inventory": 132,
+      "track_b2_conference": 42,
+      "track_b3_external_audits": 28
+    }
+  },
+  "train_axis_coverage": {
+    "domain": {
+      "domain:anabelian_sections": 577,
+      "domain:derivateurs_localizers": 399,
+      "domain:project_ops_governance": 375,
+      "domain:gt_teichmuller": 337,
+      "domain:translation_glossary_tooling": 147,
+      "domain:fermat_selmer": 97,
+      "domain:moonshine_l_functions": 80,
+      "domain:motives_hodge_cycles": 78,
+      "domain:algebraic_geometry_general": 59,
+      "domain:finite_monoids_homotopy": 38,
+      "domain:complexity_gct": 38,
+      "domain:tame_topology_exit": 32,
+      "domain:ocr_vision_tooling": 16,
+      "domain:crystalline_derham": 13,
+      "domain:s6_complex_geometry": 9,
+      "domain:number_theory_forms": 6,
+      "domain:classical_analysis_pde": 1
+    },
+    "stage": {
+      "stage:6_audit_catch": 1288,
+      "stage:5_pro_grind": 680,
+      "stage:1_first_pass_notes": 536,
+      "stage:2_conference_debate": 482,
+      "stage:7_tome_resolution": 279,
+      "stage:3_hunch_proposal": 253,
+      "stage:4_prompt_routing": 161,
+      "stage:0_archive_origin": 1
+    },
+    "role": {
+      "role:independent_referee": 774,
+      "role:prover_grinder": 669,
+      "role:corpus_curator_tagger": 519,
+      "role:adversarial_bug_hunter": 504,
+      "role:conference_debater": 476,
+      "role:hunch_generator": 258,
+      "role:orchestrator_router": 183,
+      "role:cross_tome_synthesizer": 28
+    },
+    "epistemic": {
+      "epistemic:status_or_inventory_record": 521,
+      "epistemic:theorem_claim": 498,
+      "epistemic:repaired_statement": 359,
+      "epistemic:working_question": 268,
+      "epistemic:open_disagreement": 220,
+      "epistemic:calibration_failure": 187,
+      "epistemic:counterexample_refutation": 129,
+      "epistemic:guess": 106,
+      "epistemic:policy_block": 8,
+      "epistemic:believe": 6
+    },
+    "verdict": {
+      "verdict:proved_as_stated": 536,
+      "verdict:not_applicable_ops_record": 521,
+      "verdict:routed_pending_claim_audit": 480,
+      "verdict:proved_modified": 420,
+      "verdict:refuted_repaired": 119,
+      "verdict:split_partial": 102,
+      "verdict:refuted_counterexample": 88,
+      "verdict:open_after_run": 24,
+      "verdict:untested_open": 12
+    },
+    "check": {
+      "check:T0_unchecked": 841,
+      "check:T1_targeted_proof_check": 816,
+      "check:T7_refuted_or_bug_caught": 159,
+      "check:T5_in_run_self_audit": 157,
+      "check:T6_exposure_only": 144,
+      "check:T4_checked_in_use": 77,
+      "check:T3_computation_certificate": 63,
+      "check:T2_independent_reproof": 46
+    },
+    "training": {
+      "training:cross_model_verification": 1030,
+      "training:antisycophancy_calibration": 703,
+      "training:refutation_and_repair": 649,
+      "training:corpus_sorting_and_routing": 525,
+      "training:multi_agent_debate": 442,
+      "training:negative_failure_mode": 193,
+      "training:hunch_to_proof_trajectory": 169,
+      "training:abductive_hunch_generation": 26
+    }
+  }
+}
