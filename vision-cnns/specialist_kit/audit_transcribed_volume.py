@@ -1,4 +1,4 @@
-"""Zero-VRAM CPU Post-OCR Volume Auditor powered by Wave 1 Specialist Vision CNNs (CC0-1.0).
+r"""Zero-VRAM CPU Post-OCR Volume Auditor powered by Wave 1 Specialist Vision CNNs (CC0-1.0).
 
 Sweeps every transcribed page of a volume (JP2 zip or page-PNG dir + `.tex` dir) using our
 trained 3-fold Round-2 specialist CNN ensembles (~2 MB/fold, CPU-only, 0 MiB VRAM) to catch
@@ -7,6 +7,9 @@ real OCR/transcription errors at $0 API cost:
   2. `turn_un_iso_v1`         : catches `u` <-> `n` misreads and original turned metal type (p >= 0.96).
   3. `cauchy_didot_0o_iso_v1` : verifies every isolated math `o` candidate (e.g. `= o`, `o/o`, `, o,`)
                                 against Gauthier-Villars oldstyle `0` vs Roman `o`.
+  4. `partial_delta_d_v2`     : verifies derivative fraction bars (`--math-deriv`, `\partial`/`\delta`).
+  5. `cauchy_didot_vw_greek_v1`: catches 1882 Gauthier-Villars Didot italic `v -> \nu` and `w -> \omega`
+                                misreads (`--didot-vw`, 1-ch isolated ink).
 
 Outputs:
   - `specialist_cnn_audit.json`      : full structured audit ledger
@@ -126,10 +129,10 @@ def _count_tex_deriv_fracs(tex: str) -> tuple[dict[str, int], list[str]]:
     return counts, examples
 
 
-def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, bool]) -> dict[str, Any]:
-    """CPU worker: extracts prose accent, prose u/n, isolated-math-o, and derivative-fraction candidates."""
+def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, bool, bool]) -> dict[str, Any]:
+    """CPU worker: extracts prose accent, prose u/n, isolated-math-o, derivative-fraction, and Didot v/w candidates."""
     T.set_below_normal_priority()
-    page_num, source_s, tex_s, jp2_name, check_didot_0o, check_math_deriv, skip_prose = args
+    page_num, source_s, tex_s, jp2_name, check_didot_0o, check_math_deriv, check_didot_vw, skip_prose = args
     tex_p = Path(tex_s)
     tex = tex_p.read_text(encoding="utf-8", errors="ignore")
     if len(tex.strip()) < 40:
@@ -137,7 +140,19 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, 
 
     tex_deriv_counts, tex_deriv_examples = _count_tex_deriv_fracs(tex) if check_math_deriv else ({"partial": 0, "delta": 0, "math_d": 0}, [])
     has_any_frac = bool(re.search(r"\\(?:d|t)?frac\s*\{", tex)) if check_math_deriv else False
-    if skip_prose and (not check_didot_0o) and (not has_any_frac):
+
+    vw_meta = None
+    if check_didot_vw:
+        mb = " ".join(re.findall(r"\\\(.*?\\\)|\\\[.*?\\\]", tex, flags=re.S))
+        mb_c = re.sub(r"\\[A-Za-z]+", " ", mb)
+        cn = len(re.findall(r"\\nu\b", tex))
+        co = len(re.findall(r"\\omega\b", tex))
+        mv = len(re.findall(r"(?<![A-Za-z])v(?![A-Za-z])", mb_c))
+        mw = len(re.findall(r"(?<![A-Za-z])w(?![A-Za-z])", mb_c))
+        if cn > 0 or co > 0:
+            vw_meta = {"tex_nu": cn, "tex_omega": co, "tex_v": mv, "tex_w": mw}
+
+    if skip_prose and (not check_didot_0o) and (not has_any_frac) and (vw_meta is None):
         return {"page": page_num, "skipped": True}
 
     source = Path(source_s)
@@ -282,6 +297,30 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, 
                 "patch_den": pd, "geo_den": gd,
             })
 
+    # 4. Foundry-adapted Cauchy Didot v/w vs \nu/\omega x-height CC extraction
+    vw_ccs = None
+    if vw_meta is not None:
+        num_cc, lab_cc, st_cc, _ = cv2.connectedComponentsWithStats(bw, connectivity=8)
+        line_ys = [(ln["y0"], ln["y1"]) for ln in tsv_lines]
+        v_xs, v_gs, v_bxs = [], [], []
+        for i in range(1, num_cc):
+            x, y, w1, h1, ar = [int(v) for v in st_cc[i]]
+            if y < int(0.08 * H) or (y + h1) > int(0.93 * H):
+                continue
+            if ar < 25 or not (0.45 * med_h <= h1 <= 1.20 * med_h) or not (0.30 * med_h <= w1 <= 1.55 * med_h):
+                continue
+            yc = y + 0.5 * h1
+            ly0, ly1 = y, y + h1
+            for a, b in line_ys:
+                if a - med_h <= yc <= b + med_h:
+                    ly0, ly1 = a, b
+                    break
+            mask = (lab_cc[y : y + h1, x : x + w1] == i).astype(np.uint8) * 255
+            p2, g6 = E.make_2ch_patch(gray, {"x": x, "y": y, "w": w1, "h": h1, "mask": mask}, med_h, ly0, ly1)
+            v_xs.append(p2); v_gs.append(g6); v_bxs.append([x, y, w1, h1])
+        if v_xs:
+            vw_ccs = {"page": page_num, "meta": vw_meta, "X": np.stack(v_xs), "G": np.stack(v_gs), "boxes": v_bxs}
+
     return {
         "page": page_num,
         "skipped": False,
@@ -292,6 +331,7 @@ def _extract_page_candidates(args: tuple[int, str, str, str | None, bool, bool, 
         "deriv_bars": deriv_bars,
         "tex_deriv_counts": tex_deriv_counts,
         "tex_deriv_examples": tex_deriv_examples,
+        "vw_ccs": vw_ccs,
     }
 
 
@@ -321,6 +361,7 @@ def main() -> None:
     ap.add_argument("--out-dir", type=Path, required=True, help="Output directory for JSON audit + visual sheet")
     ap.add_argument("--didot-0o", action="store_true", help="Enable Gauthier-Villars oldstyle 0 vs o specialist")
     ap.add_argument("--math-deriv", action="store_true", help="Enable Wave 2 partial_delta_d_v2 derivative-fraction auditor")
+    ap.add_argument("--didot-vw", action="store_true", help="Enable foundry-adapted Cauchy Didot v->nu / w->omega auditor")
     ap.add_argument("--skip-prose", action="store_true", help="Skip prose accent/u-n passes (fast standalone math sweep)")
     ap.add_argument("--accent-thresh", type=float, default=0.96, help="Min CNN confidence to flag accent disagreement")
     ap.add_argument("--un-thresh", type=float, default=0.96, help="Min CNN confidence to flag u/n disagreement")
@@ -349,14 +390,14 @@ def main() -> None:
         pg = int(m.group(1))
         if jp2_list is not None:
             if 1 <= pg <= len(jp2_list):
-                jobs.append((pg, str(args.source), str(tf), jp2_list[pg - 1], args.didot_0o, args.math_deriv, args.skip_prose))
+                jobs.append((pg, str(args.source), str(tf), jp2_list[pg - 1], args.didot_0o, args.math_deriv, args.didot_vw, args.skip_prose))
         else:
             img_p = args.source / f"{tf.stem}.png"
             if img_p.exists():
-                jobs.append((pg, str(img_p), str(tf), None, args.didot_0o, args.math_deriv, args.skip_prose))
+                jobs.append((pg, str(img_p), str(tf), None, args.didot_0o, args.math_deriv, args.didot_vw, args.skip_prose))
 
     print(f"Auditing {len(jobs)} transcribed pages on {args.workers} CPU workers (0 MiB VRAM)...", flush=True)
-    acc_all, un_all, mo_all, deriv_all = [], [], [], []
+    acc_all, un_all, mo_all, deriv_all, vw_pages = [], [], [], [], []
     pages_with_math_o = {}
     tex_deriv_by_page: dict[int, dict[str, int]] = {}
     tex_deriv_ex_by_page: dict[int, list[str]] = {}
@@ -369,15 +410,17 @@ def main() -> None:
                 un_all.extend(res["un_items"])
                 mo_all.extend(res["math_o_items"])
                 deriv_all.extend(res["deriv_bars"])
+                if res.get("vw_ccs") is not None:
+                    vw_pages.append(res["vw_ccs"])
                 tex_deriv_by_page[res["page"]] = res["tex_deriv_counts"]
                 tex_deriv_ex_by_page[res["page"]] = res["tex_deriv_examples"]
                 if res["math_o_contexts"]:
                     pages_with_math_o[res["page"]] = res["math_o_contexts"]
             if i % 100 == 0 or i == len(jobs):
-                print(f"  extracted {i}/{len(jobs)} pp ({time.time()-t0:.1f}s) | acc={len(acc_all)} un={len(un_all)} math_o={len(mo_all)} deriv_bars={len(deriv_all)}", flush=True)
+                print(f"  extracted {i}/{len(jobs)} pp ({time.time()-t0:.1f}s) | acc={len(acc_all)} un={len(un_all)} math_o={len(mo_all)} deriv_bars={len(deriv_all)} vw_pgs={len(vw_pages)}", flush=True)
 
     flags_vis = []
-    flags_json: dict[str, list[dict]] = {"accent_flags": [], "turn_un_flags": [], "didot_0o_flags": [], "math_deriv_flags": []}
+    flags_json: dict[str, list[dict]] = {"accent_flags": [], "turn_un_flags": [], "didot_0o_flags": [], "math_deriv_flags": [], "didot_vw_flags": []}
 
     # Score Pass A: accent_eu_v1
     if acc_all:
@@ -496,6 +539,36 @@ def main() -> None:
                     })
         print(f"[{time.time()-t0:.1f}s] partial_delta_d_v2 scored {len(deriv_all)} derivative bars -> {len(flags_json['math_deriv_flags'])} page discrepancies (p>={args.deriv_thresh})", flush=True)
 
+    # Score Pass E: Foundry-adapted Cauchy Didot v/w vs \nu/\omega (1-ch isolated ink)
+    if args.didot_vw and vw_pages and (MODELS_ROOT / "cauchy_didot_vw_greek_v1" / "round2" / "net_2.pt").exists():
+        m_vw, _ = T.load_ensemble(MODELS_ROOT / "cauchy_didot_vw_greek_v1", device="cpu")
+        for vp in vw_pages:
+            pg, Xp, Gp, mt = vp["page"], vp["X"], vp["G"], vp["meta"]
+            pr = T.ensemble_predict(m_vw, Xp[:, 0:1], Gp, device="cpu")
+            w_idx = np.flatnonzero((pr.argmax(1) == 1) & (pr[:, 1] >= 0.88))
+            v_idx = np.flatnonzero((pr.argmax(1) == 0) & (pr[:, 0] >= 0.96))
+            om_idx = np.flatnonzero((pr.argmax(1) == 4) & (pr[:, 4] >= 0.90))
+            nu_idx = np.flatnonzero((pr.argmax(1) == 2) & (pr[:, 2] >= 0.92))
+            if mt["tex_omega"] > 0 and len(w_idx) > mt["tex_w"]:
+                top = w_idx[np.argsort(-pr[w_idx, 1])][0]
+                rec = {"page": pg, "kind": "w_misread_as_omega", "cnn_w": int(len(w_idx)), "cnn_omega": int(len(om_idx)), "p_top": round(float(pr[top, 1]), 4), **mt}
+                flags_json["didot_vw_flags"].append(rec)
+                flags_vis.append({
+                    "page": pg, "kind": "w->om", "patch": Xp[top],
+                    "headline": f"CNN w={len(w_idx)} (p={pr[top,1]:.3f}), om={len(om_idx)} vs tex w={mt['tex_w']}, om={mt['tex_omega']}",
+                    "detail": f"box={vp['boxes'][top]}",
+                })
+            if mt["tex_nu"] > 0 and len(v_idx) > mt["tex_v"] and len(nu_idx) == 0:
+                top = v_idx[np.argsort(-pr[v_idx, 0])][0]
+                rec = {"page": pg, "kind": "v_misread_as_nu", "cnn_v": int(len(v_idx)), "cnn_nu": int(len(nu_idx)), "p_top": round(float(pr[top, 0]), 4), **mt}
+                flags_json["didot_vw_flags"].append(rec)
+                flags_vis.append({
+                    "page": pg, "kind": "v->nu", "patch": Xp[top],
+                    "headline": f"CNN v={len(v_idx)} (p={pr[top,0]:.3f}), nu={len(nu_idx)} vs tex v={mt['tex_v']}, nu={mt['tex_nu']}",
+                    "detail": f"box={vp['boxes'][top]}",
+                })
+        print(f"[{time.time()-t0:.1f}s] cauchy_didot_vw_greek_v1 audited {len(vw_pages)} nu/omega pages -> {len(flags_json['didot_vw_flags'])} flags", flush=True)
+
     args.out_dir.mkdir(parents=True, exist_ok=True)
     summary = {
         "source": str(args.source.name),
@@ -503,7 +576,7 @@ def main() -> None:
         "pages_total": len(jobs),
         "pages_audited": pages_done,
         "elapsed_sec": round(time.time() - t0, 1),
-        "glyphs_checked": {"accent_eu": len(acc_all), "turn_un": len(un_all), "didot_0o_candidates": len(mo_all), "deriv_bars": len(deriv_all)},
+        "glyphs_checked": {"accent_eu": len(acc_all), "turn_un": len(un_all), "didot_0o_candidates": len(mo_all), "deriv_bars": len(deriv_all), "vw_pages": len(vw_pages)},
         "pages_with_isolated_math_o_in_tex": {str(k): v for k, v in sorted(pages_with_math_o.items())},
         "counts": {k: len(v) for k, v in flags_json.items()},
         **flags_json,
