@@ -1,0 +1,99 @@
+{
+  "class_names": [
+    "latin_v",
+    "greek_nu",
+    "latin_w",
+    "greek_omega",
+    "other_glyph"
+  ],
+  "params": 507173,
+  "device": "cpu",
+  "stroke_contrast_aug": true,
+  "elapsed_sec": 513.0,
+  "n_train_raw": 7770,
+  "n_train_pages": 1308,
+  "n_dropped_r1": 64,
+  "n_train_r2_clean": 7706,
+  "round1_fold_acc": [
+    0.986,
+    0.98306,
+    0.98383
+  ],
+  "round1_oof_acc": 0.9843,
+  "round2_fold_acc": [
+    0.99258,
+    0.99205,
+    0.9962
+  ],
+  "round2_oof_acc": 0.99364,
+  "round2_per_class": {
+    "latin_v": {
+      "n": 1983,
+      "precision": 0.997,
+      "recall": 0.9904
+    },
+    "greek_nu": {
+      "n": 346,
+      "precision": 0.9802,
+      "recall": 1.0
+    },
+    "latin_w": {
+      "n": 1990,
+      "precision": 0.993,
+      "recall": 0.9985
+    },
+    "greek_omega": {
+      "n": 922,
+      "precision": 0.9956,
+      "recall": 0.9902
+    },
+    "other_glyph": {
+      "n": 2465,
+      "precision": 0.9927,
+      "recall": 0.9927
+    }
+  },
+  "heldout_test": {
+    "n_samples": 1495,
+    "ensemble_acc": 0.97659,
+    "selective": {
+      "p>=0.70": {
+        "coverage": 0.9759,
+        "acc": 0.98903,
+        "n": 1459
+      },
+      "p>=0.85": {
+        "coverage": 0.9552,
+        "acc": 0.9923,
+        "n": 1428
+      },
+      "p>=0.95": {
+        "coverage": 0.8602,
+        "acc": 0.993,
+        "n": 1286
+      }
+    },
+    "per_class": {
+      "latin_v": {
+        "n": 343,
+        "precision": 0.9769,
+        "recall": 0.9883
+      },
+      "latin_w": {
+        "n": 188,
+        "precision": 0.9637,
+        "recall": 0.9894
+      },
+      "greek_omega": {
+        "n": 4,
+        "precision": 0.3636,
+        "recall": 1.0
+      },
+      "other_glyph": {
+        "n": 960,
+        "precision": 0.9947,
+        "recall": 0.9698
+      }
+    }
+  }
+}

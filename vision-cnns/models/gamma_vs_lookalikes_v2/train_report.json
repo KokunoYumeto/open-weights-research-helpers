@@ -1,0 +1,115 @@
+{
+  "class_names": [
+    "greek_Gamma",
+    "cap_I",
+    "cap_T",
+    "cap_F",
+    "cap_other",
+    "other_glyph"
+  ],
+  "params": 507334,
+  "device": "cpu",
+  "stroke_contrast_aug": true,
+  "elapsed_sec": 322.4,
+  "n_train_raw": 4992,
+  "n_train_pages": 805,
+  "n_dropped_r1": 82,
+  "n_train_r2_clean": 4910,
+  "round1_fold_acc": [
+    0.97604,
+    0.97512,
+    0.97071
+  ],
+  "round1_oof_acc": 0.97396,
+  "round2_fold_acc": [
+    0.99348,
+    0.99557,
+    0.99331
+  ],
+  "round2_oof_acc": 0.99409,
+  "round2_per_class": {
+    "greek_Gamma": {
+      "n": 400,
+      "precision": 0.9975,
+      "recall": 1.0
+    },
+    "cap_I": {
+      "n": 1129,
+      "precision": 0.9947,
+      "recall": 0.9965
+    },
+    "cap_T": {
+      "n": 108,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "cap_F": {
+      "n": 269,
+      "precision": 0.9963,
+      "recall": 1.0
+    },
+    "cap_other": {
+      "n": 551,
+      "precision": 0.9734,
+      "recall": 0.9964
+    },
+    "other_glyph": {
+      "n": 2453,
+      "precision": 0.9975,
+      "recall": 0.9906
+    }
+  },
+  "heldout_test": {
+    "n_samples": 1159,
+    "ensemble_acc": 0.97929,
+    "selective": {
+      "p>=0.70": {
+        "coverage": 0.9819,
+        "acc": 0.98506,
+        "n": 1138
+      },
+      "p>=0.85": {
+        "coverage": 0.9551,
+        "acc": 0.98826,
+        "n": 1107
+      },
+      "p>=0.95": {
+        "coverage": 0.843,
+        "acc": 0.99181,
+        "n": 977
+      }
+    },
+    "per_class": {
+      "greek_Gamma": {
+        "n": 7,
+        "precision": 0.875,
+        "recall": 1.0
+      },
+      "cap_I": {
+        "n": 24,
+        "precision": 0.8571,
+        "recall": 1.0
+      },
+      "cap_T": {
+        "n": 27,
+        "precision": 0.931,
+        "recall": 1.0
+      },
+      "cap_F": {
+        "n": 28,
+        "precision": 0.875,
+        "recall": 1.0
+      },
+      "cap_other": {
+        "n": 113,
+        "precision": 0.896,
+        "recall": 0.9912
+      },
+      "other_glyph": {
+        "n": 960,
+        "precision": 1.0,
+        "recall": 0.976
+      }
+    }
+  }
+}

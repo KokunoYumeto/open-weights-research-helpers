@@ -2,7 +2,9 @@
 
 Small, task-specific PyTorch micro-CNNs (`~506K–510K` parameters, **`~2.0 MB` per fold**) trained locally from scratch on public-domain pre-1930 mathematical print to solve narrow, high-precision visual verification bottlenecks at **\$0 API cost** and **100% `CC0-1.0` weights** (zero upstream model license encumbrance).
 
-All generalized scripts live in [`specialist_kit/`](specialist_kit/README.md), all training/live-trap benchmark JSONs and SHA-256 checksums live in [`models/`](models/), and all trained Wave 1 `.pt` weights are distributed in GitHub Release **[`v0.2.0-vision-cnns`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.2.0-vision-cnns)**.
+All generalized scripts live in [`specialist_kit/`](specialist_kit/README.md), all training/live-trap benchmark JSONs and SHA-256 checksums live in [`models/`](models/), and all trained `.pt` weights are distributed via GitHub Releases:
+- **Wave 1 (`v0.2.0-vision-cnns`):** [`v0.2.0-vision-cnns`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.2.0-vision-cnns) (`accent_eu_v1`, `turn_un_iso_v1`, `digits_confusables_v1`, `cauchy_didot_0o_iso_v1`, `math_greek_fraktur_v1`)
+- **Wave 2 (`v0.5.0-vision-cnns-wave2`):** [`v0.5.0-vision-cnns-wave2`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.5.0-vision-cnns-wave2) (`partial_delta_d_v2`, `greek_omega_nu_v2`, `gamma_vs_lookalikes_v2`)
 
 ---
 
@@ -29,7 +31,23 @@ Generalized by **`Gemini 4 Neon at extra high effort`** (27 Dec 2026) into a DPI
 
 ---
 
-## 3. Live Production Volume Audits (`audit_transcribed_volume.py`, Zero VRAM, \$0 API Cost)
+## 3. Wave 2 Math-Symbol Specialists (`v0.5.0-vision-cnns-wave2`, `CC0-1.0`)
+
+Trained purely on CPU (`0 MiB` VRAM, `~38 min` total via [`specialist_kit/train_wave2_clean.py`](specialist_kit/train_wave2_clean.py)) by **`Gemini 4 Neon at extra high effort`** (27 Dec 2026) to attack the hardest math-symbol confusions left behind by 3B–8B local VLMs (`\partial` vs `\delta` vs italic `d`, `\omega`/`\nu` vs `w`/`v`, and broken-serif `\Gamma` vs `I'`/`T`/`F`).
+
+Two empirical engineering fixes discovered during 1:1 visual audits are baked into Wave 2:
+1. **Explicit `other_glyph` background class (`4,480` diverse non-target CCs)** during both OOF seed mining and Round-1/Round-2 training — lifted mined `\delta` visual purity from `~60%` → **`15/15 (100%)`**, mined `\omega` from `~40%` → **`15/15 (100%)`**, and mined `\nu` from `~15%` → **`13/15 (86.7%)`**, and eliminated out-of-set `)`/`t^2`/`y` full-page false positives.
+2. **Stroke-weight & contrast augmentation + self-supervised thin Cauchy fraction harvesting (`pp. 46–536`, strictly holding out `pp. 1–45`)** — broke the Bianchi-boldness shortcut and jumped `partial_delta_d_v2` on completely unseen 1882 French Cauchy `p0026` from **`0/4` → `6/6 (100%)`**.
+
+| Specialist Model | Task / Classes | Round-2 Unseen-Page OOF | Strictly Held-Out `val` (`p >= 0.95` Acc / Cov.) | Live Unseen-Scan Visual Audit (`audit_wave2_traps.py`) | Status & Honest Scope |
+| --- | --- | ---: | ---: | --- | --- |
+| **`partial_delta_d_v2`** | `\partial`, `\delta`, italic math `d`, `other_glyph` | `98.74%` (`6,888` crops; `\partial` `99.3%` rec, `\delta` `99.7%` rec) | `97.60%` raw / **`99.18%`** (`89.7%` cov; `\partial` `72/72 = 100%` rec) | Completely unseen 1882 French Cauchy `p0026` display equations (`154` glyphs): caught **`6/6 (100%)` `\partial`** (`p = 0.954–0.989`) + **`4/4` intact `\delta`** (`p = 0.936–0.987`, plus `1` broken-hook `\delta` at `0.676`), **`0` FPs** across all `154` glyphs. | **Ready.** Works across both bold Italian/German and thin light French Didot print. |
+| **`greek_omega_nu_v2`** | `latin_v`, `\nu`, `latin_w`, `\omega`, `other_glyph` | `99.36%` (`7,706` crops; `\omega` `99.6%` prec / `99.0%` rec; `\nu` `98.0%` prec / `100.0%` rec) | `97.66%` raw / **`99.30%`** (`86.0%` cov) | Full-page unseen scans: **`12/12 (100%)` pure `\omega`** (`p = 0.995–0.999`, unseen German author) + **`8/8 (100%)` pure `\nu`** (`p = 0.999`, unseen English Cayley) + **`0` false `\omega`/`\nu`** on unseen Cauchy `p0026` Didot `v_0`/`w_0` controls (`1` low-conf `0.850` FP on an Abel double prime `''`, filtered out by `p >= 0.95`). | **Ready (use `p >= 0.95` gate).** |
+| **`gamma_vs_lookalikes_v2`** | `\Gamma`, `I`, `T`, `F`, `cap_other`, `other_glyph` | `99.41%` (`4,910` crops; `\Gamma` `99.75%` prec / `100.0%` rec) | `97.93%` raw / **`99.18%`** (`84.3%` cov; `\Gamma` `7/7 = 100%` rec) | Unseen Minkowski `M3_p312` + `M3_p313` (`1,726` capital CCs): surfaced **`2/6` broken-serif `\Gamma'` traps (`p = 0.808, 0.740`) with `0` FPs** across both full pages (`4/6` ultra-broken stems stayed `< 0.70`). Unseen Bianchi `B2_p271`: caught **`3/4` bold `\Gamma`s** (`p = 0.986–0.997`), but blind full-page scanning fired on **`5×` Italian prose `l'`** (`p = 0.85–0.96`, mimicking broken `\Gamma'` in Ch 1) + `1` faded `F`. | **Ready for targeted math-mode verification only.** Do NOT run blind over Italian/French prose (`l'` false alarms); apply to `$...$` disagreements (`\Gamma` vs `I'`/`T`/`F`) or gate intact `\Gamma` by `w/h >= 0.55`. |
+
+---
+
+## 4. Live Production Volume Audits (`audit_transcribed_volume.py`, Zero VRAM, \$0 API Cost)
 
 Ran [`specialist_kit/audit_transcribed_volume.py`](specialist_kit/audit_transcribed_volume.py) on CPU (`0 MiB` VRAM, `~0.34 s/page`) across both locally transcribed volumes of Cauchy's *Œuvres* (**`948` total pages** — `Cauchy S1 V01` `536` pp. in `3m 07s` + completely unseen `Cauchy S1 V02` `412` pp. in `2m 21s`), visually inspecting every single surfaced crop:
 
@@ -40,11 +58,11 @@ Ran [`specialist_kit/audit_transcribed_volume.py`](specialist_kit/audit_transcri
 - **`cauchy_didot_0o_iso_v1` (`25` pages with `47` isolated math `o` occurrences in `.tex`):** Visually confirmed **`24 / 25`** located scan crops as Gauthier-Villars oldstyle `0` (`p = 0.72–0.91`), catching real math errors like `V02 p0220: \frac{o}{o}`, `V02 p0250: o &= ...`, `V02 p0316: - o,` (actually `> 0.`), `V01 p0186/p0191: o = \int_0 ...`, `V01 p0250: 8× F(o)`, and `V01 p0414: \frac{o}{...}=o` (`1` `\varpi` FP on `V01 p0198`).
 - **`turn_un_iso_v1` (`38,256` checked prose `u`/`n` glyphs across `948` pages):** `0` true turned letters in Cauchy Vols. 1–2; only **`2` split-`m` false alarms out of `38,256` glyphs (`0.0052%` FP rate)** (`V01 p0272: formules`, `V02 p0328: maximum`).
 
-## 4. Key Empirical Lessons Built Into `specialist_kit/`
+## 5. Key Empirical Lessons Built Into `specialist_kit/`
 
 1. **1-channel isolated ink vs 2-channel context:** Seeing neighboring pixels in Channel 1 is a superpower for accents (`é`/`è`) and lining digits vs letters (`0`/`o`, `1`/`I`/`l`), **but a trap for turned-letter detection** (`u` vs `n`) where Channel 1 memorizes spelling bigrams (`N_ll → u`, `i_d → n`). Isolating Channel 0 + adding `rot180` turned-type augmentation (`rot180(u) ↔ n`) fixed `M2_p051: Nnll` from `p(n) = 0.22` → **`0.964`**.
 2. **Foundry adaptation beats cross-foundry wishful thinking:** 1882 Gauthier-Villars oldstyle `0` (`24×25 px`) is `22%` shorter and rounder than Roman `o` (`25×32 px`), unlike Abel/Bianchi/German tall lining `0`. Running Claude's self-supervised 2-round loop directly on the target book's own ink (`4m 48s` CPU, zero gold labels) jumped unseen Cauchy `p0028` oldstyle `0` accuracy from **`0/6` → `6/6`** (with `6/6` prose `o` controls intact).
+3. **Always include an `other_glyph` background class + stroke-weight augmentation:** Without an explicit `other_glyph` sink class, OOF seed mining pulls parentheses/punctuation into rare Greek symbols (`40–85%` junk); without stroke/contrast jitter, `\partial` models overfit bold Italian print and fail `0/4` on thin French Didot print. Adding both brought Cauchy `p0026` `\partial` from `0/4` → `6/6` (`0` FPs) and mined `\delta`/`\omega` contact sheets to `15/15 (100%)` purity.
 
-## 5. Planned Wave 2 Specialists
-- Display-equation math aligner (`500+` crops each of `\Gamma` vs `I'`, `\omega` vs `w`, `\nu` vs `v`, `\delta` vs `\partial`, Fraktur capitals `\mathfrak{U}/\mathfrak{V}/\mathfrak{W}`).
+## 6. Planned Wave 3 Specialists
 - Non-European deterministic-sieve companions on our `32,984+` archived primary scan pages: Arabic/Persian *abjad* sexagesimal table cells (al-Bīrūnī, Ulugh Beg), Chinese counting-rod (*suanchou*) cells (Qin Jiushao), Devanāgarī numerals/conjuncts (Bhāskara II, Kerala School), and later writer-adapted handwriting specialists (Quillen notebooks).

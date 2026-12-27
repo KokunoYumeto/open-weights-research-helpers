@@ -1,0 +1,643 @@
+{
+  "gamma_live_counts": {
+    "M3_p312": {
+      "n_cap_ccs": 816,
+      "n_p70": 1,
+      "n_p90": 0
+    },
+    "M3_p313": {
+      "n_cap_ccs": 910,
+      "n_p70": 1,
+      "n_p90": 0
+    },
+    "B2_p271": {
+      "n_cap_ccs": 910,
+      "n_p70": 9,
+      "n_p90": 7
+    },
+    "B2_p274": {
+      "n_cap_ccs": 555,
+      "n_p70": 0,
+      "n_p90": 0
+    }
+  },
+  "gamma_live_detections": [
+    {
+      "page": "M3_p312",
+      "box": [
+        980,
+        2015,
+        16,
+        31
+      ],
+      "p_Gamma": 0.808,
+      "pred": "greek_Gamma"
+    },
+    {
+      "page": "M3_p313",
+      "box": [
+        1424,
+        343,
+        15,
+        30
+      ],
+      "p_Gamma": 0.7404,
+      "pred": "greek_Gamma"
+    },
+    {
+      "page": "B2_p271",
+      "box": [
+        1255,
+        2211,
+        26,
+        35
+      ],
+      "p_Gamma": 0.99688,
+      "pred": "greek_Gamma"
+    },
+    {
+      "page": "B2_p271",
+      "box": [
+        674,
+        1538,
+        29,
+        35
+      ],
+      "p_Gamma": 0.99612,
+      "pred": "greek_Gamma"
+    },
+    {
+      "page": "B2_p271",
+      "box": [
+        112,
+        1538,
+        31,
+        34
+      ],
+      "p_Gamma": 0.98561,
+      "pred": "greek_Gamma"
+    },
+    {
+      "page": "B2_p271",
+      "box": [
+        1226,
+        1415,
+        28,
+        35
+      ],
+      "p_Gamma": 0.97993,
+      "pred": "greek_Gamma"
+    },
+    {
+      "page": "B2_p271",
+      "box": [
+        91,
+        1109,
+        15,
+        34
+      ],
+      "p_Gamma": 0.96004,
+      "pred": "greek_Gamma"
+    },
+    {
+      "page": "B2_p271",
+      "box": [
+        289,
+        2210,
+        13,
+        35
+      ],
+      "p_Gamma": 0.92842,
+      "pred": "greek_Gamma"
+    },
+    {
+      "page": "B2_p271",
+      "box": [
+        323,
+        1171,
+        12,
+        34
+      ],
+      "p_Gamma": 0.90503,
+      "pred": "greek_Gamma"
+    },
+    {
+      "page": "B2_p271",
+      "box": [
+        608,
+        1854,
+        13,
+        34
+      ],
+      "p_Gamma": 0.88454,
+      "pred": "greek_Gamma"
+    },
+    {
+      "page": "B2_p271",
+      "box": [
+        53,
+        1792,
+        13,
+        33
+      ],
+      "p_Gamma": 0.85441,
+      "pred": "greek_Gamma"
+    }
+  ],
+  "cauchy_p26_partial_live": [
+    {
+      "kind": "cauchy_p26_frac4_num",
+      "true": "partial",
+      "pred": "partial",
+      "probs": {
+        "partial": 0.9888,
+        "delta": 0.0054,
+        "math_d": 0.0032,
+        "other_glyph": 0.0026
+      },
+      "correct": true
+    },
+    {
+      "kind": "cauchy_p26_frac4_den",
+      "true": "partial",
+      "pred": "partial",
+      "probs": {
+        "partial": 0.9838,
+        "delta": 0.007,
+        "math_d": 0.0045,
+        "other_glyph": 0.0048
+      },
+      "correct": true
+    },
+    {
+      "kind": "cauchy_p26_frac7_num",
+      "true": "partial",
+      "pred": "partial",
+      "probs": {
+        "partial": 0.9836,
+        "delta": 0.0085,
+        "math_d": 0.0038,
+        "other_glyph": 0.004
+      },
+      "correct": true
+    },
+    {
+      "kind": "cauchy_p26_frac7_den",
+      "true": "partial",
+      "pred": "partial",
+      "probs": {
+        "partial": 0.9763,
+        "delta": 0.0107,
+        "math_d": 0.0061,
+        "other_glyph": 0.0069
+      },
+      "correct": true
+    }
+  ],
+  "cauchy_p26_eq_band_counts": {
+    "partial": 6,
+    "delta": 5,
+    "math_d": 4,
+    "other_glyph": 139
+  },
+  "cauchy_p26_eq_band_hits": [
+    {
+      "box": [
+        1704,
+        1199,
+        23,
+        40
+      ],
+      "pred": "delta",
+      "p": 0.9364,
+      "probs": {
+        "partial": 0.044,
+        "delta": 0.936,
+        "math_d": 0.01,
+        "other_glyph": 0.01
+      }
+    },
+    {
+      "box": [
+        1343,
+        1209,
+        20,
+        29
+      ],
+      "pred": "delta",
+      "p": 0.6758,
+      "probs": {
+        "partial": 0.083,
+        "delta": 0.676,
+        "math_d": 0.028,
+        "other_glyph": 0.213
+      }
+    },
+    {
+      "box": [
+        1034,
+        1534,
+        24,
+        39
+      ],
+      "pred": "partial",
+      "p": 0.9889,
+      "probs": {
+        "partial": 0.989,
+        "delta": 0.005,
+        "math_d": 0.003,
+        "other_glyph": 0.003
+      }
+    },
+    {
+      "box": [
+        1468,
+        1535,
+        24,
+        39
+      ],
+      "pred": "partial",
+      "p": 0.9712,
+      "probs": {
+        "partial": 0.971,
+        "delta": 0.013,
+        "math_d": 0.006,
+        "other_glyph": 0.01
+      }
+    },
+    {
+      "box": [
+        1917,
+        1535,
+        24,
+        39
+      ],
+      "pred": "partial",
+      "p": 0.9837,
+      "probs": {
+        "partial": 0.984,
+        "delta": 0.009,
+        "math_d": 0.004,
+        "other_glyph": 0.004
+      }
+    },
+    {
+      "box": [
+        923,
+        1565,
+        21,
+        41
+      ],
+      "pred": "delta",
+      "p": 0.987,
+      "probs": {
+        "partial": 0.006,
+        "delta": 0.987,
+        "math_d": 0.005,
+        "other_glyph": 0.002
+      }
+    },
+    {
+      "box": [
+        1358,
+        1566,
+        22,
+        41
+      ],
+      "pred": "delta",
+      "p": 0.9857,
+      "probs": {
+        "partial": 0.007,
+        "delta": 0.986,
+        "math_d": 0.005,
+        "other_glyph": 0.002
+      }
+    },
+    {
+      "box": [
+        1045,
+        1602,
+        24,
+        38
+      ],
+      "pred": "partial",
+      "p": 0.9824,
+      "probs": {
+        "partial": 0.982,
+        "delta": 0.007,
+        "math_d": 0.005,
+        "other_glyph": 0.005
+      }
+    },
+    {
+      "box": [
+        1480,
+        1602,
+        24,
+        39
+      ],
+      "pred": "partial",
+      "p": 0.9541,
+      "probs": {
+        "partial": 0.954,
+        "delta": 0.02,
+        "math_d": 0.007,
+        "other_glyph": 0.02
+      }
+    },
+    {
+      "box": [
+        1928,
+        1604,
+        24,
+        37
+      ],
+      "pred": "partial",
+      "p": 0.9742,
+      "probs": {
+        "partial": 0.974,
+        "delta": 0.011,
+        "math_d": 0.006,
+        "other_glyph": 0.008
+      }
+    }
+  ],
+  "greek_omega_nu_live": {
+    "cauchy_p26_eq_band": [
+      {
+        "box": [
+          1467,
+          1340,
+          22,
+          31
+        ],
+        "pred": "latin_v",
+        "p": 0.9584
+      },
+      {
+        "box": [
+          1307,
+          1581,
+          20,
+          25
+        ],
+        "pred": "latin_v",
+        "p": 0.7758
+      }
+    ],
+    "unseen_val_detections": [
+      {
+        "page": "de_HE_p263",
+        "gold_cnt": 17,
+        "target": "greek_omega",
+        "p": 0.9985,
+        "box": [
+          895,
+          1602,
+          28,
+          22
+        ]
+      },
+      {
+        "page": "de_HE_p263",
+        "gold_cnt": 17,
+        "target": "greek_omega",
+        "p": 0.9983,
+        "box": [
+          714,
+          2049,
+          28,
+          22
+        ]
+      },
+      {
+        "page": "de_HE_p263",
+        "gold_cnt": 17,
+        "target": "greek_omega",
+        "p": 0.9981,
+        "box": [
+          1023,
+          1874,
+          27,
+          22
+        ]
+      },
+      {
+        "page": "de_HE_p263",
+        "gold_cnt": 17,
+        "target": "greek_omega",
+        "p": 0.998,
+        "box": [
+          377,
+          1799,
+          28,
+          21
+        ]
+      },
+      {
+        "page": "de_HE_p073",
+        "gold_cnt": 6,
+        "target": "greek_omega",
+        "p": 0.9973,
+        "box": [
+          731,
+          1204,
+          26,
+          22
+        ]
+      },
+      {
+        "page": "de_HE_p073",
+        "gold_cnt": 6,
+        "target": "greek_omega",
+        "p": 0.9969,
+        "box": [
+          1198,
+          234,
+          27,
+          22
+        ]
+      },
+      {
+        "page": "de_HE_p073",
+        "gold_cnt": 6,
+        "target": "greek_omega",
+        "p": 0.9958,
+        "box": [
+          530,
+          1380,
+          27,
+          22
+        ]
+      },
+      {
+        "page": "de_HE_p073",
+        "gold_cnt": 6,
+        "target": "greek_omega",
+        "p": 0.9949,
+        "box": [
+          770,
+          1019,
+          27,
+          22
+        ]
+      },
+      {
+        "page": "de_HE_p158",
+        "gold_cnt": 11,
+        "target": "greek_omega",
+        "p": 0.9973,
+        "box": [
+          818,
+          992,
+          28,
+          21
+        ]
+      },
+      {
+        "page": "de_HE_p158",
+        "gold_cnt": 11,
+        "target": "greek_omega",
+        "p": 0.9969,
+        "box": [
+          667,
+          992,
+          27,
+          22
+        ]
+      },
+      {
+        "page": "de_HE_p158",
+        "gold_cnt": 11,
+        "target": "greek_omega",
+        "p": 0.9965,
+        "box": [
+          607,
+          846,
+          26,
+          21
+        ]
+      },
+      {
+        "page": "de_HE_p158",
+        "gold_cnt": 11,
+        "target": "greek_omega",
+        "p": 0.9961,
+        "box": [
+          566,
+          1696,
+          27,
+          21
+        ]
+      },
+      {
+        "page": "en_C1_p035",
+        "gold_cnt": 27,
+        "target": "greek_nu",
+        "p": 0.9994,
+        "box": [
+          1288,
+          428,
+          18,
+          19
+        ]
+      },
+      {
+        "page": "en_C1_p035",
+        "gold_cnt": 27,
+        "target": "greek_nu",
+        "p": 0.9992,
+        "box": [
+          676,
+          975,
+          19,
+          20
+        ]
+      },
+      {
+        "page": "en_C1_p035",
+        "gold_cnt": 27,
+        "target": "greek_nu",
+        "p": 0.999,
+        "box": [
+          1069,
+          563,
+          18,
+          19
+        ]
+      },
+      {
+        "page": "en_C1_p035",
+        "gold_cnt": 27,
+        "target": "greek_nu",
+        "p": 0.9989,
+        "box": [
+          933,
+          688,
+          19,
+          20
+        ]
+      },
+      {
+        "page": "en_C1_p525",
+        "gold_cnt": 6,
+        "target": "greek_nu",
+        "p": 0.9995,
+        "box": [
+          707,
+          623,
+          18,
+          19
+        ]
+      },
+      {
+        "page": "en_C1_p525",
+        "gold_cnt": 6,
+        "target": "greek_nu",
+        "p": 0.9993,
+        "box": [
+          663,
+          985,
+          18,
+          19
+        ]
+      },
+      {
+        "page": "en_C1_p525",
+        "gold_cnt": 6,
+        "target": "greek_nu",
+        "p": 0.9992,
+        "box": [
+          1667,
+          1074,
+          18,
+          20
+        ]
+      },
+      {
+        "page": "en_C1_p525",
+        "gold_cnt": 6,
+        "target": "greek_nu",
+        "p": 0.999,
+        "box": [
+          757,
+          1480,
+          19,
+          20
+        ]
+      },
+      {
+        "page": "fr_ABEL_I_549",
+        "gold_cnt": 5,
+        "target": "greek_nu",
+        "p": 0.8502,
+        "box": [
+          840,
+          1472,
+          8,
+          14
+        ]
+      }
+    ]
+  }
+}
