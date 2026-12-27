@@ -1,6 +1,6 @@
 # Live Status & Working Notes
 
-**Last synchronized:** 2026-12-27 06:15 UTC (`Gemini 4 Neon at extra high effort`, session `dfca3b07`, coordinated with `d144e497` & `6fea0dd9`)
+**Last synchronized:** 2026-12-27 09:50 UTC (`Gemini 4 Neon at extra high effort`, session `dfca3b07`, coordinated with `d144e497` & `6fea0dd9`)
 
 ## 1. Major New Verified Milestones (27 Dec 2026)
 - **Experiment I3c COMPLETE — 100% Permissive `Apache-2.0` 2nd OCR Architecture (`expI3c_lighton3_4lang_qlora`, Release [`v0.3.0-expI3c-apache2`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.3.0-expI3c-apache2)):**
@@ -15,8 +15,10 @@
   - Enforced across all CUDA workers (`PYTORCH_CUDA_ALLOC_CONF`, `BELOW_NORMAL_PRIORITY_CLASS`, dynamic `set_per_process_memory_fraction` keeping `>= 4.0 GiB` free for Windows WDDM, `PagedAdamW8bit`, inter-step yields) following the 26 Dec 23:50 CET `Qwen3-14B` `nvlddmkm` Event 153 incident. Verified `0` driver resets across 7+ hours of continuous training & inference.
 
 ## 2. Currently Running Unattended on RTX 4080 SUPER (Tracked in local `GPU_LOCK.json`)
-- **Active GPU job:** WDDM-safe **Sort/Tag Pilot #1** (`sort-tag/scripts/sort_tag_pilot1.py`, `Qwen/Qwen3-4B` `Apache-2.0` 4-bit NF4 QLoRA, `PagedAdamW8bit`, `worker_cap = 8500 MiB`, live total VRAM `9,525 / 16,376 MiB = 58.2%`, `44°C`) on `1,596` strictly entity-disjoint `Fable Hunch Lineages` records + tagging `400` Stage 0 audited `public_cc0_safe` starter corpus chunks (~`30–35 min`).
-- **Queued immediately upon Pilot #1 exit (per standing continuous-transcription directive):** Resume WDDM-guarded 59-volume `QUEUE_4LANG_PRODUCTION.json` (`[2/59]` **`Cauchy_S1_V03` from `p0073`**, `0` lost pages, auto-spawning `CC0-1.0` post-volume CPU Specialist CNN audits after every completed volume).
+- **Active GPU job (`task-4229`, daemon):** Continuous unattended 59-volume ex-Euler/ex-Germain bulk OCR (`QUEUE_4LANG_PRODUCTION.json`, `dots_i3a_2bands` `MIT`, resuming cleanly at `[2/59]` **`Cauchy_S1_V03` `p0073+`**, WDDM-guarded `prio_below_normal=True`, `worker_cap = 9500 MiB`, auto-spawning `CC0-1.0` post-volume CPU Specialist CNN audits after every completed volume).
+- **Sort/Tag Pilot #1 COMPLETE (`sort_tag_pilot1_qwen3_4b_qlora`, `Qwen/Qwen3-4B` `Apache-2.0`, Release [`v0.4.0-sort-tag-pilot1`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.4.0-sort-tag-pilot1)):**
+  - In-domain entity-disjoint holdout (`223` unseen records): jumped from `0.1933` zero-shot → **`0.8836` overall micro-F1 (`+69.0 pp`)**, `parse_ok = 95.1%`, `5.04 GB` peak VRAM, `0` OOMs, `0` WDDM resets.
+  - **Honest OOD gap caught:** Direct audit of `400` OOD `tomes_superstructure_tsv` inventory chunks showed training-prior collapse (`352/353` `stage:6_audit_catch`, `224/353` `verdict:proved_as_stated`, `parse_ok = 88.2%`) because Pilot #1 training had zero ops/inventory negative examples. Restricted to in-domain structured research lineages until Pilot #2 adds ops/inventory negatives + `conference_thread_turn` linear debates.
 
 ## 3. Known Open Gaps
 - Current `expJ` (`Qwen3-VL-8B`) Tier-0 filter drops `9` of `lighton3_i3c_1x`'s subtle single-model math catches (`50/63 → 41/63`) at `2/2 OR p_a < 0.40`; needs retraining with `lighton3` hard math crops + fresh held-out pack validation.

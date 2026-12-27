@@ -1,0 +1,295 @@
+{
+  "n_train": 1373,
+  "n_val": 223,
+  "n_val_groups": 183,
+  "zeroshot": {
+    "overall_micro_f1": 0.1933,
+    "mean_axis_micro_f1": 0.2102,
+    "per_axis": {
+      "domain": {
+        "micro_f1": 0.4527,
+        "macro_f1": 0.2342,
+        "exact_match": 0.3722,
+        "tp": 91,
+        "fp": 88,
+        "fn": 132,
+        "n_gold_nonempty": 223
+      },
+      "stage": {
+        "micro_f1": 0.1319,
+        "macro_f1": 0.1525,
+        "exact_match": 0.0,
+        "tp": 42,
+        "fp": 169,
+        "fn": 384,
+        "n_gold_nonempty": 223
+      },
+      "role": {
+        "micro_f1": 0.1336,
+        "macro_f1": 0.1944,
+        "exact_match": 0.0179,
+        "tp": 38,
+        "fp": 171,
+        "fn": 322,
+        "n_gold_nonempty": 223
+      },
+      "epistemic": {
+        "micro_f1": 0.1859,
+        "macro_f1": 0.1395,
+        "exact_match": 0.0897,
+        "tp": 41,
+        "fp": 177,
+        "fn": 182,
+        "n_gold_nonempty": 223
+      },
+      "verdict": {
+        "micro_f1": 0.1731,
+        "macro_f1": 0.0892,
+        "exact_match": 0.1435,
+        "tp": 36,
+        "fp": 157,
+        "fn": 187,
+        "n_gold_nonempty": 223
+      },
+      "check": {
+        "micro_f1": 0.2864,
+        "macro_f1": 0.1311,
+        "exact_match": 0.2287,
+        "tp": 56,
+        "fp": 112,
+        "fn": 167,
+        "n_gold_nonempty": 223
+      },
+      "training": {
+        "micro_f1": 0.1075,
+        "macro_f1": 0.0954,
+        "exact_match": 0.0,
+        "tp": 35,
+        "fp": 181,
+        "fn": 400,
+        "n_gold_nonempty": 223
+      }
+    },
+    "parse_ok_rate": 0.6906,
+    "sec_per_record": 6.07
+  },
+  "base_model": "QWEN3-4B",
+  "qlora_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2368,
+      "ooms": 0,
+      "overall_micro_f1": 0.8647,
+      "mean_axis_micro_f1": 0.8482,
+      "per_axis": {
+        "domain": {
+          "micro_f1": 0.6667,
+          "macro_f1": 0.468,
+          "exact_match": 0.6502,
+          "tp": 145,
+          "fp": 67,
+          "fn": 78,
+          "n_gold_nonempty": 223
+        },
+        "stage": {
+          "micro_f1": 0.9202,
+          "macro_f1": 0.787,
+          "exact_match": 0.861,
+          "tp": 375,
+          "fp": 14,
+          "fn": 51,
+          "n_gold_nonempty": 223
+        },
+        "role": {
+          "micro_f1": 0.9287,
+          "macro_f1": 0.6653,
+          "exact_match": 0.8969,
+          "tp": 319,
+          "fp": 8,
+          "fn": 41,
+          "n_gold_nonempty": 223
+        },
+        "epistemic": {
+          "micro_f1": 0.9011,
+          "macro_f1": 0.8087,
+          "exact_match": 0.8789,
+          "tp": 196,
+          "fp": 16,
+          "fn": 27,
+          "n_gold_nonempty": 223
+        },
+        "verdict": {
+          "micro_f1": 0.8874,
+          "macro_f1": 0.6801,
+          "exact_match": 0.8655,
+          "tp": 193,
+          "fp": 19,
+          "fn": 30,
+          "n_gold_nonempty": 223
+        },
+        "check": {
+          "micro_f1": 0.7402,
+          "macro_f1": 0.4853,
+          "exact_match": 0.722,
+          "tp": 161,
+          "fp": 51,
+          "fn": 62,
+          "n_gold_nonempty": 223
+        },
+        "training": {
+          "micro_f1": 0.8934,
+          "macro_f1": 0.8089,
+          "exact_match": 0.7803,
+          "tp": 394,
+          "fp": 53,
+          "fn": 41,
+          "n_gold_nonempty": 223
+        }
+      },
+      "parse_ok_rate": 0.9507,
+      "sec_per_record": 11.1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0653,
+      "ooms": 0,
+      "overall_micro_f1": 0.8836,
+      "mean_axis_micro_f1": 0.8678,
+      "per_axis": {
+        "domain": {
+          "micro_f1": 0.731,
+          "macro_f1": 0.5443,
+          "exact_match": 0.713,
+          "tp": 159,
+          "fp": 53,
+          "fn": 64,
+          "n_gold_nonempty": 223
+        },
+        "stage": {
+          "micro_f1": 0.9415,
+          "macro_f1": 0.882,
+          "exact_match": 0.8924,
+          "tp": 386,
+          "fp": 8,
+          "fn": 40,
+          "n_gold_nonempty": 223
+        },
+        "role": {
+          "micro_f1": 0.9439,
+          "macro_f1": 0.8673,
+          "exact_match": 0.9103,
+          "tp": 328,
+          "fp": 7,
+          "fn": 32,
+          "n_gold_nonempty": 223
+        },
+        "epistemic": {
+          "micro_f1": 0.9149,
+          "macro_f1": 0.8507,
+          "exact_match": 0.8924,
+          "tp": 199,
+          "fp": 13,
+          "fn": 24,
+          "n_gold_nonempty": 223
+        },
+        "verdict": {
+          "micro_f1": 0.892,
+          "macro_f1": 0.7089,
+          "exact_match": 0.87,
+          "tp": 194,
+          "fp": 18,
+          "fn": 29,
+          "n_gold_nonempty": 223
+        },
+        "check": {
+          "micro_f1": 0.7448,
+          "macro_f1": 0.5098,
+          "exact_match": 0.7265,
+          "tp": 162,
+          "fp": 50,
+          "fn": 61,
+          "n_gold_nonempty": 223
+        },
+        "training": {
+          "micro_f1": 0.9068,
+          "macro_f1": 0.8484,
+          "exact_match": 0.7982,
+          "tp": 394,
+          "fp": 40,
+          "fn": 41,
+          "n_gold_nonempty": 223
+        }
+      },
+      "parse_ok_rate": 0.9507,
+      "sec_per_record": 11.01
+    }
+  ],
+  "train_sec": 7506.7,
+  "peak_vram_alloc_gb": 5.04,
+  "public_tagging_pilot": {
+    "n_tagged": 400,
+    "total_available": 3330,
+    "elapsed_sec": 4048.4,
+    "sec_per_chunk": 10.12,
+    "out_file": "<LOCAL_DATA_DIR>/sort_tag_stage0_v1/tagged_public_cc0_v1.jsonl",
+    "axis_distributions": {
+      "domain": {
+        "domain:gt_teichmuller": 150,
+        "domain:fermat_selmer": 47,
+        "domain:derivateurs_localizers": 45,
+        "domain:complexity_gct": 27,
+        "domain:moonshine_l_functions": 22,
+        "domain:anabelian_sections": 18,
+        "domain:motives_hodge_cycles": 18,
+        "domain:tame_topology_exit": 12,
+        "domain:crystalline_derham": 9,
+        "domain:classical_analysis_pde": 3
+      },
+      "stage": {
+        "stage:6_audit_catch": 352,
+        "stage:7_tome_resolution": 61,
+        "stage:5_pro_grind": 20,
+        "stage:1_first_pass_notes": 1,
+        "stage:3_hunch_proposal": 1
+      },
+      "role": {
+        "role:independent_referee": 276,
+        "role:adversarial_bug_hunter": 75,
+        "role:cross_tome_synthesizer": 61,
+        "role:prover_grinder": 20,
+        "role:hunch_generator": 1
+      },
+      "epistemic": {
+        "epistemic:theorem_claim": 205,
+        "epistemic:calibration_failure": 115,
+        "epistemic:working_question": 25,
+        "epistemic:repaired_statement": 4,
+        "epistemic:counterexample_refutation": 3,
+        "epistemic:guess": 1
+      },
+      "verdict": {
+        "verdict:proved_as_stated": 224,
+        "verdict:routed_pending_claim_audit": 112,
+        "verdict:proved_modified": 12,
+        "verdict:refuted_repaired": 3,
+        "verdict:refuted_counterexample": 2
+      },
+      "check": {
+        "check:T1_targeted_proof_check": 231,
+        "check:T6_exposure_only": 112,
+        "check:T7_refuted_or_bug_caught": 5,
+        "check:T5_in_run_self_audit": 2,
+        "check:T3_computation_certificate": 2,
+        "check:T4_checked_in_use": 1
+      },
+      "training": {
+        "training:antisycophancy_calibration": 305,
+        "training:cross_model_verification": 239,
+        "training:negative_failure_mode": 114,
+        "training:refutation_and_repair": 48,
+        "training:abductive_hunch_generation": 1,
+        "training:hunch_to_proof_trajectory": 1
+      }
+    }
+  }
+}

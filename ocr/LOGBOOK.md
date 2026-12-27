@@ -738,3 +738,50 @@ Measured on **completely unseen Cayley Vol. II** (`12` pages, `7,002` tokens, `2
    - **Completely unseen German author (`val_hecke20`):** **`12` total diffs = `0.60` diffs/pg**, **`14/20 (70.0%)` pages at `0` diffs** (incl. `de_HE_p144 = 0`), **`17/20 (85.0%)` at `≤ 1` diff** — beating `chandra_i3b` OpenRAIL-M (`0.95/pg`, `12/20` at `0`) by `-37%` and `dots_i3a` (`2.15/pg`) by `3.6×`!
    - **New single-model `benchmark_18p` recall record (`lighton3_i3c_1x`, `Apache-2.0`):** **`41` raw diffs vs gold (`2.28/pg`, `B2_p004 = 0`, `0/18` outliers)**, **`44 / 63 (69.8%)`** recall across all 6 Frontier Witness A baselines (`Helium Low 1p = 1.86 ¢/pg`, `Carbon Low 2p = 2.54 ¢/pg` Batch — below 2-Frontier `2.63 ¢/pg` as a single free local model!).
    - **100% permissive 2-arch `1/2-union (dots_i3a_2bands [MIT] + lighton3_i3c_1x [Apache-2.0])`:** **`50 / 63 (79.4%)` — EXACTLY TYING paid `Claude Haiku 5.5 at high effort` (`50/63 = 79.4%`)** across all 6 baselines (`9/11` Neon 2p, `8/10` Neon 1p, `5/8` Helium 1p at `2.60 ¢/pg` raw, `11/13` Hydrogen 2p beating Haiku `9/13`, `12/14` Opus Low, `5/7` Carbon 2p) at `4.12` raw flags/pg, and **all-time lowest pure-local shared residual errors: `12` (`0.67/pg`)** (`3.28` inter-diffs/pg) with zero OpenRAIL-M taint!
+
+
+---
+
+## Self-Check (`2026-12-27 07:14Z`, Iteration 5)
+
+- **Public Hub Sync Complete (`06:13Z`):** Pushed commit `99f0d85` and published Release `v0.3.0-expI3c-apache2` (`expI3c_lighton3_4lang_qlora.zip`, `278.5 MB`, `Apache-2.0`) to `KokunoYumeto/open-weights-research-helpers`, updating `README.md` top plain-English capability summary, `STATUS.md`, `wddm_gpu_guard.py`, and `sort-tag/`; synced both `d144e497` and `6fea0dd9`.
+- **Active GPU (`task-4181`, WDDM-safe Sort/Tag Pilot #1 — `Qwen/Qwen3-4B` `Apache-2.0` 4-bit NF4 QLoRA):**
+  - **Zero-Shot baseline (`223` entity-disjoint val items):** `overall_micro_f1 = 0.1933`, `mean_axis_f1 = 0.2102`, `parse_ok = 69.1%` (`domain = 0.453`, `check = 0.286`, `epistemic = 0.186`, `verdict = 0.173`, `role = 0.134`, `stage = 0.132`, `training = 0.107`).
+  - **Epoch 1 training complete (`1,373` train records, `19.6 min`, `33.03M` trainable = `1.48%`, `0` OOMs, `4.69 GB` peak alloc VRAM):** training CE loss plunged `0.6091 → 0.2441 → 0.1510 → 0.0419`.
+  - **Epoch 1 val running now:** `parse_ok` already jumped to **`100.0%` (`60/60`)**! Caught minor eval slowdown (`use_cache=False` inherited from `prepare_model_for_kbit_training` during `generate()`); patched `sort_tag_pilot1.py` on disk for future runs (`use_cache=True` in eval) without interrupting live `task-4181` (ETA `~09:05Z`).
+  - **Live WDDM telemetry:** **`7,609 / 16,376 MiB` (`46.5%` total VRAM, `8.77 GiB` free for Windows WDDM, `54°C`, `37 W`)** — zero driver resets.
+- **Disk check:** `C:` `83.2 GB` free (recovered from `40 GB`), `F:` `28.9 GB` free.
+- **Next action queued immediately on `task-4181` exit:** Audit `sort_tag_pilot1_audit.json` + sample tagged `public_cc0_safe` chunks, update `README.md` + sync `sort-tag` release to `KokunoYumeto/open-weights-research-helpers`, and **immediately resume WDDM-guarded 59-volume `QUEUE_4LANG_PRODUCTION.json` (`Cauchy_S1_V03 p0073+` + auto post-vol `CC0-1.0` CPU Specialist CNN audit)** per Floris's standing directive.
+
+
+---
+
+## Self-Check (`2026-12-27 09:14Z`, Iteration 6)
+
+- **Active GPU (`task-4181`, WDDM-safe Sort/Tag Pilot #1 — `Qwen/Qwen3-4B` `Apache-2.0` 4-bit NF4 QLoRA):**
+  - **Training & Held-Out Entity-Disjoint Evaluation COMPLETE (`1,373` train / `223` unseen val across `183` disjoint groups, `0` OOMs, `4.69 GB` peak training VRAM, `0` WDDM driver resets):**
+    - Zero-Shot `Qwen3-4B`: `overall_micro_f1 = 0.1933`, `mean_axis_f1 = 0.2102`, `parse_ok = 69.1%`.
+    - **Fine-Tuned `Qwen3-4B` QLoRA (`Ep 2`, `best/` saved):** **`overall_micro_f1 = 0.8836` (`+69.0 pp`)**, **`mean_axis_f1 = 0.8678` (`+65.8 pp`)**, `parse_ok = 95.1% (212/223)`:
+      - `role: 0.944` (exact `91.0%`), `stage: 0.942` (exact `89.2%`), `epistemic: 0.915` (exact `89.2%`), `training: 0.907` (exact `79.8%`), `verdict: 0.892` (exact `87.0%`), `check: 0.745` (exact `72.7%`), `domain: 0.731` (exact `71.3%`).
+  - **Public CC0 Starter Corpus Tagging IN PROGRESS (`200 / 400`, `~25–30 min` left):** Live `nvidia-smi` = **`6,844 / 16,376 MiB` (`41.8%` total VRAM, `9.53 GiB` free for Windows WDDM, `41°C`, `30.9 W`)**.
+- **Disk check:** `C:` `83.2 GB` free, `F:` `30.4 GB` free.
+- **Next actions queued immediately upon `task-4181` completion (~`09:40Z`):** (1) Direct OOD spot-check of `tagged_public_cc0_v1.jsonl` + inspect the `11` Ep-2 JSON parse misses; (2) **immediately launch WDDM-guarded 59-volume `QUEUE_4LANG_PRODUCTION.json` (`Cauchy_S1_V03 p0073+` + auto post-vol `CC0-1.0` CPU Specialist CNN audit)** per Floris's standing directive; (3) package & publish `sort_tag_pilot1_qwen3_4b_qlora` (`Apache-2.0`) + update `README.md` top plain-English capability summary on `KokunoYumeto/open-weights-research-helpers`.
+
+
+---
+
+## Sort/Tag Pilot #1 COMPLETE & OOD Audited (`Qwen/Qwen3-4B` `Apache-2.0` 4-bit QLoRA, `2026-12-27 09:47Z`)
+
+### Training & WDDM Telemetry (`runs/sort_tag_pilot1_qwen3_4b_qlora/best`, `task-4181`)
+- **Base & config:** `Qwen/Qwen3-4B` (**`Apache-2.0`**), 4-bit NF4 QLoRA (`r=16`, `33.03M` trainable = `1.48%`), `PagedAdamW8bit`, `use_reentrant=False`, `max_length=1024`, `BELOW_NORMAL_PRIORITY_CLASS`, `worker_cap=8500 MiB`.
+- **Runtime & WDDM safety:** `3h 35m` total (`1,373` train / `223` unseen entity-disjoint val across `183` groups + `400` public CC0 chunks), **`0` OOMs**, **`5.04 GB` peak training VRAM**, live total VRAM **`6,844–7,609 / 16,376 MiB (42–47%)`**, `0` `nvlddmkm` events.
+
+### Direct Audit — Gaps & OOD Failure First, Then In-Domain Verified Gain
+1. **CRITICAL OOD FAILURE CAUGHT ON `tomes_superstructure_tsv` (`data/sort_tag_stage0_v1/tagged_public_cc0_v1.jsonl`, `400` Stage 0 `public_cc0_safe` chunks):**
+   - Because all `1,373` training rows in `Fable Hunch Lineages` were mathematical claim/audit lineages (with **0** training examples of `verdict:not_applicable_ops_record`, `epistemic:status_or_inventory_record`, or `domain:project_ops_governance`), Pilot #1 **collapsed to training priors on OOD inventory TSVs**: predicting `stage:6_audit_catch` on `352/353` parsed chunks, `verdict:proved_as_stated` on `224/353`, and `check:T1_targeted_proof_check` on `231/353` (even on `ours_total=0` bibliography rows like `bakalov-kirillov-2000` and `SGA3_EN_1970_ONLY_FINISH`).
+   - OOD JSON `parse_ok` was `353/400 (88.2%)` (`47` truncated/empty JSONs at `max_new_tokens=160`). Mathematical topic routing partially transferred (e.g., `SER_ALPOGE_II_L_FUNCTIONS_papers -> domain:moonshine_l_functions`, `SP84_C13_149 -> domain:anabelian_sections`), **but Pilot #1 MUST NOT be used for OOD ops/inventory tagging until Pilot #2 adds ops/inventory & `conference_thread_turn` training examples + raises `max_new_tokens=220` + restores `use_cache=True` in eval!**
+2. **Verified In-Domain Entity-Disjoint Gain (`223` unseen val items across `183` disjoint groups, `0` label keys in prompt):**
+   - Zero-Shot `Qwen3-4B`: `overall_micro_f1 = 0.1933`, `mean_axis_f1 = 0.2102`, `parse_ok = 69.1%`.
+   - **Fine-Tuned `Qwen3-4B` QLoRA (`Ep 2`, `best/`):** **`overall_micro_f1 = 0.8836` (`+69.0 pp`)**, **`mean_axis_f1 = 0.8678` (`+65.8 pp`)**, `parse_ok = 95.1% (212/223)`:
+     - `role: 0.944` (`exact 91.0%`), `stage: 0.942` (`exact 89.2%`), `epistemic: 0.915` (`exact 89.2%`), `training: 0.907` (`exact 79.8%`), `verdict: 0.892` (`exact 87.0%`), `check: 0.745` (`exact 72.7%`), `domain: 0.731` (`exact 71.3%`).
+- **Immediate GPU Handover (`task-4229`, daemon, `0` idle GPU time):** Resumed WDDM-guarded 59-volume `QUEUE_4LANG_PRODUCTION.json` (`Cauchy_S1_V03 p0073+`, `dots_i3a_2bands` MIT, `prio_below_normal=True`, `worker_cap=9500 MiB`, auto post-volume `CC0-1.0` CPU Specialist CNN audit).

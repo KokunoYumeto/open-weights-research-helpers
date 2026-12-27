@@ -274,6 +274,8 @@ def generate_json_tags_batch(model, tok, prompts: list[str], max_new_tokens: int
 
 def eval_model_on_val(model, tok, val_items: list[dict], schema_axes: dict[str, list[str]], valid_vocab: dict[str, set[str]], tag: str, batch_size: int = 2) -> tuple[dict, float]:
     model.eval()
+    prev_cache = getattr(model.config, "use_cache", True)
+    model.config.use_cache = True
     t0 = time.perf_counter()
     ordered = sorted(val_items, key=lambda x: len(x["prompt"]))
     golds, preds = [], []
@@ -300,6 +302,7 @@ def eval_model_on_val(model, tok, val_items: list[dict], schema_axes: dict[str, 
     for ax in AXES:
         a = sc["per_axis"][ax]
         print(f"    {ax:10s}: micro={a['micro_f1']:.3f} macro={a['macro_f1']:.3f} exact={a['exact_match']:.3f}", flush=True)
+    model.config.use_cache = prev_cache
     return sc, time.perf_counter() - t0
 
 
@@ -402,6 +405,7 @@ def main():
 
     for ep in range(1, args.epochs + 1):
         m4.train()
+        m4.config.use_cache = False
         rng.shuffle(train_items)
         opt.zero_grad(set_to_none=True)
         losses, ooms = [], 0
