@@ -403,6 +403,9 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
                 continue
             if ar < 25 or not (0.45 * med_h <= h1 <= 1.20 * med_h) or not (0.30 * med_h <= w1 <= 1.55 * med_h):
                 continue
+            # Reject tall narrow radicals `\sqrt{}` (`w/h <= 0.62`, e.g., 25x43) vs real Didot `v`/`w` (`w/h >= 0.74`).
+            if w1 < 0.66 * h1:
+                continue
             xc, yc = x + 0.5 * w1, y + 0.5 * h1
             if any(px0 <= xc <= px1 and py0 <= yc <= py1 for px0, py0, px1, py1 in prose_boxes):
                 continue
@@ -789,7 +792,7 @@ def main() -> None:
     if flags_vis:
         # Sort so didot_0o and highest-confidence flags appear first on the visual inspection sheet
         flags_vis.sort(key=lambda x: (0 if x["kind"] == "0_vs_o" else (1 if x["kind"] == "accent" else 2), x["page"]))
-        _render_flag_sheet(flags_vis, args.out_dir / "specialist_cnn_audit_sheet.png", max_rows=80)
+        _render_flag_sheet(flags_vis, args.out_dir / "specialist_cnn_audit_sheet.png", max_rows=200)
     print(f"Saved audit ledger -> {out_json} (counts={summary['counts']})", flush=True)
 
 
