@@ -157,7 +157,20 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
         if cn > 0 or co > 0:
             vw_meta = {"tex_nu": cn, "tex_omega": co, "tex_v": mv, "tex_w": mw}
 
-    if skip_prose and (not check_didot_0o) and (not has_any_frac) and (vw_meta is None) and (not run_fraktur_page):
+    math_o_contexts = []
+    if check_didot_0o:
+        for mb in re.findall(r"\\\(.*?\\\)|\\\[.*?\\\]", tex, flags=re.S):
+            # Strip French ordinals (`1^{\text{o}}`, `2^{\mathrm{o}}`, `4^{o}`, `3^o`) and styled Fraktur/script `\mathfrak{o}`
+            # before stripping commands so they never trigger false isolated-math-`o` checks (while preserving `e^{o}`!).
+            cleaned = re.sub(r"\^\s*\{\s*\\(?:text|mathrm|rm|textrm)\s*\{\s*o\s*\}\s*\}", " ", mb)
+            cleaned = re.sub(r"(?<=[0-9])\s*\^\s*\{\s*o\s*\}|(?<=[0-9])\s*\^\s*o(?![A-Za-z])", " ", cleaned)
+            cleaned = re.sub(r"\\(?:mathfrak|mathcal|mathscr|mathbb|mathsf|mathbf)\s*\{\s*o\s*\}", " ", cleaned)
+            cleaned = re.sub(r"\\[A-Za-z]+", " ", cleaned)
+            for m in re.finditer(r"(?<![A-Za-z0-9])o(?![A-Za-z0-9])", cleaned):
+                ctx = cleaned[max(0, m.start() - 20) : min(len(cleaned), m.end() + 20)].replace("\n", " ").strip()
+                math_o_contexts.append(ctx)
+
+    if skip_prose and (not math_o_contexts) and (not has_any_frac) and (vw_meta is None) and (not run_fraktur_page):
         return {"page": page_num, "skipped": True}
 
     source = Path(source_s)
@@ -236,38 +249,97 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
                             })
 
     # 2. Isolated math `o` candidates in `.tex` (possible Gauthier-Villars oldstyle `0` misreads!)
-    math_o_contexts = []
     math_o_items = []
-    if check_didot_0o:
-        for mb in re.findall(r"\\\(.*?\\\)|\\\[.*?\\\]", tex, flags=re.S):
-            # Strip French ordinals (`1^{\text{o}}`, `2^{\mathrm{o}}`, `4^{o}`) and styled Fraktur/script `\mathfrak{o}`
-            # before stripping commands so they never trigger false isolated-math-`o` checks!
-            cleaned = re.sub(r"\^\s*\{\s*\\(?:text|mathrm|rm|textrm)\s*\{\s*o\s*\}\s*\}|\^\s*\{\s*o\s*\}", " ", mb)
-            cleaned = re.sub(r"\\(?:mathfrak|mathcal|mathscr|mathbb|mathsf|mathbf)\s*\{\s*o\s*\}", " ", cleaned)
-            cleaned = re.sub(r"\\[A-Za-z]+", " ", cleaned)
-            for m in re.finditer(r"(?<![A-Za-z0-9])o(?![A-Za-z0-9])", cleaned):
-                ctx = cleaned[max(0, m.start() - 20) : min(len(cleaned), m.end() + 20)].replace("\n", " ").strip()
-                math_o_contexts.append(ctx)
-        if math_o_contexts:
-            for ln in tsv_lines:
-                ly0, ly1 = ln["y0"], ln["y1"]
-                ltxt = " ".join(w["text"] for w in ln["words"])
-                for wi, w in enumerate(ln["words"]):
-                    tok = w["text"].strip(",.;:()[]")
-                    if tok in ("0", "o", "O"):
-                        if ly0 < 0.08 * H:
-                            continue
-                        x0, x1 = max(0, w["x0"] - 4), min(W, w["x1"] + 4)
-                        y0, y1 = max(0, w["y0"] - int(0.45 * med_h)), min(H, w["y1"] + int(0.35 * med_h))
-                        ccs = [c for c in E.merge_vertical_components(bw[y0:y1, x0:x1], x0, y0, med_h) if c["h"] >= 0.50 * med_h and c["w"] >= 0.35 * med_h]
-                        if len(ccs) == 1:
-                            cc = ccs[0]
-                            p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
-                            math_o_items.append({
-                                "page": page_num, "tess": w["text"], "line_txt": ltxt[:70],
-                                "tex_contexts": math_o_contexts[:4],
-                                "box": [cc["x"], cc["y"], cc["w"], cc["h"]], "patch": p2, "geo": g6,
-                            })
+    if math_o_contexts:
+        tess_boxes = []
+        for ln in tsv_lines:
+            ly0, ly1 = ln["y0"], ln["y1"]
+            ltxt = " ".join(w["text"] for w in ln["words"])
+            for wi, w in enumerate(ln["words"]):
+                tok = w["text"].strip(",.;:()[]")
+                if tok in ("0", "o", "O"):
+                    if ly0 < 0.08 * H:
+                        continue
+                    x0, x1 = max(0, w["x0"] - 4), min(W, w["x1"] + 4)
+                    y0, y1 = max(0, w["y0"] - int(0.45 * med_h)), min(H, w["y1"] + int(0.35 * med_h))
+                    ccs = [c for c in E.merge_vertical_components(bw[y0:y1, x0:x1], x0, y0, med_h) if c["h"] >= 0.50 * med_h and c["w"] >= 0.35 * med_h]
+                    if len(ccs) == 1:
+                        cc = ccs[0]
+                        p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
+                        b_item = [cc["x"], cc["y"], cc["w"], cc["h"]]
+                        tess_boxes.append(b_item)
+                        math_o_items.append({
+                            "page": page_num, "tess": w["text"], "line_txt": ltxt[:70],
+                            "tex_contexts": math_o_contexts[:4],
+                            "box": b_item, "patch": p2, "geo": g6,
+                        })
+        # Zero-Tesseract OpenCV round-loop fallback: catches centered display-equation `= 0`, `0 =`,
+        # `\equiv 0`, `\frac{0}{0}`, and `F(0)` that Tesseract TSV skips, while rejecting superscript
+        # ordinals (`h < 0.58*med_h`), multi-digit `10`/`20` (`gap < 0.45*med_h`), and asymmetric glyphs.
+        num_o, lab_o, st_o, _ = cv2.connectedComponentsWithStats(bw, connectivity=8)
+        char_boxes = []
+        for ci in range(1, num_o):
+            cx0, cy0, cw1, ch1, car = [int(v) for v in st_o[ci]]
+            if car >= 16 and ch1 >= 0.48 * med_h:
+                char_boxes.append((ci, cx0, cy0, cw1, ch1, cy0 + 0.5 * ch1))
+        line_ys_o = [(ln["y0"], ln["y1"]) for ln in tsv_lines]
+        for ci, cx0, cy0, cw1, ch1, ccy in char_boxes:
+            if cy0 < int(0.08 * H) or (cy0 + ch1) > int(0.93 * H):
+                continue
+            if not (0.58 * med_h <= ch1 <= 0.90 * med_h) or not (0.45 * med_h <= cw1 <= 1.15 * med_h):
+                continue
+            if not (0.60 <= (cw1 / float(max(1, ch1))) <= 1.25) or int(st_o[ci, cv2.CC_STAT_AREA]) < 40:
+                continue
+            ccx = cx0 + 0.5 * cw1
+            if any(tx - 4 <= ccx <= tx + tw + 4 and ty - 4 <= ccy <= ty + th + 4 for tx, ty, tw, th in tess_boxes):
+                continue
+            # Require >= 0.45*med_h horizontal clearance from character-height neighbors on the same row
+            # (exempting tall thin parens `(` / `)` so `F(0)` stays detectable while `10`/`20`/`on` drop).
+            min_l, min_r = 1e9, 1e9
+            row_y0, row_y1 = cy0, cy0 + ch1
+            for cj, bx, by, bw1, bh1, bcy in char_boxes:
+                if cj == ci or abs(bcy - ccy) > 0.55 * med_h:
+                    continue
+                if abs(bx - cx0) <= 6.0 * med_h:
+                    row_y0, row_y1 = min(row_y0, by), max(row_y1, by + bh1)
+                if bh1 >= 1.15 * med_h and bw1 <= 0.45 * bh1:
+                    continue
+                if bx + bw1 <= cx0 + 2:
+                    min_l = min(min_l, cx0 - (bx + bw1))
+                elif bx >= cx0 + cw1 - 2:
+                    min_r = min(min_r, bx - (cx0 + cw1))
+                else:
+                    min_l, min_r = 0.0, 0.0
+            if min_l < 0.45 * med_h or min_r < 0.45 * med_h:
+                continue
+            mask_o = (lab_o[cy0 : cy0 + ch1, cx0 : cx0 + cw1] == ci).astype(np.uint8) * 255
+            mpad = cv2.copyMakeBorder(mask_o, 2, 2, 2, 2, cv2.BORDER_CONSTANT, value=0)
+            cnts_o, hier_o = cv2.findContours(mpad, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+            if hier_o is None or not any(hier_o[0][k][3] != -1 and cv2.contourArea(cnts_o[k]) >= 6.0 for k in range(len(cnts_o))):
+                continue
+            raw_sub = gray[cy0 : cy0 + ch1, cx0 : cx0 + cw1].astype(np.float32)
+            bg_o = float(np.percentile(gray[max(0, cy0 - 6) : min(H, cy0 + ch1 + 6), max(0, cx0 - 6) : min(W, cx0 + cw1 + 6)], 90))
+            ink_o = np.clip(bg_o - raw_sub, 0.0, 255.0) * (mask_o > 0)
+            arr_o = ink_o - ink_o.mean()
+            denom_o = float(np.dot(arr_o.ravel(), arr_o.ravel())) + 1e-6
+            lr_o = float(np.dot(arr_o.ravel(), arr_o[:, ::-1].ravel()) / denom_o)
+            ud_o = float(np.dot(arr_o.ravel(), arr_o[::-1, :].ravel()) / denom_o)
+            if lr_o < 0.72 or ud_o < 0.72:
+                continue
+            ly0_o, ly1_o = row_y0, row_y1
+            for a, b in line_ys_o:
+                if a - 0.5 * med_h <= ccy <= b + 0.5 * med_h:
+                    ly0_o, ly1_o = a, b
+                    break
+            if (ly1_o - ly0_o) < 1.15 * ch1:
+                ly0_o = max(0, cy0 - int(0.35 * med_h))
+                ly1_o = min(H, cy0 + ch1 + int(0.15 * med_h))
+            p2, g6 = E.make_2ch_patch(gray, {"x": cx0, "y": cy0, "w": cw1, "h": ch1, "mask": mask_o}, med_h, ly0_o, ly1_o)
+            math_o_items.append({
+                "page": page_num, "tess": "cv2_fallback", "line_txt": "(display eq / OpenCV fallback)",
+                "tex_contexts": math_o_contexts[:4],
+                "box": [cx0, cy0, cw1, ch1], "patch": p2, "geo": g6,
+            })
 
     # 3. Wave 2 derivative-fraction bar extraction (numerator & denominator leftmost self-similar glyph)
     deriv_bars = []
@@ -527,12 +599,22 @@ def main() -> None:
             m_vw_veto, c_vw_veto = T.load_ensemble(MODELS_ROOT / "cauchy_didot_vw_greek_v1", device="cpu")
             if "didot_varpi" in c_vw_veto:
                 p_varpi_arr = T.ensemble_predict(m_vw_veto, X, G, device="cpu")[:, c_vw_veto.index("didot_varpi")]
+        by_pg_tess: dict[int, list[tuple[float, dict]]] = collections.defaultdict(list)
+        by_pg_fb: dict[int, list[tuple[float, dict]]] = collections.defaultdict(list)
         for idx_mo, (it, pr) in enumerate(zip(mo_all, probs)):
             p0 = float(pr[i0])
             if p0 >= args.zero_thresh:
                 # Reject Didot `\varpi` misread by Tesseract as `o`/`0` (measured chasm: real 0 <= 0.02 vs \varpi >= 0.79)
                 if p_varpi_arr is not None and float(p_varpi_arr[idx_mo]) >= 0.50:
                     continue
+                if it["tess"] == "cv2_fallback":
+                    by_pg_fb[it["page"]].append((p0, it))
+                else:
+                    by_pg_tess[it["page"]].append((p0, it))
+        for pg in sorted(set(by_pg_tess) | set(by_pg_fb)):
+            # Prefer Tesseract hits when present; activate OpenCV display-equation fallback (top 3/page) when Tesseract missed the page!
+            chosen = by_pg_tess[pg] if by_pg_tess[pg] else sorted(by_pg_fb[pg], key=lambda t: -t[0])[:3]
+            for p0, it in chosen:
                 rec = {
                     "page": it["page"], "tess": it["tess"], "p_oldstyle_0": round(p0, 5),
                     "box": it["box"], "line_txt": it["line_txt"], "tex_contexts": it["tex_contexts"],
