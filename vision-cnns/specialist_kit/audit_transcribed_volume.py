@@ -144,7 +144,9 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
 
     tex_deriv_counts, tex_deriv_examples = _count_tex_deriv_fracs(tex) if check_math_deriv else ({"partial": 0, "delta": 0, "math_d": 0}, [])
     has_any_frac = bool(re.search(r"\\(?:d|t)?frac\s*\{", tex)) if check_math_deriv else False
-    run_fraktur_page = bool(check_fraktur and not re.search(r"\\(?:mathfrak|mathcal|mathscr)\{[A-Za-z]\}", tex))
+    has_math = bool(re.search(r"\\\(|\\\[|\$", tex))
+    # Only audit pages that actually contain mathematics (skips marbled endpapers, title/stamp flyleaves, and color charts!)
+    run_fraktur_page = bool(check_fraktur and has_math and not re.search(r"\\(?:mathfrak|mathcal|mathscr)\{[A-Za-z]\}", tex))
 
     vw_meta = None
     if check_didot_vw:
@@ -160,13 +162,16 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
     math_o_contexts = []
     if check_didot_0o:
         for mb in re.findall(r"\\\(.*?\\\)|\\\[.*?\\\]", tex, flags=re.S):
-            # Strip French ordinals (`1^{\text{o}}`, `2^{\mathrm{o}}`, `4^{o}`, `3^o`) and styled Fraktur/script `\mathfrak{o}`
-            # before stripping commands so they never trigger false isolated-math-`o` checks (while preserving `e^{o}`!).
-            cleaned = re.sub(r"\^\s*\{\s*\\(?:text|mathrm|rm|textrm)\s*\{\s*o\s*\}\s*\}", " ", mb)
-            cleaned = re.sub(r"(?<=[0-9])\s*\^\s*\{\s*o\s*\}|(?<=[0-9])\s*\^\s*o(?![A-Za-z])", " ", cleaned)
+            # Strip prose-inside-math (`\text{...}`, `\textrm{...}`, `\mbox{...}`), French ordinals
+            # (`1\textsuperscript{o}`, `1^{\text{o}}`, `2^{\mathrm{o}}`, `4^{o}`, `3^o`), and styled `\mathfrak{o}`
+            # before scanning for isolated math `o` (preserving `e^{o}`, `F(o)`, `= o`, etc.).
+            cleaned = re.sub(r"\\textsuperscript\s*\{\s*o\s*\}", " ", mb)
+            cleaned = re.sub(r"\\(?:text|textrm|mbox)\s*\{[^{}]*\}", " ", cleaned)
+            cleaned = re.sub(r"\^\s*\{\s*\\(?:text|mathrm|rm|textrm)\s*\{\s*o\s*\}\s*\}", " ", cleaned)
+            cleaned = re.sub(r"(?<=[0-9])\s*\^\s*\{\s*o\s*\}|(?<=[0-9])\s*\^\s*o(?![A-Za-zÀ-ÖØ-öø-ÿ])", " ", cleaned)
             cleaned = re.sub(r"\\(?:mathfrak|mathcal|mathscr|mathbb|mathsf|mathbf)\s*\{\s*o\s*\}", " ", cleaned)
             cleaned = re.sub(r"\\[A-Za-z]+", " ", cleaned)
-            for m in re.finditer(r"(?<![A-Za-z0-9])o(?![A-Za-z0-9])", cleaned):
+            for m in re.finditer(r"(?<![A-Za-zÀ-ÖØ-öø-ÿ0-9])o(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])", cleaned):
                 ctx = cleaned[max(0, m.start() - 20) : min(len(cleaned), m.end() + 20)].replace("\n", " ").strip()
                 math_o_contexts.append(ctx)
 
@@ -383,6 +388,14 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
     if vw_meta is not None:
         num_cc, lab_cc, st_cc, _ = cv2.connectedComponentsWithStats(bw, connectivity=8)
         line_ys = [(ln["y0"], ln["y1"]) for ln in tsv_lines]
+        # Skip CCs inside confident 4+ letter strictly alphabetic prose words (e.g., italicized French 'dérivée',
+        # 'trouver', 'relatives', 'développement') while preserving math formulas like 'Au+Bv=0' or 'u^2+v^2'.
+        prose_boxes = [
+            (w["x0"] - 2, w["y0"] - 2, w["x1"] + 2, w["y1"] + 2)
+            for ln in tsv_lines
+            for w in ln["words"]
+            if w["conf"] >= 45 and re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ'-]{4,}", w["text"].strip(",.;:()[]"))
+        ]
         v_xs, v_gs, v_bxs = [], [], []
         for i in range(1, num_cc):
             x, y, w1, h1, ar = [int(v) for v in st_cc[i]]
@@ -390,7 +403,9 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
                 continue
             if ar < 25 or not (0.45 * med_h <= h1 <= 1.20 * med_h) or not (0.30 * med_h <= w1 <= 1.55 * med_h):
                 continue
-            yc = y + 0.5 * h1
+            xc, yc = x + 0.5 * w1, y + 0.5 * h1
+            if any(px0 <= xc <= px1 and py0 <= yc <= py1 for px0, py0, px1, py1 in prose_boxes):
+                continue
             ly0, ly1 = y, y + h1
             for a, b in line_ys:
                 if a - med_h <= yc <= b + med_h:
@@ -404,7 +419,7 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
 
     # 5. Wave 2c Fraktur / script capital detection on pages with zero \mathfrak/\mathcal/\mathscr in .tex
     frak_ccs = None
-    if run_fraktur_page:
+    if run_fraktur_page and med_h >= 20.0:
         num_f, lab_f, st_f, _ = cv2.connectedComponentsWithStats(bw, connectivity=8)
         line_ys = [(ln["y0"], ln["y1"]) for ln in tsv_lines]
         # Skip giant chapter/section title banners (>= 4 large capitals in one horizontal row)
@@ -607,6 +622,15 @@ def main() -> None:
                 # Reject Didot `\varpi` misread by Tesseract as `o`/`0` (measured chasm: real 0 <= 0.02 vs \varpi >= 0.79)
                 if p_varpi_arr is not None and float(p_varpi_arr[idx_mo]) >= 0.50:
                     continue
+                # Reject open-top upright `\omega` misread by Tesseract as `o,` (UD ~0.36 vs closed oldstyle 0 >=0.69)
+                raw_o = it["patch"][0]
+                ys_o, xs_o = np.nonzero(raw_o > 25)
+                if len(ys_o) >= 16:
+                    crop_o = raw_o[ys_o.min() : ys_o.max() + 1, xs_o.min() : xs_o.max() + 1].astype(np.float32)
+                    arr_o = crop_o - crop_o.mean()
+                    ud_o = float(np.dot(arr_o.ravel(), arr_o[::-1, :].ravel()) / (float(np.dot(arr_o.ravel(), arr_o.ravel())) + 1e-6))
+                    if ud_o < 0.60:
+                        continue
                 if it["tess"] == "cv2_fallback":
                     by_pg_fb[it["page"]].append((p0, it))
                 else:
