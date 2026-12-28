@@ -240,7 +240,11 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
     math_o_items = []
     if check_didot_0o:
         for mb in re.findall(r"\\\(.*?\\\)|\\\[.*?\\\]", tex, flags=re.S):
-            cleaned = re.sub(r"\\[A-Za-z]+", " ", mb)
+            # Strip French ordinals (`1^{\text{o}}`, `2^{\mathrm{o}}`, `4^{o}`) and styled Fraktur/script `\mathfrak{o}`
+            # before stripping commands so they never trigger false isolated-math-`o` checks!
+            cleaned = re.sub(r"\^\s*\{\s*\\(?:text|mathrm|rm|textrm)\s*\{\s*o\s*\}\s*\}|\^\s*\{\s*o\s*\}", " ", mb)
+            cleaned = re.sub(r"\\(?:mathfrak|mathcal|mathscr|mathbb|mathsf|mathbf)\s*\{\s*o\s*\}", " ", cleaned)
+            cleaned = re.sub(r"\\[A-Za-z]+", " ", cleaned)
             for m in re.finditer(r"(?<![A-Za-z0-9])o(?![A-Za-z0-9])", cleaned):
                 ctx = cleaned[max(0, m.start() - 20) : min(len(cleaned), m.end() + 20)].replace("\n", " ").strip()
                 math_o_contexts.append(ctx)
@@ -511,16 +515,24 @@ def main() -> None:
                 })
         print(f"[{time.time()-t0:.1f}s] turn_un_iso_v1 scored {len(un_all)} glyphs -> {len(flags_json['turn_un_flags'])} flags (p>={args.un_thresh})", flush=True)
 
-    # Score Pass C: cauchy_didot_0o_iso_v1 on pages with isolated math `o`
+    # Score Pass C: cauchy_didot_0o_iso_v1 on pages with isolated math `o` (cross-vetoed against \varpi via vw_greek_v1!)
     if args.didot_0o and mo_all:
         m_c0, c_c0 = T.load_ensemble(MODELS_ROOT / "cauchy_didot_0o_iso_v1", device="cpu")
         X = np.stack([x["patch"][0:1] for x in mo_all], axis=0)
         G = np.stack([x["geo"] for x in mo_all], axis=0)
         probs = T.ensemble_predict(m_c0, X, G, device="cpu")
         i0 = c_c0.index("oldstyle_0")
-        for it, pr in zip(mo_all, probs):
+        p_varpi_arr = None
+        if (MODELS_ROOT / "cauchy_didot_vw_greek_v1" / "round2" / "net_2.pt").exists():
+            m_vw_veto, c_vw_veto = T.load_ensemble(MODELS_ROOT / "cauchy_didot_vw_greek_v1", device="cpu")
+            if "didot_varpi" in c_vw_veto:
+                p_varpi_arr = T.ensemble_predict(m_vw_veto, X, G, device="cpu")[:, c_vw_veto.index("didot_varpi")]
+        for idx_mo, (it, pr) in enumerate(zip(mo_all, probs)):
             p0 = float(pr[i0])
             if p0 >= args.zero_thresh:
+                # Reject Didot `\varpi` misread by Tesseract as `o`/`0` (measured chasm: real 0 <= 0.02 vs \varpi >= 0.79)
+                if p_varpi_arr is not None and float(p_varpi_arr[idx_mo]) >= 0.50:
+                    continue
                 rec = {
                     "page": it["page"], "tess": it["tess"], "p_oldstyle_0": round(p0, 5),
                     "box": it["box"], "line_txt": it["line_txt"], "tex_contexts": it["tex_contexts"],
@@ -625,6 +637,22 @@ def main() -> None:
             dark_idx = np.flatnonzero(dark)
             pr = T.ensemble_predict(m_fr, x1n, Gp[dark], device="cpu")
             hi_local = np.flatnonzero((pr.argmax(1) == 0) & (pr[:, 0] >= args.fraktur_thresh))
+            # Filter out bilaterally symmetric bold Roman/small-caps `O` headings (tight-cropped to ink
+            # bbox so 1px padding shifts don't break symmetry; real Fraktur LR<=0.44/UD<=0.61 vs O >=0.91)
+            kept_local = []
+            for hl in hi_local:
+                raw_a = x1n[hl, 0]
+                ys, xs = np.nonzero(raw_a > 25)
+                if len(ys) >= 16:
+                    crop = raw_a[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1].astype(np.float32)
+                    arr = crop - crop.mean()
+                    denom = float(np.dot(arr.ravel(), arr.ravel())) + 1e-6
+                    lr_c = float(np.dot(arr.ravel(), arr[:, ::-1].ravel()) / denom)
+                    ud_c = float(np.dot(arr.ravel(), arr[::-1, :].ravel()) / denom)
+                    if lr_c >= 0.85 and ud_c >= 0.85:
+                        continue
+                kept_local.append(hl)
+            hi_local = np.array(kept_local, dtype=np.int64)
             if len(hi_local):
                 hi_local = hi_local[np.argsort(-pr[hi_local, 0])]
                 top_l = hi_local[0]
