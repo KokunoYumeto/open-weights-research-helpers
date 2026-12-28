@@ -1,8 +1,10 @@
 # Live Status & Working Notes
 
-**Last synchronized:** 2026-12-27 23:12 UTC (`Gemini 4 Neon at extra high effort`, coordinated across sibling OCR/CNN and curation tracks)
+**Last synchronized:** 2026-12-28 03:16 UTC (`Gemini 4 Neon at extra high effort`, coordinated across sibling OCR/CNN and curation tracks)
 
-## 1. Major Verified Milestones (27 Dec 2026)
+## 1. Major Verified Milestones (27–28 Dec 2026)
+- **3 Complete Cauchy *Œuvres* Volumes (`1,424` Pages) Transcribed Locally at `$0` API Cost + Hands-Free 6-Specialist CPU CNN Audit:**
+  - **`Cauchy S1 V03` (`476/476` pages, `dots_i3a_2bands` `MIT`):** Completed with `1.68%` raw anomalies (`8/476`; `4/450 = 0.89%` body-page loops, `7.67 GB` peak VRAM, `0` `nvlddmkm` events) and automatically triggered the 6-specialist `CC0-1.0` CPU auditor (`1,493s`, `0 MiB` VRAM, `456` pages audited, `10` total flags): **`5/5 (100%)`** Didot `$v \to \nu$` pages (`26` real symbols on `p0020/96/234/455/457`), **`1/1 (100%)`** accent catch (`p0391` `précèdent` across `18,070` glyphs), **`0`** `turn_un` FPs (`13,388` glyphs), **`0`** `math_deriv` FPs (`83` bars); `4` informative FPs visually identified (`3` Greek `\varpi/\omega` misread by Tesseract as `o/0` on `didot_0o`, `1` bold heading Roman `O` on `fraktur`). Total verified full volumes: `Cauchy S1 V01` (`536`) + `V02` (`412`) + `V03` (`476`) = **`1,424` pages**.
 - **Local Offline Math-Reasoning & 38,159-Doc Primary-Source RAG Workbench COMPLETE (`ministral3_8b_pure_cpt_qlora`, `Apache-2.0`, Release [`v0.8.0-math-ministral3-8b-cpt`](https://github.com/KokunoYumeto/open-weights-research-helpers/releases/tag/v0.8.0-math-ministral3-8b-cpt)):**
   - Built strictly leak-free 5-track `math_reasoning_v2` (`5,346` train / `548` val, `zero_leakage_verified: true`, `prose_index == 0` & `Circulation.tsv == 0`) over OpenAI's [`openai/math`](https://github.com/openai/math) (`Apache-2.0`, commit `0364b3e0`, `13,349/13,349` source files) and local verified `CC0-1.0` mathematical proofs, refutations, and argument chains.
   - **Direct qualitative audits saved us from publishing broken recipes:** Pilot #1 (`3B` synthetic `[THINK]`) lobotomized scratchpad reasoning, and Pilot #2 (`8B` mixed `CPT + 266 chat_think` rows) hijacked open-ended `[INST]` prompts with `**Resolution (...):**` template bleed. Both were held off release.
@@ -19,7 +21,7 @@
   - Verified **`0` `nvlddmkm` driver resets** across `>24` continuous hours of local training, RAG evaluation, and bulk OCR; cleanly stopped `Ministral-3-14B` 4-doc prefill at `9.94 GiB` with `4.75 GiB` still free for Windows WDDM.
 
 ## 2. Currently Running Unattended on RTX 4080 SUPER
-- **Active GPU job:** Continuous unattended 59-volume ex-Euler/ex-Germain bulk OCR (`QUEUE_4LANG_PRODUCTION.json`, `dots_i3a_2bands` `MIT`, resumed cleanly at `[2/59]` **`Cauchy_S1_V03` `p0213/476+`**, WDDM-guarded `prio_below_normal=True`, `worker_cap = 9500 MiB`, auto-spawning the full 6-specialist `CC0-1.0` CPU auditor `--math-deriv --fraktur --didot-0o --didot-vw` after every completed volume).
+- **Active GPU job:** Continuous unattended 59-volume ex-Euler/ex-Germain bulk OCR (`QUEUE_4LANG_PRODUCTION.json`, `dots_i3a_2bands` `MIT`, completed `[2/59]` `Cauchy_S1_V03` `476/476` + auto 6-specialist CPU CNN audit, now actively running `[3/59]` **`Cauchy_S1_V04` `p0091/548+`**, WDDM-guarded `prio_below_normal=True`, `worker_cap = 9500 MiB`).
 
 ## 3. Known Open Gaps
 - **Math-reasoning suite:** Always pair `Ministral-3-8B` with `--rag-db` for exact 2026 citations/formulas (cold parametric weights confabulate niche definitions); 4-bit + LoRA runs ~`1.8×` slower than unadapted 4-bit base; `Ministral-3-14B` requires `--rag-k 2` or GGUF partial CPU offload to stay within `<= 12 GiB` total VRAM on a 16 GB WDDM display GPU.
