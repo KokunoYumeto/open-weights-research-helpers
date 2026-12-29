@@ -145,8 +145,11 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
     tex_deriv_counts, tex_deriv_examples = _count_tex_deriv_fracs(tex) if check_math_deriv else ({"partial": 0, "delta": 0, "math_d": 0}, [])
     has_any_frac = bool(re.search(r"\\(?:d|t)?frac\s*\{", tex)) if check_math_deriv else False
     has_math = bool(re.search(r"\\\(|\\\[|\$", tex))
-    # Only audit pages that actually contain mathematics (skips marbled endpapers, title/stamp flyleaves, and color charts!)
-    run_fraktur_page = bool(check_fraktur and has_math and not re.search(r"\\(?:mathfrak|mathcal|mathscr)\{[A-Za-z]\}", tex))
+    # Only audit real math body pages (skips marbled endpapers, title/stamp flyleaves, and Google Books Color Charts!)
+    run_fraktur_page = bool(
+        check_fraktur and has_math and len(tex.strip()) >= 200 and "Color Chart" not in tex
+        and not re.search(r"\\(?:mathfrak|mathcal|mathscr)\{[A-Za-z]\}", tex)
+    )
 
     vw_meta = None
     if check_didot_vw:
