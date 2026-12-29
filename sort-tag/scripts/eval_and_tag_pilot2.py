@@ -95,6 +95,7 @@ def tag_corpus_clean(
     max_record_tokens: int = 620,
     max_new_tokens: int = 256,
     limit: int = 0,
+    resume: bool = False,
 ) -> dict:
     base, tok = p1.load_lm(base_path, load_4bit=True)
     tagger = PeftModel.from_pretrained(base, str(adapter_dir)).eval()
@@ -118,10 +119,41 @@ def tag_corpus_clean(
         parse_ok = 0
         t0 = time.perf_counter()
         out_p = stage0_dir / out_name
+        done_ids: set[str] = set()
+        valid_existing_lines: list[str] = []
 
-        with out_p.open("w", encoding="utf-8") as fout:
-            for s in range(0, len(rows_sorted), batch_size):
-                chunk = rows_sorted[s : min(len(rows_sorted), s + batch_size)]
+        if resume and out_p.exists():
+            for raw_line in out_p.read_text(encoding="utf-8").splitlines():
+                raw_line = raw_line.strip()
+                if not raw_line:
+                    continue
+                try:
+                    prev = json.loads(raw_line)
+                except Exception:
+                    continue
+                pid = prev.get("id")
+                if not pid or pid in done_ids:
+                    continue
+                done_ids.add(pid)
+                valid_existing_lines.append(json.dumps(prev, ensure_ascii=False))
+                pred = prev.get("predicted_tags") or {}
+                if any(pred.values()):
+                    parse_ok += 1
+                b = prev.get("bucket", "unknown")
+                for ax, vs in pred.items():
+                    for v in vs:
+                        by_bucket_ax[b][ax][v] += 1
+            if valid_existing_lines:
+                out_p.write_text("\n".join(valid_existing_lines) + "\n", encoding="utf-8")
+                print(f"  [RESUME {in_name}] Kept {len(done_ids)} valid existing rows; remaining={len(rows_sorted) - len(done_ids)}", flush=True)
+
+        todo = [r for r in rows_sorted if r["id"] not in done_ids]
+        mode = "a" if (resume and valid_existing_lines) else "w"
+        already_n = len(done_ids) if (resume and valid_existing_lines) else 0
+
+        with out_p.open(mode, encoding="utf-8") as fout:
+            for s in range(0, len(todo), batch_size):
+                chunk = todo[s : min(len(todo), s + batch_size)]
                 prs = []
                 for ch in chunk:
                     prefix = ""
@@ -153,17 +185,22 @@ def tag_corpus_clean(
                             if k in ch:
                                 rec_out[k] = ch[k]
                     fout.write(json.dumps(rec_out, ensure_ascii=False) + "\n")
-                done = min(len(rows_sorted), s + batch_size)
-                if done % 240 < batch_size or done == len(rows_sorted):
-                    print(f"  [TAG {in_name}] {done}/{len(rows_sorted)} | parse_ok={parse_ok}/{done} | {time.perf_counter()-t0:.0f}s", flush=True)
+                fout.flush()
+                done_new = min(len(todo), s + batch_size)
+                done_total = already_n + done_new
+                if done_new % 120 < batch_size or done_new == len(todo):
+                    rate = (time.perf_counter() - t0) / max(1, done_new)
+                    print(f"  [TAG {in_name}] {done_total}/{len(rows_sorted)} (+{done_new}) | parse_ok={parse_ok}/{done_total} | {time.perf_counter()-t0:.0f}s ({rate:.2f}s/ch)", flush=True)
                 wddm_yield(0.06, empty_cache=True)
 
         reports[in_name] = {
             "out_file": str(out_p),
             "n_tagged": len(rows_sorted),
+            "n_resumed": already_n,
+            "n_new": len(todo),
             "parse_ok_rate": round(parse_ok / max(1, len(rows_sorted)), 4),
             "elapsed_sec": round(time.perf_counter() - t0, 1),
-            "sec_per_chunk": round((time.perf_counter() - t0) / max(1, len(rows_sorted)), 2),
+            "sec_per_new_chunk": round((time.perf_counter() - t0) / max(1, len(todo)), 2),
             "by_bucket_axis_top5": {
                 b: {ax: dict(cnt.most_common(5)) for ax, cnt in axm.items()}
                 for b, axm in by_bucket_ax.items()
@@ -183,7 +220,7 @@ def main():
     ap.add_argument("--dataset-dir", type=Path, default=home / "Documents/local_math_ocr_lab_20261225/data/sort_tag_pilot2_dataset")
     ap.add_argument("--stage0-dir", type=Path, default=home / "Documents/local_math_ocr_lab_20261225/data/sort_tag_stage0_v2")
     ap.add_argument("--schema", type=Path, default=home / "Documents/open-weights-research-helpers/sort-tag/tags_schema_v2.1.json")
-    ap.add_argument("--base-model", type=Path, default=Path(r"F:\user\Documents\ag_reader\gemini\hf_models\Qwen__Qwen3-4B"))
+    ap.add_argument("--base-model", type=str, default=os.environ.get("QWEN3_4B_PATH", "Qwen/Qwen3-4B"))
     ap.add_argument("--pilot1-adapter", type=Path, default=home / "Documents/local_math_ocr_lab_20261225/runs/sort_tag_pilot1_qwen3_4b_qlora/best")
     ap.add_argument("--pilot2-dir", type=Path, default=home / "Documents/local_math_ocr_lab_20261225/runs/sort_tag_pilot2_qwen3_4b_qlora")
     ap.add_argument("--out-json", type=Path, default=home / "Documents/local_math_ocr_lab_20261225/runs/sort_tag_pilot2_qwen3_4b_qlora/clean_4track_eval_and_tag.json")
@@ -192,14 +229,30 @@ def main():
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--worker-cap-mib", type=int, default=9000)
     ap.add_argument("--tag-stage0", action="store_true", default=False)
+    ap.add_argument("--tag-only", action="store_true", default=False, help="Skip val re-eval and run tag_corpus_clean directly using pilot2_dir/best")
+    ap.add_argument("--resume", action="store_true", default=False, help="Resume tagging from existing valid JSONL output rows")
     ap.add_argument("--tag-limit", type=int, default=0)
     args = ap.parse_args()
 
     apply_wddm_guard(hard_worker_cap_mib=args.worker_cap_mib)
     schema_axes = p1.load_schema(args.schema)
     valid_vocab = {ax: set(vals) for ax, vals in schema_axes.items()}
+    bm_path = Path(args.base_model)
+    base_path = p1.resolve_cached_snapshot(bm_path) if bm_path.exists() else args.base_model
+
+    if args.tag_only:
+        best_dir = args.pilot2_dir / "best"
+        rep = tag_corpus_clean(
+            base_path, best_dir, args.stage0_dir, schema_axes, valid_vocab,
+            actor_tag="actor:local_qwen3_4b_tagger",
+            batch_size=args.batch_size, max_record_tokens=args.max_record_tokens,
+            max_new_tokens=args.max_new_tokens, limit=args.tag_limit, resume=args.resume,
+        )
+        args.out_json.write_text(json.dumps({"adapter": str(best_dir), "stage0_v2_tagging": rep}, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"[TAG ONLY COMPLETE] Saved -> {args.out_json}", flush=True)
+        return
+
     val_raw = [json.loads(l) for l in (args.dataset_dir / "val.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    base_path = p1.resolve_cached_snapshot(args.base_model)
 
     out = {
         "max_record_tokens": args.max_record_tokens,
@@ -233,7 +286,7 @@ def main():
             base_path, best_p2_dir, args.stage0_dir, schema_axes, valid_vocab,
             actor_tag="actor:local_qwen3_4b_tagger",
             batch_size=args.batch_size, max_record_tokens=args.max_record_tokens,
-            max_new_tokens=args.max_new_tokens, limit=args.tag_limit,
+            max_new_tokens=args.max_new_tokens, limit=args.tag_limit, resume=args.resume,
         )
 
     args.out_json.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -1,0 +1,414 @@
+{
+  "adapter": "v0.6.0-sort-tag-pilot2 (Qwen/Qwen3-4B 4-bit NF4 QLoRA)",
+  "stage0_v2_tagging": {
+    "public_cc0_safe.jsonl": {
+      "out_file": "tagged_public_cc0_v2.jsonl",
+      "n_tagged": 4061,
+      "n_resumed": 1400,
+      "n_new": 2661,
+      "parse_ok_rate": 1.0,
+      "elapsed_sec": 3593.5,
+      "sec_per_new_chunk": 1.35,
+      "by_bucket_axis_top5": {
+        "what_we_have_md": {
+          "domain": {
+            "domain:project_ops_governance": 392,
+            "domain:translation_glossary_tooling": 336,
+            "domain:s6_complex_geometry": 11,
+            "domain:derivateurs_localizers": 7,
+            "domain:algebraic_geometry_general": 5
+          },
+          "stage": {
+            "stage:1_first_pass_notes": 742,
+            "stage:6_audit_catch": 9,
+            "stage:4_prompt_routing": 8,
+            "stage:2_conference_debate": 6,
+            "stage:7_tome_resolution": 6
+          },
+          "role": {
+            "role:corpus_curator_tagger": 745,
+            "role:orchestrator_router": 8,
+            "role:independent_referee": 8,
+            "role:conference_debater": 6,
+            "role:hunch_generator": 5
+          },
+          "epistemic": {
+            "epistemic:status_or_inventory_record": 745,
+            "epistemic:theorem_claim": 7,
+            "epistemic:guess": 5,
+            "epistemic:open_disagreement": 4,
+            "epistemic:working_question": 2
+          },
+          "verdict": {
+            "verdict:not_applicable_ops_record": 745,
+            "verdict:proved_as_stated": 12,
+            "verdict:open_after_run": 4,
+            "verdict:untested_open": 2,
+            "verdict:routed_pending_claim_audit": 1
+          },
+          "check": {
+            "check:T0_unchecked": 751,
+            "check:T1_targeted_proof_check": 12,
+            "check:T6_exposure_only": 1,
+            "check:T7_refuted_or_bug_caught": 1
+          },
+          "training": {
+            "training:corpus_sorting_and_routing": 744,
+            "training:antisycophancy_calibration": 8,
+            "training:cross_model_verification": 8,
+            "training:multi_agent_debate": 6,
+            "training:abductive_hunch_generation": 5
+          }
+        },
+        "fable_hunch_docs": {
+          "domain": {
+            "domain:project_ops_governance": 31,
+            "domain:translation_glossary_tooling": 9,
+            "domain:ocr_vision_tooling": 4,
+            "domain:gt_teichmuller": 2,
+            "domain:moonshine_l_functions": 1
+          },
+          "stage": {
+            "stage:1_first_pass_notes": 45,
+            "stage:3_hunch_proposal": 3,
+            "stage:5_pro_grind": 3,
+            "stage:7_tome_resolution": 3,
+            "stage:6_audit_catch": 3
+          },
+          "role": {
+            "role:corpus_curator_tagger": 44,
+            "role:hunch_generator": 3,
+            "role:prover_grinder": 3,
+            "role:self_supervised_ml_builder": 2,
+            "role:conference_debater": 1
+          },
+          "epistemic": {
+            "epistemic:status_or_inventory_record": 44,
+            "epistemic:guess": 2,
+            "epistemic:counterexample_refutation": 1,
+            "epistemic:theorem_claim": 1
+          },
+          "verdict": {
+            "verdict:not_applicable_ops_record": 44,
+            "verdict:proved_as_stated": 4
+          },
+          "check": {
+            "check:T0_unchecked": 44,
+            "check:T1_targeted_proof_check": 4
+          },
+          "training": {
+            "training:corpus_sorting_and_routing": 44,
+            "training:abductive_hunch_generation": 2,
+            "training:hunch_to_proof_trajectory": 2,
+            "training:antisycophancy_calibration": 2,
+            "training:multi_agent_debate": 1
+          }
+        },
+        "training_data_20261118": {
+          "domain": {
+            "domain:project_ops_governance": 9,
+            "domain:translation_glossary_tooling": 1
+          },
+          "stage": {
+            "stage:1_first_pass_notes": 10
+          },
+          "role": {
+            "role:corpus_curator_tagger": 10
+          },
+          "epistemic": {
+            "epistemic:status_or_inventory_record": 10
+          },
+          "verdict": {
+            "verdict:not_applicable_ops_record": 10
+          },
+          "check": {
+            "check:T0_unchecked": 10
+          },
+          "training": {
+            "training:corpus_sorting_and_routing": 10
+          }
+        },
+        "codex_ops_tsv": {
+          "domain": {
+            "domain:project_ops_governance": 115
+          },
+          "stage": {
+            "stage:1_first_pass_notes": 87,
+            "stage:4_prompt_routing": 28
+          },
+          "role": {
+            "role:corpus_curator_tagger": 115,
+            "role:orchestrator_router": 28
+          },
+          "epistemic": {
+            "epistemic:status_or_inventory_record": 115
+          },
+          "verdict": {
+            "verdict:not_applicable_ops_record": 115
+          },
+          "check": {
+            "check:T0_unchecked": 115
+          },
+          "training": {
+            "training:corpus_sorting_and_routing": 115
+          }
+        },
+        "training_data_20261115": {
+          "domain": {
+            "domain:project_ops_governance": 38,
+            "domain:translation_glossary_tooling": 7
+          },
+          "stage": {
+            "stage:1_first_pass_notes": 45
+          },
+          "role": {
+            "role:corpus_curator_tagger": 45
+          },
+          "epistemic": {
+            "epistemic:status_or_inventory_record": 45
+          },
+          "verdict": {
+            "verdict:not_applicable_ops_record": 45
+          },
+          "check": {
+            "check:T0_unchecked": 45
+          },
+          "training": {
+            "training:corpus_sorting_and_routing": 45
+          }
+        },
+        "external_audits_tsv": {
+          "domain": {
+            "domain:algebraic_geometry_general": 92,
+            "domain:motives_hodge_cycles": 6,
+            "domain:anabelian_sections": 6,
+            "domain:derivateurs_localizers": 4,
+            "domain:number_theory_forms": 3
+          },
+          "stage": {
+            "stage:6_audit_catch": 117
+          },
+          "role": {
+            "role:independent_referee": 117,
+            "role:adversarial_bug_hunter": 84
+          },
+          "epistemic": {
+            "epistemic:counterexample_refutation": 73,
+            "epistemic:theorem_claim": 43,
+            "epistemic:working_question": 1
+          },
+          "verdict": {
+            "verdict:refuted_counterexample": 71,
+            "verdict:proved_as_stated": 40,
+            "verdict:refuted_repaired": 3,
+            "verdict:proved_modified": 3
+          },
+          "check": {
+            "check:T7_refuted_or_bug_caught": 74,
+            "check:T1_targeted_proof_check": 43
+          },
+          "training": {
+            "training:cross_model_verification": 117,
+            "training:refutation_and_repair": 76,
+            "training:antisycophancy_calibration": 10
+          }
+        },
+        "tomes_ops_inventory_tsv": {
+          "domain": {
+            "domain:project_ops_governance": 473,
+            "domain:derivateurs_localizers": 1
+          },
+          "stage": {
+            "stage:1_first_pass_notes": 462,
+            "stage:4_prompt_routing": 12,
+            "stage:2_conference_debate": 1,
+            "stage:6_audit_catch": 1,
+            "stage:7_tome_resolution": 1
+          },
+          "role": {
+            "role:corpus_curator_tagger": 473,
+            "role:orchestrator_router": 12,
+            "role:conference_debater": 1
+          },
+          "epistemic": {
+            "epistemic:status_or_inventory_record": 473,
+            "epistemic:open_disagreement": 1
+          },
+          "verdict": {
+            "verdict:not_applicable_ops_record": 473,
+            "verdict:refuted_counterexample": 1
+          },
+          "check": {
+            "check:T0_unchecked": 473,
+            "check:T7_refuted_or_bug_caught": 1
+          },
+          "training": {
+            "training:corpus_sorting_and_routing": 473,
+            "training:multi_agent_debate": 1,
+            "training:refutation_and_repair": 1
+          }
+        },
+        "tomes_superstructure_tsv": {
+          "domain": {
+            "domain:project_ops_governance": 1491,
+            "domain:s6_complex_geometry": 416,
+            "domain:algebraic_geometry_general": 121,
+            "domain:derivateurs_localizers": 119,
+            "domain:anabelian_sections": 79
+          },
+          "stage": {
+            "stage:1_first_pass_notes": 1434,
+            "stage:6_audit_catch": 976,
+            "stage:7_tome_resolution": 157,
+            "stage:5_pro_grind": 125,
+            "stage:3_hunch_proposal": 42
+          },
+          "role": {
+            "role:corpus_curator_tagger": 1494,
+            "role:independent_referee": 817,
+            "role:adversarial_bug_hunter": 146,
+            "role:cross_tome_synthesizer": 107,
+            "role:prover_grinder": 72
+          },
+          "epistemic": {
+            "epistemic:status_or_inventory_record": 1493,
+            "epistemic:theorem_claim": 599,
+            "epistemic:counterexample_refutation": 177,
+            "epistemic:calibration_failure": 135,
+            "epistemic:working_question": 45
+          },
+          "verdict": {
+            "verdict:not_applicable_ops_record": 1493,
+            "verdict:proved_as_stated": 644,
+            "verdict:routed_pending_claim_audit": 132,
+            "verdict:refuted_repaired": 128,
+            "verdict:refuted_counterexample": 64
+          },
+          "check": {
+            "check:T0_unchecked": 1495,
+            "check:T1_targeted_proof_check": 657,
+            "check:T7_refuted_or_bug_caught": 190,
+            "check:T6_exposure_only": 130,
+            "check:T5_in_run_self_audit": 14
+          },
+          "training": {
+            "training:corpus_sorting_and_routing": 1493,
+            "training:cross_model_verification": 818,
+            "training:antisycophancy_calibration": 738,
+            "training:refutation_and_repair": 212,
+            "training:negative_failure_mode": 139
+          }
+        }
+      }
+    },
+    "conference_threads_public_cc0.jsonl": {
+      "out_file": "tagged_conference_threads_v2.jsonl",
+      "n_tagged": 358,
+      "n_resumed": 0,
+      "n_new": 358,
+      "parse_ok_rate": 1.0,
+      "elapsed_sec": 316.6,
+      "sec_per_new_chunk": 0.88,
+      "by_bucket_axis_top5": {
+        "conference_threads": {
+          "domain": {
+            "domain:derivateurs_localizers": 223,
+            "domain:anabelian_sections": 131,
+            "domain:project_ops_governance": 4
+          },
+          "stage": {
+            "stage:2_conference_debate": 358,
+            "stage:4_prompt_routing": 9
+          },
+          "role": {
+            "role:conference_debater": 358,
+            "role:orchestrator_router": 15
+          },
+          "epistemic": {
+            "epistemic:working_question": 239,
+            "epistemic:open_disagreement": 119
+          },
+          "verdict": {
+            "verdict:routed_pending_claim_audit": 358
+          },
+          "check": {
+            "check:T0_unchecked": 358
+          },
+          "training": {
+            "training:multi_agent_debate": 358
+          }
+        }
+      }
+    },
+    "codex_gemini_conference_turns.jsonl": {
+      "out_file": "tagged_codex_gemini_turns_v2.jsonl",
+      "n_tagged": 46,
+      "n_resumed": 0,
+      "n_new": 46,
+      "parse_ok_rate": 1.0,
+      "elapsed_sec": 46.8,
+      "sec_per_new_chunk": 1.02,
+      "by_bucket_axis_top5": {
+        "codex_gemini_conference": {
+          "domain": {
+            "domain:project_ops_governance": 35,
+            "domain:derivateurs_localizers": 7,
+            "domain:algebraic_geometry_general": 3,
+            "domain:fermat_selmer": 1
+          },
+          "stage": {
+            "stage:6_audit_catch": 41,
+            "stage:1_first_pass_notes": 5,
+            "stage:7_tome_resolution": 1
+          },
+          "role": {
+            "role:corpus_curator_tagger": 35,
+            "role:independent_referee": 10,
+            "role:adversarial_bug_hunter": 1,
+            "role:cross_tome_synthesizer": 1
+          },
+          "epistemic": {
+            "epistemic:status_or_inventory_record": 35,
+            "epistemic:theorem_claim": 6,
+            "epistemic:working_question": 3,
+            "epistemic:counterexample_refutation": 1,
+            "epistemic:calibration_failure": 1
+          },
+          "verdict": {
+            "verdict:not_applicable_ops_record": 35,
+            "verdict:proved_as_stated": 6,
+            "verdict:routed_pending_claim_audit": 3,
+            "verdict:refuted_counterexample": 1,
+            "verdict:split_partial": 1
+          },
+          "check": {
+            "check:T4_checked_in_use": 30,
+            "check:T0_unchecked": 7,
+            "check:T1_targeted_proof_check": 7,
+            "check:T7_refuted_or_bug_caught": 1,
+            "check:T6_exposure_only": 1
+          },
+          "training": {
+            "training:corpus_sorting_and_routing": 35,
+            "training:cross_model_verification": 10,
+            "training:antisycophancy_calibration": 7,
+            "training:refutation_and_repair": 1,
+            "training:negative_failure_mode": 1
+          }
+        }
+      }
+    }
+  },
+  "audit_verified_utc": "2026-12-29T18:24:00Z",
+  "audit_checks": {
+    "total_records": 4465,
+    "exact_1to1_id_match": true,
+    "bad_vocab_count": 0,
+    "privacy_or_path_leak_count": 0,
+    "conference_metadata_intact": "404/404",
+    "known_imperfections": [
+      "29/4061 (0.71%) public_cc0_safe rows had 6/7 axes populated (19 missing stage on GEMINI_G1_ALL_461_RUNS_SUPERSTRUCTURE.tsv, 9 missing epistemic on GLOBAL_03_OUR_HEADLINE_SETTLEMENTS_AND_DEPENDENCIES.tsv, 1 missing training)",
+      "46-row codex_gemini_conference_turns.jsonl (unseen coordination-handoff format outside Pilot #2 training tracks) over-assigned stage:6_audit_catch (41/46) and check:T4_checked_in_use (30/46) on 35 ops/meta turns; target for Pilot #3"
+    ]
+  }
+}
