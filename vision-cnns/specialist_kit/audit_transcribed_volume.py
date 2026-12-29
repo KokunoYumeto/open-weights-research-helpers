@@ -246,7 +246,8 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
                             })
                 if gw_un and len(ccs) == len(gw_un):
                     for idx, (ch, cc) in enumerate(zip(gw_un, ccs)):
-                        if ch in ("u", "n"):
+                        # Skip wide 3-legged `m` boxes (`w/h > 1.35`, e.g., italic 'maximum') misaligned onto `u`/`n`.
+                        if ch in ("u", "n") and cc["w"] <= 1.35 * cc["h"]:
                             p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
                             un_items.append({
                                 "page": page_num, "word": gw_un, "char_idx": idx, "draft_char": ch,
