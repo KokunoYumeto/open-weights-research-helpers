@@ -408,7 +408,7 @@
     "conference_metadata_intact": "404/404",
     "known_imperfections": [
       "29/4061 (0.71%) public_cc0_safe rows had 6/7 axes populated (19 missing stage on GEMINI_G1_ALL_461_RUNS_SUPERSTRUCTURE.tsv, 9 missing epistemic on GLOBAL_03_OUR_HEADLINE_SETTLEMENTS_AND_DEPENDENCIES.tsv, 1 missing training)",
-      "46-row codex_gemini_conference_turns.jsonl (unseen coordination-handoff format outside Pilot #2 training tracks) over-assigned stage:6_audit_catch (41/46) and check:T4_checked_in_use (30/46) on 35 ops/meta turns; target for Pilot #3"
+      "46-row codex_gemini_conference_turns.jsonl (included in Pilot #2 at 40 train / 6 val, gold stage:6_audit_catch=40/46) suffered ops over-collapse (30/46 epistemic|verdict mismatches): predicted 35/46 status_or_inventory_record (vs gold 16/46), catching only 1/8 counterexample_refutation, 0/10 repaired_statement, 1/5 calibration_failure, 0/16 stage:2_conference_debate, and over-predicting check:T4_checked_in_use (30/46 vs gold 17/46) due to 1.0% vs 22.0% train ratio against track_b1 ops markdown and prepended file-level ops preambles in the first 580 tokens; target for Pilot #3"
     ]
   }
 }
