@@ -11,11 +11,12 @@ import sys
 import time
 from pathlib import Path
 
-LAB = Path(r"C:\Users\Floris\Documents\local_math_ocr_lab_20261225")
-PY_DOTS = r"C:\Users\Floris\miniconda3\envs\ocr_consolidate\python.exe"
+HOME = Path.home()
+LAB = HOME / "Documents" / "local_math_ocr_lab_20261225"
+PY_DOTS = str(HOME / "miniconda3" / "envs" / "ocr_consolidate" / "python.exe")
 PY_CHANDRA = str(LAB / ".venv_tf5" / "Scripts" / "python.exe")
 WORKER = str(LAB / "scripts" / "corpus_worker.py")
-CNN_AUDITOR = Path(r"C:\Users\Floris\Documents\open-weights-research-helpers\vision-cnns\specialist_kit\audit_transcribed_volume.py")
+CNN_AUDITOR = Path(__file__).resolve().parents[2] / "vision-cnns" / "specialist_kit" / "audit_transcribed_volume.py"
 BELOW_NORMAL_FLAGS = 0x00004000 if sys.platform == "win32" else 0
 
 
@@ -45,6 +46,21 @@ def main():
             status["jobs"].append({"name": name, "state": "MISSING_SOURCE", "source": str(src)})
             args.status_out.write_text(json.dumps(status, indent=2), encoding="utf-8")
             continue
+
+        # Fast-skip already completed volumes without reloading the GPU model
+        st_file = out_dir / "STATUS.json"
+        if st_file.exists():
+            try:
+                prev_st = json.loads(st_file.read_text(encoding="utf-8"))
+                n_tex = len(list((out_dir / "pages").glob("*.tex"))) if (out_dir / "pages").exists() else 0
+                tot_p = int(prev_st.get("total_pages") or prev_st.get("processed") or 0)
+                if prev_st.get("completed") is True and tot_p > 0 and n_tex >= tot_p:
+                    print(f"[QUEUE {idx}/{len(jobs)}] SKIP COMPLETED: {name} ({n_tex}/{tot_p} pages)", flush=True)
+                    status["jobs"].append({"name": name, "state": "DONE_SKIPPED", "out_dir": str(out_dir), "worker_status": prev_st})
+                    args.status_out.write_text(json.dumps(status, indent=2), encoding="utf-8")
+                    continue
+            except Exception:
+                pass
 
         cmd = [
             py, "-u", WORKER,
@@ -84,7 +100,8 @@ def main():
         # Spawn zero-VRAM CPU Specialist CNN post-volume auditor (BELOW_NORMAL, non-blocking)
         if rc == 0 and CNN_AUDITOR.exists():
             audit_dir = out_dir.parent / "specialist_cnn_audit"
-            if not (audit_dir / "audit_summary.json").exists():
+            already_audited = (audit_dir / "specialist_cnn_audit.json").exists() or (audit_dir / "audit_summary.json").exists()
+            if not already_audited:
                 acmd = [
                     PY_DOTS, "-I", "-B", str(CNN_AUDITOR),
                     "--source", str(src),
