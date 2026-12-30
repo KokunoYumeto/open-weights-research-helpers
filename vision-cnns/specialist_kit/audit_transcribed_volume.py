@@ -114,7 +114,7 @@ def _deriv_op_of(expr: str) -> str | None:
         return "partial"
     if re.match(r"^\\delta\b", s):
         return "delta"
-    if re.match(r"^d(?!(?:et|iv|im|eg|ist|ot|ots|elta)\b)(?:[^A-Za-z]|[A-Za-z](?![A-Za-z]))", s):
+    if re.match(r"^d(?!(?:et|iv|im|eg|ist|ot|ots|elta|er|es|ie|as|em|en|el|al|am)\b)(?:[^A-Za-z]|[A-Za-z]{1,2}(?![A-Za-z]))", s):
         return "math_d"
     return None
 
@@ -212,19 +212,32 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
         prose_plain = re.sub(r"\\[A-Za-z]+\*?(?:\[[^\]]*\])?", " ", prose_plain)
         by_acc_key: dict[str, set[str]] = collections.defaultdict(set)
         by_un_key: dict[str, set[str]] = collections.defaultdict(set)
+        all_prose_lower: set[str] = set()
         for m in re.finditer(r"\b([A-Za-zÀ-ÖØ-öø-ÿ]{4,})\b", prose_plain):
             gw = m.group(1)
+            all_prose_lower.add(gw.lower())
             by_acc_key[re.sub(r"[^a-z]", "", E.strip_accents(gw).lower())].add(gw)
             by_un_key[gw.lower().replace("u", "n")].add(gw)
 
-        for ln in tsv_lines:
+        for li, ln in enumerate(tsv_lines):
             ly0, ly1 = ln["y0"], ln["y1"]
-            for w in ln["words"]:
+            prev_last_raw = tsv_lines[li - 1]["words"][-1]["text"] if (li > 0 and tsv_lines[li - 1]["words"]) else ""
+            prev_tail = re.sub(r"[^A-Za-zÀ-ÖØ-öø-ÿ]", "", prev_last_raw).lower()
+            prev_hyphen = prev_last_raw.rstrip().endswith(("-", "‐", "—", "–"))
+            for wi, w in enumerate(ln["words"]):
                 if w["conf"] < 60:
                     continue
                 raw_w = re.sub(r"^[^A-Za-zÀ-ÖØ-öø-ÿ]+|[^A-Za-zÀ-ÖØ-öø-ÿ]+$", "", w["text"])
                 if len(raw_w) < 4:
                     continue
+                # Skip line-wrapped hyphenated suffixes at left margin (e.g. 'perpendiculaire-' / 'ment'
+                # falsely matching 'meut' on V11 p0255) when previous line tail + raw_w is a real word on the page.
+                if wi == 0:
+                    rl = raw_w.lower()
+                    if (prev_tail and (prev_tail + rl) in all_prose_lower) or (
+                        prev_hyphen and rl not in all_prose_lower and any(len(pw) > len(rl) and pw.endswith(rl) for pw in all_prose_lower)
+                    ):
+                        continue
                 acc_cands = by_acc_key.get(re.sub(r"[^a-z]", "", E.strip_accents(raw_w).lower()))
                 un_cands = by_un_key.get(raw_w.lower().replace("u", "n"))
                 gw_acc = next(iter(acc_cands)) if (acc_cands and len(acc_cands) == 1) else None
