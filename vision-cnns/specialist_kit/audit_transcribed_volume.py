@@ -228,18 +228,27 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
 
         for li, ln in enumerate(tsv_lines):
             ly0, ly1 = ln["y0"], ln["y1"]
-            prev_last_raw = tsv_lines[li - 1]["words"][-1]["text"] if (li > 0 and tsv_lines[li - 1]["words"]) else ""
+            prev_last_raw = ""
+            if li > 0:
+                for pw_tok in reversed(tsv_lines[li - 1]["words"]):
+                    if re.search(r"[A-Za-zÀ-ÖØ-öø-ÿ]", pw_tok["text"]):
+                        prev_last_raw = pw_tok["text"]
+                        break
             prev_tail = re.sub(r"[^A-Za-zÀ-ÖØ-öø-ÿ]", "", prev_last_raw).lower()
             prev_hyphen = prev_last_raw.rstrip().endswith(("-", "‐", "—", "–"))
+            seen_alpha = False
             for wi, w in enumerate(ln["words"]):
+                is_first_alpha = not seen_alpha
+                if re.search(r"[A-Za-zÀ-ÖØ-öø-ÿ]", w["text"]):
+                    seen_alpha = True
                 if w["conf"] < 60:
                     continue
                 raw_w = re.sub(r"^[^A-Za-zÀ-ÖØ-öø-ÿ]+|[^A-Za-zÀ-ÖØ-öø-ÿ]+$", "", w["text"])
                 if len(raw_w) < 4:
                     continue
-                # Skip line-wrapped hyphenated suffixes at left margin (e.g. 'perpendiculaire-' / 'ment'
-                # falsely matching 'meut' on V11 p0255) when previous line tail + raw_w is a real word on the page.
-                if wi == 0:
+                # Skip line-wrapped hyphenated suffixes at left margin (even after a stray margin speck like ':'
+                # in V12 p0463 'don- / : nons' -> 'donnons', or 'perpendiculaire- / ment' on V11 p0255).
+                if is_first_alpha:
                     rl = raw_w.lower()
                     if (prev_tail and (prev_tail + rl) in all_prose_lower) or (
                         prev_hyphen and rl not in all_prose_lower and any(len(pw) > len(rl) and pw.endswith(rl) for pw in all_prose_lower)
