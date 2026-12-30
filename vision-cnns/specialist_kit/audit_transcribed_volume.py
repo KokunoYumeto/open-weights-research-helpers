@@ -54,20 +54,24 @@ ACCENT_MAP = {"é": "e_acute", "è": "e_grave", "e": "e_plain"}
 ACCENT_REV = {v: k for k, v in ACCENT_MAP.items()}
 
 
-def _load_page_gray(source: Path, page_num: int, jp2_list: list[str] | None) -> np.ndarray | None:
-    if jp2_list is not None:
-        if not (1 <= page_num <= len(jp2_list)):
+IMG_EXTS = (".jp2", ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp")
+
+
+def _load_page_gray(source: Path, page_num: int, img_list: list[str] | None) -> np.ndarray | None:
+    if img_list is not None:
+        if not (1 <= page_num <= len(img_list)):
             return None
         try:
             with zipfile.ZipFile(source) as zf:
-                raw = zf.read(jp2_list[page_num - 1])
+                raw = zf.read(img_list[page_num - 1])
             return np.asarray(Image.open(io.BytesIO(raw)).convert("L"))
         except Exception:
             return None
-    # Directory of PNGs (`p0001.png` or matching stem)
-    for cand in (source / f"p{page_num:04d}.png", source / f"{page_num:04d}.png"):
-        if cand.exists():
-            return cv2.imread(str(cand), cv2.IMREAD_GRAYSCALE)
+    # Directory of page images (`p0001.{png,jpg,...}` or `0001.{png,jpg,...}`)
+    for ext in IMG_EXTS:
+        for cand in (source / f"p{page_num:04d}{ext}", source / f"{page_num:04d}{ext}"):
+            if cand.exists():
+                return cv2.imread(str(cand), cv2.IMREAD_GRAYSCALE)
     return None
 
 
@@ -191,7 +195,10 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
     else:
         gray = cv2.imread(str(source), cv2.IMREAD_GRAYSCALE)
         if gray is None:
-            return {"page": page_num, "skipped": True}
+            try:
+                gray = np.asarray(Image.open(source).convert("L"))
+            except Exception:
+                return {"page": page_num, "skipped": True}
 
     H, W = gray.shape
     bw = E.binarize_page(gray)
@@ -525,10 +532,22 @@ def main() -> None:
     t0 = time.time()
 
     tex_files = sorted(args.tex_dir.glob("p*.tex"))
-    jp2_list = None
+    zip_img_list = None
+    dir_img_list = None
     if args.source.is_file() and args.source.suffix.lower() == ".zip":
         with zipfile.ZipFile(args.source) as zf:
-            jp2_list = sorted(n for n in zf.namelist() if n.lower().endswith(".jp2"))
+            zip_img_list = sorted(
+                n for n in zf.namelist()
+                if not n.endswith("/")
+                and "__MACOSX" not in n
+                and not Path(n).name.startswith(".")
+                and Path(n).suffix.lower() in IMG_EXTS
+            )
+    elif args.source.is_dir():
+        dir_img_list = sorted(
+            p for p in args.source.iterdir()
+            if p.is_file() and not p.name.startswith(".") and p.suffix.lower() in IMG_EXTS
+        )
 
     jobs = []
     for tf in tex_files:
@@ -536,12 +555,19 @@ def main() -> None:
         if not m:
             continue
         pg = int(m.group(1))
-        if jp2_list is not None:
-            if 1 <= pg <= len(jp2_list):
-                jobs.append((pg, str(args.source), str(tf), jp2_list[pg - 1], args.didot_0o, args.math_deriv, args.didot_vw, args.skip_prose, args.fraktur))
+        if zip_img_list is not None:
+            if 1 <= pg <= len(zip_img_list):
+                jobs.append((pg, str(args.source), str(tf), zip_img_list[pg - 1], args.didot_0o, args.math_deriv, args.didot_vw, args.skip_prose, args.fraktur))
         else:
-            img_p = args.source / f"{tf.stem}.png"
-            if img_p.exists():
+            img_p = None
+            for ext in IMG_EXTS:
+                cand = args.source / f"{tf.stem}{ext}"
+                if cand.exists():
+                    img_p = cand
+                    break
+            if img_p is None and dir_img_list is not None and 1 <= pg <= len(dir_img_list):
+                img_p = dir_img_list[pg - 1]
+            if img_p is not None and img_p.exists():
                 jobs.append((pg, str(img_p), str(tf), None, args.didot_0o, args.math_deriv, args.didot_vw, args.skip_prose, args.fraktur))
 
     print(f"Auditing {len(jobs)} transcribed pages on {args.workers} CPU workers (0 MiB VRAM)...", flush=True)
