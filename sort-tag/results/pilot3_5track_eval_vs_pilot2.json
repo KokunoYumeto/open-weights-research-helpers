@@ -1,0 +1,1421 @@
+{
+  "n_val_4track": 425,
+  "n_val_b4": 19,
+  "evals": {
+    "pilot2_v060_clean": {
+      "four_track": {
+        "overall": {
+          "overall_micro_f1": 0.8542,
+          "mean_axis_micro_f1": 0.8486,
+          "per_axis": {
+            "domain": {
+              "micro_f1": 0.7106,
+              "macro_f1": 0.4935,
+              "exact_match": 0.7106,
+              "tp": 302,
+              "fp": 123,
+              "fn": 123,
+              "n_gold_nonempty": 425
+            },
+            "stage": {
+              "micro_f1": 0.8215,
+              "macro_f1": 0.7586,
+              "exact_match": 0.7412,
+              "tp": 511,
+              "fp": 104,
+              "fn": 118,
+              "n_gold_nonempty": 425
+            },
+            "role": {
+              "micro_f1": 0.8844,
+              "macro_f1": 0.769,
+              "exact_match": 0.7459,
+              "tp": 551,
+              "fp": 28,
+              "fn": 116,
+              "n_gold_nonempty": 425
+            },
+            "epistemic": {
+              "micro_f1": 0.8776,
+              "macro_f1": 0.7496,
+              "exact_match": 0.8776,
+              "tp": 373,
+              "fp": 52,
+              "fn": 52,
+              "n_gold_nonempty": 425
+            },
+            "verdict": {
+              "micro_f1": 0.8918,
+              "macro_f1": 0.6819,
+              "exact_match": 0.8918,
+              "tp": 379,
+              "fp": 46,
+              "fn": 46,
+              "n_gold_nonempty": 425
+            },
+            "check": {
+              "micro_f1": 0.8282,
+              "macro_f1": 0.5049,
+              "exact_match": 0.8282,
+              "tp": 352,
+              "fp": 73,
+              "fn": 73,
+              "n_gold_nonempty": 425
+            },
+            "training": {
+              "micro_f1": 0.9261,
+              "macro_f1": 0.8514,
+              "exact_match": 0.8753,
+              "tp": 614,
+              "fp": 54,
+              "fn": 44,
+              "n_gold_nonempty": 425
+            }
+          },
+          "parse_ok_rate": 1.0,
+          "sec_per_record": 3.36
+        },
+        "mean_track_micro_f1": 0.8145,
+        "by_track": {
+          "track_a_fable": {
+            "overall_micro_f1": 0.8848,
+            "mean_axis_micro_f1": 0.8673,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.7399,
+                "macro_f1": 0.4744,
+                "exact_match": 0.7399,
+                "tp": 165,
+                "fp": 58,
+                "fn": 58,
+                "n_gold_nonempty": 223
+              },
+              "stage": {
+                "micro_f1": 0.9448,
+                "macro_f1": 0.7815,
+                "exact_match": 0.8969,
+                "tp": 394,
+                "fp": 14,
+                "fn": 32,
+                "n_gold_nonempty": 223
+              },
+              "role": {
+                "micro_f1": 0.948,
+                "macro_f1": 0.6826,
+                "exact_match": 0.9238,
+                "tp": 337,
+                "fp": 14,
+                "fn": 23,
+                "n_gold_nonempty": 223
+              },
+              "epistemic": {
+                "micro_f1": 0.8834,
+                "macro_f1": 0.6996,
+                "exact_match": 0.8834,
+                "tp": 197,
+                "fp": 26,
+                "fn": 26,
+                "n_gold_nonempty": 223
+              },
+              "verdict": {
+                "micro_f1": 0.8789,
+                "macro_f1": 0.6773,
+                "exact_match": 0.8789,
+                "tp": 196,
+                "fp": 27,
+                "fn": 27,
+                "n_gold_nonempty": 223
+              },
+              "check": {
+                "micro_f1": 0.7578,
+                "macro_f1": 0.4286,
+                "exact_match": 0.7578,
+                "tp": 169,
+                "fp": 54,
+                "fn": 54,
+                "n_gold_nonempty": 223
+              },
+              "training": {
+                "micro_f1": 0.9182,
+                "macro_f1": 0.8273,
+                "exact_match": 0.8251,
+                "tp": 404,
+                "fp": 41,
+                "fn": 31,
+                "n_gold_nonempty": 223
+              }
+            },
+            "n": 223,
+            "parse_ok_rate": 1.0
+          },
+          "track_b1_ops_inventory": {
+            "overall_micro_f1": 0.8332,
+            "mean_axis_micro_f1": 0.8381,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.9015,
+                "macro_f1": 0.8353,
+                "exact_match": 0.9015,
+                "tp": 119,
+                "fp": 13,
+                "fn": 13,
+                "n_gold_nonempty": 132
+              },
+              "stage": {
+                "micro_f1": 0.3596,
+                "macro_f1": 0.2892,
+                "exact_match": 0.3636,
+                "tp": 48,
+                "fp": 87,
+                "fn": 84,
+                "n_gold_nonempty": 132
+              },
+              "role": {
+                "micro_f1": 0.7486,
+                "macro_f1": 0.559,
+                "exact_match": 0.4091,
+                "tp": 134,
+                "fp": 8,
+                "fn": 82,
+                "n_gold_nonempty": 132
+              },
+              "epistemic": {
+                "micro_f1": 0.9697,
+                "macro_f1": 0.9846,
+                "exact_match": 0.9697,
+                "tp": 128,
+                "fp": 4,
+                "fn": 4,
+                "n_gold_nonempty": 132
+              },
+              "verdict": {
+                "micro_f1": 0.9697,
+                "macro_f1": 0.9846,
+                "exact_match": 0.9697,
+                "tp": 128,
+                "fp": 4,
+                "fn": 4,
+                "n_gold_nonempty": 132
+              },
+              "check": {
+                "micro_f1": 0.9621,
+                "macro_f1": 0.9807,
+                "exact_match": 0.9621,
+                "tp": 127,
+                "fp": 5,
+                "fn": 5,
+                "n_gold_nonempty": 132
+              },
+              "training": {
+                "micro_f1": 0.9552,
+                "macro_f1": 0.9846,
+                "exact_match": 0.9697,
+                "tp": 128,
+                "fp": 8,
+                "fn": 4,
+                "n_gold_nonempty": 132
+              }
+            },
+            "n": 132,
+            "parse_ok_rate": 1.0
+          },
+          "track_b2_conference": {
+            "overall_micro_f1": 0.7794,
+            "mean_axis_micro_f1": 0.7757,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.119,
+                "macro_f1": 0.1511,
+                "exact_match": 0.119,
+                "tp": 5,
+                "fp": 37,
+                "fn": 37,
+                "n_gold_nonempty": 42
+              },
+              "stage": {
+                "micro_f1": 0.9425,
+                "macro_f1": 0.8222,
+                "exact_match": 0.9286,
+                "tp": 41,
+                "fp": 3,
+                "fn": 2,
+                "n_gold_nonempty": 42
+              },
+              "role": {
+                "micro_f1": 0.9111,
+                "macro_f1": 0.7133,
+                "exact_match": 0.9048,
+                "tp": 41,
+                "fp": 3,
+                "fn": 5,
+                "n_gold_nonempty": 42
+              },
+              "epistemic": {
+                "micro_f1": 0.7143,
+                "macro_f1": 0.6269,
+                "exact_match": 0.7143,
+                "tp": 30,
+                "fp": 12,
+                "fn": 12,
+                "n_gold_nonempty": 42
+              },
+              "verdict": {
+                "micro_f1": 0.9048,
+                "macro_f1": 0.3333,
+                "exact_match": 0.9048,
+                "tp": 38,
+                "fp": 4,
+                "fn": 4,
+                "n_gold_nonempty": 42
+              },
+              "check": {
+                "micro_f1": 0.9048,
+                "macro_f1": 0.4466,
+                "exact_match": 0.9048,
+                "tp": 38,
+                "fp": 4,
+                "fn": 4,
+                "n_gold_nonempty": 42
+              },
+              "training": {
+                "micro_f1": 0.9333,
+                "macro_f1": 0.7667,
+                "exact_match": 0.9524,
+                "tp": 42,
+                "fp": 2,
+                "fn": 4,
+                "n_gold_nonempty": 42
+              }
+            },
+            "n": 42,
+            "parse_ok_rate": 1.0
+          },
+          "track_b3_external_audits": {
+            "overall_micro_f1": 0.7604,
+            "mean_axis_micro_f1": 0.7376,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.4643,
+                "macro_f1": 0.4949,
+                "exact_match": 0.4643,
+                "tp": 13,
+                "fp": 15,
+                "fn": 15,
+                "n_gold_nonempty": 28
+              },
+              "stage": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 28,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 28
+              },
+              "role": {
+                "micro_f1": 0.8966,
+                "macro_f1": 0.8548,
+                "exact_match": 0.6786,
+                "tp": 39,
+                "fp": 3,
+                "fn": 6,
+                "n_gold_nonempty": 28
+              },
+              "epistemic": {
+                "micro_f1": 0.6429,
+                "macro_f1": 0.45,
+                "exact_match": 0.6429,
+                "tp": 18,
+                "fp": 10,
+                "fn": 10,
+                "n_gold_nonempty": 28
+              },
+              "verdict": {
+                "micro_f1": 0.6071,
+                "macro_f1": 0.3346,
+                "exact_match": 0.6071,
+                "tp": 17,
+                "fp": 11,
+                "fn": 11,
+                "n_gold_nonempty": 28
+              },
+              "check": {
+                "micro_f1": 0.6429,
+                "macro_f1": 0.45,
+                "exact_match": 0.6429,
+                "tp": 18,
+                "fp": 10,
+                "fn": 10,
+                "n_gold_nonempty": 28
+              },
+              "training": {
+                "micro_f1": 0.9091,
+                "macro_f1": 0.875,
+                "exact_match": 0.7143,
+                "tp": 40,
+                "fp": 3,
+                "fn": 5,
+                "n_gold_nonempty": 28
+              }
+            },
+            "n": 28,
+            "parse_ok_rate": 1.0
+          }
+        },
+        "elapsed_sec": 1428.9,
+        "max_prompt_tokens": 997,
+        "clipped_prompts": 0
+      },
+      "track_b4_markdown_audit": {
+        "overall_micro_f1": 0.4795,
+        "mean_axis_micro_f1": 0.4644,
+        "per_axis": {
+          "domain": {
+            "micro_f1": 0.4737,
+            "macro_f1": 0.4243,
+            "exact_match": 0.4737,
+            "tp": 9,
+            "fp": 10,
+            "fn": 10,
+            "n_gold_nonempty": 19
+          },
+          "stage": {
+            "micro_f1": 0.5417,
+            "macro_f1": 0.4062,
+            "exact_match": 0.6316,
+            "tp": 13,
+            "fp": 15,
+            "fn": 7,
+            "n_gold_nonempty": 19
+          },
+          "role": {
+            "micro_f1": 0.4528,
+            "macro_f1": 0.3542,
+            "exact_match": 0.3158,
+            "tp": 12,
+            "fp": 10,
+            "fn": 19,
+            "n_gold_nonempty": 19
+          },
+          "epistemic": {
+            "micro_f1": 0.2632,
+            "macro_f1": 0.1778,
+            "exact_match": 0.2632,
+            "tp": 5,
+            "fp": 14,
+            "fn": 14,
+            "n_gold_nonempty": 19
+          },
+          "verdict": {
+            "micro_f1": 0.3684,
+            "macro_f1": 0.2667,
+            "exact_match": 0.3684,
+            "tp": 7,
+            "fp": 12,
+            "fn": 12,
+            "n_gold_nonempty": 19
+          },
+          "check": {
+            "micro_f1": 0.5263,
+            "macro_f1": 0.4674,
+            "exact_match": 0.5263,
+            "tp": 10,
+            "fp": 9,
+            "fn": 9,
+            "n_gold_nonempty": 19
+          },
+          "training": {
+            "micro_f1": 0.625,
+            "macro_f1": 0.6115,
+            "exact_match": 0.3158,
+            "tp": 20,
+            "fp": 12,
+            "fn": 12,
+            "n_gold_nonempty": 19
+          }
+        },
+        "n": 19,
+        "parse_ok_rate": 1.0,
+        "ops_collapse_diagnostics": {
+          "epistemic_verdict_mismatches": "14/19",
+          "gold_ops_status_count": 3,
+          "pred_ops_status_count": 6,
+          "gold_epistemic": {
+            "epistemic:theorem_claim": 3,
+            "epistemic:calibration_failure": 4,
+            "epistemic:counterexample_refutation": 3,
+            "epistemic:repaired_statement": 5,
+            "epistemic:status_or_inventory_record": 3,
+            "epistemic:open_disagreement": 1
+          },
+          "pred_epistemic": {
+            "epistemic:theorem_claim": 7,
+            "epistemic:guess": 3,
+            "epistemic:status_or_inventory_record": 6,
+            "epistemic:counterexample_refutation": 1,
+            "epistemic:working_question": 2
+          },
+          "gold_check": {
+            "check:T1_targeted_proof_check": 11,
+            "check:T7_refuted_or_bug_caught": 4,
+            "check:T4_checked_in_use": 3,
+            "check:T3_computation_certificate": 1
+          },
+          "pred_check": {
+            "check:T1_targeted_proof_check": 8,
+            "check:T7_refuted_or_bug_caught": 2,
+            "check:T0_unchecked": 4,
+            "check:T5_in_run_self_audit": 1,
+            "check:T4_checked_in_use": 4
+          }
+        }
+      },
+      "mean_5track_micro_f1": 0.7475
+    },
+    "pilot3_ep1_clean": {
+      "four_track": {
+        "overall": {
+          "overall_micro_f1": 0.8672,
+          "mean_axis_micro_f1": 0.8573,
+          "per_axis": {
+            "domain": {
+              "micro_f1": 0.7035,
+              "macro_f1": 0.4393,
+              "exact_match": 0.7035,
+              "tp": 299,
+              "fp": 126,
+              "fn": 126,
+              "n_gold_nonempty": 425
+            },
+            "stage": {
+              "micro_f1": 0.8802,
+              "macro_f1": 0.8648,
+              "exact_match": 0.8118,
+              "tp": 551,
+              "fp": 72,
+              "fn": 78,
+              "n_gold_nonempty": 425
+            },
+            "role": {
+              "micro_f1": 0.9162,
+              "macro_f1": 0.8464,
+              "exact_match": 0.7859,
+              "tp": 574,
+              "fp": 12,
+              "fn": 93,
+              "n_gold_nonempty": 425
+            },
+            "epistemic": {
+              "micro_f1": 0.8376,
+              "macro_f1": 0.6402,
+              "exact_match": 0.8376,
+              "tp": 356,
+              "fp": 69,
+              "fn": 69,
+              "n_gold_nonempty": 425
+            },
+            "verdict": {
+              "micro_f1": 0.8871,
+              "macro_f1": 0.5947,
+              "exact_match": 0.8871,
+              "tp": 377,
+              "fp": 48,
+              "fn": 48,
+              "n_gold_nonempty": 425
+            },
+            "check": {
+              "micro_f1": 0.8306,
+              "macro_f1": 0.4556,
+              "exact_match": 0.8306,
+              "tp": 353,
+              "fp": 72,
+              "fn": 72,
+              "n_gold_nonempty": 425
+            },
+            "training": {
+              "micro_f1": 0.9461,
+              "macro_f1": 0.8153,
+              "exact_match": 0.8894,
+              "tp": 606,
+              "fp": 17,
+              "fn": 52,
+              "n_gold_nonempty": 425
+            }
+          },
+          "parse_ok_rate": 1.0,
+          "sec_per_record": 2.36
+        },
+        "mean_track_micro_f1": 0.7978,
+        "by_track": {
+          "track_a_fable": {
+            "overall_micro_f1": 0.8889,
+            "mean_axis_micro_f1": 0.8674,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.6906,
+                "macro_f1": 0.3804,
+                "exact_match": 0.6906,
+                "tp": 154,
+                "fp": 69,
+                "fn": 69,
+                "n_gold_nonempty": 223
+              },
+              "stage": {
+                "micro_f1": 0.9596,
+                "macro_f1": 0.8941,
+                "exact_match": 0.9103,
+                "tp": 404,
+                "fp": 12,
+                "fn": 22,
+                "n_gold_nonempty": 223
+              },
+              "role": {
+                "micro_f1": 0.9662,
+                "macro_f1": 0.8437,
+                "exact_match": 0.9372,
+                "tp": 343,
+                "fp": 7,
+                "fn": 17,
+                "n_gold_nonempty": 223
+              },
+              "epistemic": {
+                "micro_f1": 0.87,
+                "macro_f1": 0.6637,
+                "exact_match": 0.87,
+                "tp": 194,
+                "fp": 29,
+                "fn": 29,
+                "n_gold_nonempty": 223
+              },
+              "verdict": {
+                "micro_f1": 0.8834,
+                "macro_f1": 0.5694,
+                "exact_match": 0.8834,
+                "tp": 197,
+                "fp": 26,
+                "fn": 26,
+                "n_gold_nonempty": 223
+              },
+              "check": {
+                "micro_f1": 0.7668,
+                "macro_f1": 0.4347,
+                "exact_match": 0.7668,
+                "tp": 171,
+                "fp": 52,
+                "fn": 52,
+                "n_gold_nonempty": 223
+              },
+              "training": {
+                "micro_f1": 0.9352,
+                "macro_f1": 0.7666,
+                "exact_match": 0.852,
+                "tp": 397,
+                "fp": 17,
+                "fn": 38,
+                "n_gold_nonempty": 223
+              }
+            },
+            "n": 223,
+            "parse_ok_rate": 1.0
+          },
+          "track_b1_ops_inventory": {
+            "overall_micro_f1": 0.9046,
+            "mean_axis_micro_f1": 0.908,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.9242,
+                "macro_f1": 0.5985,
+                "exact_match": 0.9242,
+                "tp": 122,
+                "fp": 10,
+                "fn": 10,
+                "n_gold_nonempty": 132
+              },
+              "stage": {
+                "micro_f1": 0.5833,
+                "macro_f1": 0.5766,
+                "exact_match": 0.5833,
+                "tp": 77,
+                "fp": 55,
+                "fn": 55,
+                "n_gold_nonempty": 132
+              },
+              "role": {
+                "micro_f1": 0.8488,
+                "macro_f1": 0.7547,
+                "exact_match": 0.5833,
+                "tp": 160,
+                "fp": 1,
+                "fn": 56,
+                "n_gold_nonempty": 132
+              },
+              "epistemic": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 132,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 132
+              },
+              "verdict": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 132,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 132
+              },
+              "check": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 132,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 132
+              },
+              "training": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 132,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 132
+              }
+            },
+            "n": 132,
+            "parse_ok_rate": 1.0
+          },
+          "track_b2_conference": {
+            "overall_micro_f1": 0.7607,
+            "mean_axis_micro_f1": 0.7537,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.119,
+                "macro_f1": 0.175,
+                "exact_match": 0.119,
+                "tp": 5,
+                "fp": 37,
+                "fn": 37,
+                "n_gold_nonempty": 42
+              },
+              "stage": {
+                "micro_f1": 0.9333,
+                "macro_f1": 0.7697,
+                "exact_match": 0.881,
+                "tp": 42,
+                "fp": 5,
+                "fn": 1,
+                "n_gold_nonempty": 42
+              },
+              "role": {
+                "micro_f1": 0.9247,
+                "macro_f1": 0.7714,
+                "exact_match": 0.881,
+                "tp": 43,
+                "fp": 4,
+                "fn": 3,
+                "n_gold_nonempty": 42
+              },
+              "epistemic": {
+                "micro_f1": 0.4524,
+                "macro_f1": 0.3214,
+                "exact_match": 0.4524,
+                "tp": 19,
+                "fp": 23,
+                "fn": 23,
+                "n_gold_nonempty": 42
+              },
+              "verdict": {
+                "micro_f1": 0.9286,
+                "macro_f1": 0.5,
+                "exact_match": 0.9286,
+                "tp": 39,
+                "fp": 3,
+                "fn": 3,
+                "n_gold_nonempty": 42
+              },
+              "check": {
+                "micro_f1": 0.9286,
+                "macro_f1": 0.4575,
+                "exact_match": 0.9286,
+                "tp": 39,
+                "fp": 3,
+                "fn": 3,
+                "n_gold_nonempty": 42
+              },
+              "training": {
+                "micro_f1": 0.989,
+                "macro_f1": 0.8,
+                "exact_match": 0.9762,
+                "tp": 45,
+                "fp": 0,
+                "fn": 1,
+                "n_gold_nonempty": 42
+              }
+            },
+            "n": 42,
+            "parse_ok_rate": 1.0
+          },
+          "track_b3_external_audits": {
+            "overall_micro_f1": 0.6372,
+            "mean_axis_micro_f1": 0.6212,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.6429,
+                "macro_f1": 0.6389,
+                "exact_match": 0.6429,
+                "tp": 18,
+                "fp": 10,
+                "fn": 10,
+                "n_gold_nonempty": 28
+              },
+              "stage": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 28,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 28
+              },
+              "role": {
+                "micro_f1": 0.7671,
+                "macro_f1": 0.5,
+                "exact_match": 0.3929,
+                "tp": 28,
+                "fp": 0,
+                "fn": 17,
+                "n_gold_nonempty": 28
+              },
+              "epistemic": {
+                "micro_f1": 0.3929,
+                "macro_f1": 0.2937,
+                "exact_match": 0.3929,
+                "tp": 11,
+                "fp": 17,
+                "fn": 17,
+                "n_gold_nonempty": 28
+              },
+              "verdict": {
+                "micro_f1": 0.3214,
+                "macro_f1": 0.1914,
+                "exact_match": 0.3214,
+                "tp": 9,
+                "fp": 19,
+                "fn": 19,
+                "n_gold_nonempty": 28
+              },
+              "check": {
+                "micro_f1": 0.3929,
+                "macro_f1": 0.2937,
+                "exact_match": 0.3929,
+                "tp": 11,
+                "fp": 17,
+                "fn": 17,
+                "n_gold_nonempty": 28
+              },
+              "training": {
+                "micro_f1": 0.8312,
+                "macro_f1": 0.6905,
+                "exact_match": 0.5357,
+                "tp": 32,
+                "fp": 0,
+                "fn": 13,
+                "n_gold_nonempty": 28
+              }
+            },
+            "n": 28,
+            "parse_ok_rate": 1.0
+          }
+        },
+        "elapsed_sec": 1003.2,
+        "max_prompt_tokens": 997,
+        "clipped_prompts": 0
+      },
+      "track_b4_markdown_audit": {
+        "overall_micro_f1": 0.6405,
+        "mean_axis_micro_f1": 0.6221,
+        "per_axis": {
+          "domain": {
+            "micro_f1": 0.5263,
+            "macro_f1": 0.4934,
+            "exact_match": 0.5263,
+            "tp": 10,
+            "fp": 9,
+            "fn": 9,
+            "n_gold_nonempty": 19
+          },
+          "stage": {
+            "micro_f1": 0.8095,
+            "macro_f1": 0.6571,
+            "exact_match": 0.7368,
+            "tp": 17,
+            "fp": 5,
+            "fn": 3,
+            "n_gold_nonempty": 19
+          },
+          "role": {
+            "micro_f1": 0.6792,
+            "macro_f1": 0.6258,
+            "exact_match": 0.4211,
+            "tp": 18,
+            "fp": 4,
+            "fn": 13,
+            "n_gold_nonempty": 19
+          },
+          "epistemic": {
+            "micro_f1": 0.5263,
+            "macro_f1": 0.4817,
+            "exact_match": 0.5263,
+            "tp": 10,
+            "fp": 9,
+            "fn": 9,
+            "n_gold_nonempty": 19
+          },
+          "verdict": {
+            "micro_f1": 0.4211,
+            "macro_f1": 0.3278,
+            "exact_match": 0.4211,
+            "tp": 8,
+            "fp": 11,
+            "fn": 11,
+            "n_gold_nonempty": 19
+          },
+          "check": {
+            "micro_f1": 0.5789,
+            "macro_f1": 0.3007,
+            "exact_match": 0.5789,
+            "tp": 11,
+            "fp": 8,
+            "fn": 8,
+            "n_gold_nonempty": 19
+          },
+          "training": {
+            "micro_f1": 0.8136,
+            "macro_f1": 0.7226,
+            "exact_match": 0.5263,
+            "tp": 24,
+            "fp": 3,
+            "fn": 8,
+            "n_gold_nonempty": 19
+          }
+        },
+        "n": 19,
+        "parse_ok_rate": 1.0,
+        "ops_collapse_diagnostics": {
+          "epistemic_verdict_mismatches": "13/19",
+          "gold_ops_status_count": 3,
+          "pred_ops_status_count": 4,
+          "gold_epistemic": {
+            "epistemic:theorem_claim": 3,
+            "epistemic:calibration_failure": 4,
+            "epistemic:counterexample_refutation": 3,
+            "epistemic:repaired_statement": 5,
+            "epistemic:status_or_inventory_record": 3,
+            "epistemic:open_disagreement": 1
+          },
+          "pred_epistemic": {
+            "epistemic:theorem_claim": 9,
+            "epistemic:counterexample_refutation": 2,
+            "epistemic:status_or_inventory_record": 4,
+            "epistemic:repaired_statement": 1,
+            "epistemic:calibration_failure": 1,
+            "epistemic:working_question": 2
+          },
+          "gold_check": {
+            "check:T1_targeted_proof_check": 11,
+            "check:T7_refuted_or_bug_caught": 4,
+            "check:T4_checked_in_use": 3,
+            "check:T3_computation_certificate": 1
+          },
+          "pred_check": {
+            "check:T1_targeted_proof_check": 12,
+            "check:T7_refuted_or_bug_caught": 2,
+            "check:T0_unchecked": 4,
+            "check:T6_exposure_only": 1
+          }
+        }
+      },
+      "mean_5track_micro_f1": 0.7664
+    },
+    "pilot3_ep2_clean": {
+      "four_track": {
+        "overall": {
+          "overall_micro_f1": 0.8966,
+          "mean_axis_micro_f1": 0.8898,
+          "per_axis": {
+            "domain": {
+              "micro_f1": 0.7459,
+              "macro_f1": 0.5441,
+              "exact_match": 0.7459,
+              "tp": 317,
+              "fp": 108,
+              "fn": 108,
+              "n_gold_nonempty": 425
+            },
+            "stage": {
+              "micro_f1": 0.8969,
+              "macro_f1": 0.8821,
+              "exact_match": 0.84,
+              "tp": 561,
+              "fp": 61,
+              "fn": 68,
+              "n_gold_nonempty": 425
+            },
+            "role": {
+              "micro_f1": 0.9362,
+              "macro_f1": 0.8499,
+              "exact_match": 0.8424,
+              "tp": 602,
+              "fp": 17,
+              "fn": 65,
+              "n_gold_nonempty": 425
+            },
+            "epistemic": {
+              "micro_f1": 0.9059,
+              "macro_f1": 0.8077,
+              "exact_match": 0.9059,
+              "tp": 385,
+              "fp": 40,
+              "fn": 40,
+              "n_gold_nonempty": 425
+            },
+            "verdict": {
+              "micro_f1": 0.92,
+              "macro_f1": 0.8484,
+              "exact_match": 0.92,
+              "tp": 391,
+              "fp": 34,
+              "fn": 34,
+              "n_gold_nonempty": 425
+            },
+            "check": {
+              "micro_f1": 0.8776,
+              "macro_f1": 0.6271,
+              "exact_match": 0.8776,
+              "tp": 373,
+              "fp": 52,
+              "fn": 52,
+              "n_gold_nonempty": 425
+            },
+            "training": {
+              "micro_f1": 0.9462,
+              "macro_f1": 0.8609,
+              "exact_match": 0.9059,
+              "tp": 624,
+              "fp": 37,
+              "fn": 34,
+              "n_gold_nonempty": 425
+            }
+          },
+          "parse_ok_rate": 1.0,
+          "sec_per_record": 2.41
+        },
+        "mean_track_micro_f1": 0.8591,
+        "by_track": {
+          "track_a_fable": {
+            "overall_micro_f1": 0.9098,
+            "mean_axis_micro_f1": 0.8953,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.7668,
+                "macro_f1": 0.5684,
+                "exact_match": 0.7668,
+                "tp": 171,
+                "fp": 52,
+                "fn": 52,
+                "n_gold_nonempty": 223
+              },
+              "stage": {
+                "micro_f1": 0.9632,
+                "macro_f1": 0.903,
+                "exact_match": 0.9193,
+                "tp": 406,
+                "fp": 11,
+                "fn": 20,
+                "n_gold_nonempty": 223
+              },
+              "role": {
+                "micro_f1": 0.9653,
+                "macro_f1": 0.844,
+                "exact_match": 0.9372,
+                "tp": 348,
+                "fp": 13,
+                "fn": 12,
+                "n_gold_nonempty": 223
+              },
+              "epistemic": {
+                "micro_f1": 0.9103,
+                "macro_f1": 0.7674,
+                "exact_match": 0.9103,
+                "tp": 203,
+                "fp": 20,
+                "fn": 20,
+                "n_gold_nonempty": 223
+              },
+              "verdict": {
+                "micro_f1": 0.9193,
+                "macro_f1": 0.8661,
+                "exact_match": 0.9193,
+                "tp": 205,
+                "fp": 18,
+                "fn": 18,
+                "n_gold_nonempty": 223
+              },
+              "check": {
+                "micro_f1": 0.8117,
+                "macro_f1": 0.5767,
+                "exact_match": 0.8117,
+                "tp": 181,
+                "fp": 42,
+                "fn": 42,
+                "n_gold_nonempty": 223
+              },
+              "training": {
+                "micro_f1": 0.9304,
+                "macro_f1": 0.8345,
+                "exact_match": 0.852,
+                "tp": 408,
+                "fp": 34,
+                "fn": 27,
+                "n_gold_nonempty": 223
+              }
+            },
+            "n": 223,
+            "parse_ok_rate": 1.0
+          },
+          "track_b1_ops_inventory": {
+            "overall_micro_f1": 0.9188,
+            "mean_axis_micro_f1": 0.9213,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.9167,
+                "macro_f1": 0.5673,
+                "exact_match": 0.9167,
+                "tp": 121,
+                "fp": 11,
+                "fn": 11,
+                "n_gold_nonempty": 132
+              },
+              "stage": {
+                "micro_f1": 0.6515,
+                "macro_f1": 0.6495,
+                "exact_match": 0.6515,
+                "tp": 86,
+                "fp": 46,
+                "fn": 46,
+                "n_gold_nonempty": 132
+              },
+              "role": {
+                "micro_f1": 0.8808,
+                "macro_f1": 0.8115,
+                "exact_match": 0.6515,
+                "tp": 170,
+                "fp": 0,
+                "fn": 46,
+                "n_gold_nonempty": 132
+              },
+              "epistemic": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 132,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 132
+              },
+              "verdict": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 132,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 132
+              },
+              "check": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 132,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 132
+              },
+              "training": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 132,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 132
+              }
+            },
+            "n": 132,
+            "parse_ok_rate": 1.0
+          },
+          "track_b2_conference": {
+            "overall_micro_f1": 0.798,
+            "mean_axis_micro_f1": 0.7933,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.1667,
+                "macro_f1": 0.375,
+                "exact_match": 0.1667,
+                "tp": 7,
+                "fp": 35,
+                "fn": 35,
+                "n_gold_nonempty": 42
+              },
+              "stage": {
+                "micro_f1": 0.9318,
+                "macro_f1": 0.6274,
+                "exact_match": 0.9048,
+                "tp": 41,
+                "fp": 4,
+                "fn": 2,
+                "n_gold_nonempty": 42
+              },
+              "role": {
+                "micro_f1": 0.9247,
+                "macro_f1": 0.6994,
+                "exact_match": 0.9286,
+                "tp": 43,
+                "fp": 4,
+                "fn": 3,
+                "n_gold_nonempty": 42
+              },
+              "epistemic": {
+                "micro_f1": 0.7143,
+                "macro_f1": 0.4973,
+                "exact_match": 0.7143,
+                "tp": 30,
+                "fp": 12,
+                "fn": 12,
+                "n_gold_nonempty": 42
+              },
+              "verdict": {
+                "micro_f1": 0.9286,
+                "macro_f1": 0.5,
+                "exact_match": 0.9286,
+                "tp": 39,
+                "fp": 3,
+                "fn": 3,
+                "n_gold_nonempty": 42
+              },
+              "check": {
+                "micro_f1": 0.9524,
+                "macro_f1": 0.7,
+                "exact_match": 0.9524,
+                "tp": 40,
+                "fp": 2,
+                "fn": 2,
+                "n_gold_nonempty": 42
+              },
+              "training": {
+                "micro_f1": 0.9348,
+                "macro_f1": 0.6746,
+                "exact_match": 0.9286,
+                "tp": 43,
+                "fp": 3,
+                "fn": 3,
+                "n_gold_nonempty": 42
+              }
+            },
+            "n": 42,
+            "parse_ok_rate": 1.0
+          },
+          "track_b3_external_audits": {
+            "overall_micro_f1": 0.8097,
+            "mean_axis_micro_f1": 0.7877,
+            "per_axis": {
+              "domain": {
+                "micro_f1": 0.6429,
+                "macro_f1": 0.6004,
+                "exact_match": 0.6429,
+                "tp": 18,
+                "fp": 10,
+                "fn": 10,
+                "n_gold_nonempty": 28
+              },
+              "stage": {
+                "micro_f1": 1.0,
+                "macro_f1": 1.0,
+                "exact_match": 1.0,
+                "tp": 28,
+                "fp": 0,
+                "fn": 0,
+                "n_gold_nonempty": 28
+              },
+              "role": {
+                "micro_f1": 0.9535,
+                "macro_f1": 0.9333,
+                "exact_match": 0.8571,
+                "tp": 41,
+                "fp": 0,
+                "fn": 4,
+                "n_gold_nonempty": 28
+              },
+              "epistemic": {
+                "micro_f1": 0.7143,
+                "macro_f1": 0.501,
+                "exact_match": 0.7143,
+                "tp": 20,
+                "fp": 8,
+                "fn": 8,
+                "n_gold_nonempty": 28
+              },
+              "verdict": {
+                "micro_f1": 0.5357,
+                "macro_f1": 0.3076,
+                "exact_match": 0.5357,
+                "tp": 15,
+                "fp": 13,
+                "fn": 13,
+                "n_gold_nonempty": 28
+              },
+              "check": {
+                "micro_f1": 0.7143,
+                "macro_f1": 0.501,
+                "exact_match": 0.7143,
+                "tp": 20,
+                "fp": 8,
+                "fn": 8,
+                "n_gold_nonempty": 28
+              },
+              "training": {
+                "micro_f1": 0.9535,
+                "macro_f1": 0.9333,
+                "exact_match": 0.8571,
+                "tp": 41,
+                "fp": 0,
+                "fn": 4,
+                "n_gold_nonempty": 28
+              }
+            },
+            "n": 28,
+            "parse_ok_rate": 1.0
+          }
+        },
+        "elapsed_sec": 1023.4,
+        "max_prompt_tokens": 997,
+        "clipped_prompts": 0
+      },
+      "track_b4_markdown_audit": {
+        "overall_micro_f1": 0.6582,
+        "mean_axis_micro_f1": 0.638,
+        "per_axis": {
+          "domain": {
+            "micro_f1": 0.5789,
+            "macro_f1": 0.5778,
+            "exact_match": 0.5789,
+            "tp": 11,
+            "fp": 8,
+            "fn": 8,
+            "n_gold_nonempty": 19
+          },
+          "stage": {
+            "micro_f1": 0.7805,
+            "macro_f1": 0.4571,
+            "exact_match": 0.7368,
+            "tp": 16,
+            "fp": 5,
+            "fn": 4,
+            "n_gold_nonempty": 19
+          },
+          "role": {
+            "micro_f1": 0.7586,
+            "macro_f1": 0.6051,
+            "exact_match": 0.6316,
+            "tp": 22,
+            "fp": 5,
+            "fn": 9,
+            "n_gold_nonempty": 19
+          },
+          "epistemic": {
+            "micro_f1": 0.4211,
+            "macro_f1": 0.369,
+            "exact_match": 0.4211,
+            "tp": 8,
+            "fp": 11,
+            "fn": 11,
+            "n_gold_nonempty": 19
+          },
+          "verdict": {
+            "micro_f1": 0.5263,
+            "macro_f1": 0.4637,
+            "exact_match": 0.5263,
+            "tp": 10,
+            "fp": 9,
+            "fn": 9,
+            "n_gold_nonempty": 19
+          },
+          "check": {
+            "micro_f1": 0.6316,
+            "macro_f1": 0.5111,
+            "exact_match": 0.6316,
+            "tp": 12,
+            "fp": 7,
+            "fn": 7,
+            "n_gold_nonempty": 19
+          },
+          "training": {
+            "micro_f1": 0.7692,
+            "macro_f1": 0.734,
+            "exact_match": 0.4737,
+            "tp": 25,
+            "fp": 8,
+            "fn": 7,
+            "n_gold_nonempty": 19
+          }
+        },
+        "n": 19,
+        "parse_ok_rate": 1.0,
+        "ops_collapse_diagnostics": {
+          "epistemic_verdict_mismatches": "12/19",
+          "gold_ops_status_count": 3,
+          "pred_ops_status_count": 4,
+          "gold_epistemic": {
+            "epistemic:theorem_claim": 3,
+            "epistemic:calibration_failure": 4,
+            "epistemic:counterexample_refutation": 3,
+            "epistemic:repaired_statement": 5,
+            "epistemic:status_or_inventory_record": 3,
+            "epistemic:open_disagreement": 1
+          },
+          "pred_epistemic": {
+            "epistemic:theorem_claim": 5,
+            "epistemic:counterexample_refutation": 4,
+            "epistemic:repaired_statement": 1,
+            "epistemic:status_or_inventory_record": 4,
+            "epistemic:calibration_failure": 3,
+            "epistemic:working_question": 2
+          },
+          "gold_check": {
+            "check:T1_targeted_proof_check": 11,
+            "check:T7_refuted_or_bug_caught": 4,
+            "check:T4_checked_in_use": 3,
+            "check:T3_computation_certificate": 1
+          },
+          "pred_check": {
+            "check:T1_targeted_proof_check": 9,
+            "check:T7_refuted_or_bug_caught": 5,
+            "check:T0_unchecked": 2,
+            "check:T6_exposure_only": 1,
+            "check:T4_checked_in_use": 2
+          }
+        }
+      },
+      "mean_5track_micro_f1": 0.8189
+    }
+  },
+  "release_tag": "v0.9.0-sort-tag-pilot3",
+  "base_model": "Qwen/Qwen3-4B",
+  "license": "Apache-2.0",
+  "selected_adapter": "pilot3_ep2_clean"
+}

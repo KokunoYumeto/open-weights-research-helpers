@@ -53,7 +53,7 @@ def main():
             try:
                 prev_st = json.loads(st_file.read_text(encoding="utf-8"))
                 n_tex = len(list((out_dir / "pages").glob("*.tex"))) if (out_dir / "pages").exists() else 0
-                tot_p = int(prev_st.get("total_pages") or prev_st.get("processed") or 0)
+                tot_p = int(prev_st.get("total_in_range") or prev_st.get("done_pages") or prev_st.get("total_pages") or prev_st.get("processed") or 0)
                 if prev_st.get("completed") is True and tot_p > 0 and n_tex >= tot_p:
                     print(f"[QUEUE {idx}/{len(jobs)}] SKIP COMPLETED: {name} ({n_tex}/{tot_p} pages)", flush=True)
                     status["jobs"].append({"name": name, "state": "DONE_SKIPPED", "out_dir": str(out_dir), "worker_status": prev_st})
