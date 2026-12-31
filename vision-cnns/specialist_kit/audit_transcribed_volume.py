@@ -129,6 +129,9 @@ def _count_tex_deriv_fracs(tex: str) -> tuple[dict[str, int], list[str]]:
     examples: list[str] = []
     for num, den in _iter_balanced_fracs(tex):
         n_op, d_op = _deriv_op_of(num), _deriv_op_of(den)
+        # Also match integral-differential denominators such as `\frac{dx}{\int Xds}` (Mobius V03 p0417/p0423)
+        if d_op is None and n_op == "math_d" and re.search(r"\\int\b", den) and re.search(r"d[A-Za-z](?![A-Za-z])", den):
+            d_op = "math_d"
         if n_op or d_op:
             if len(examples) < 6:
                 examples.append(f"\\frac{{{num[:24]}}}{{{den[:24]}}}".replace("\n", " "))
