@@ -137,6 +137,25 @@ def _count_tex_deriv_fracs(tex: str) -> tuple[dict[str, int], list[str]]:
     return counts, examples
 
 
+def _word_alignment_clean(gw: str, ccs: list[dict], med_h: float, raw_w: str, wt: str) -> bool:
+    """Reject shifted 1-to-1 CC alignments caused by merged letter pairs, split `m`, or edge punctuation CCs."""
+    if len(ccs) != len(gw):
+        return False
+    if wt != raw_w:
+        if wt[-1] in ",.;:)!?'" and (ccs[-1]["h"] < 0.62 * med_h or ccs[-1]["w"] < 0.30 * med_h):
+            return False
+        if wt[0] in "([\"'„“" and (ccs[0]["h"] < 0.62 * med_h or ccs[0]["w"] < 0.30 * med_h):
+            return False
+    for ch, cc in zip(gw, ccs):
+        if ch.islower() and ch not in ("m", "w") and cc["w"] > 1.38 * med_h:
+            return False
+        if ch == "m" and cc["w"] < 0.78 * med_h:
+            return False
+        if ch in ("i", "l") and cc["w"] > 0.95 * med_h:
+            return False
+    return True
+
+
 def _extract_page_candidates(args: tuple) -> dict[str, Any]:
     """CPU worker: extracts prose accent, prose u/n, isolated-math-o, derivative-fraction, Didot v/w, and Fraktur candidates."""
     T.set_below_normal_priority()
@@ -269,15 +288,16 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
                 y0, y1 = max(0, w["y0"] - int(0.45 * med_h)), min(H, w["y1"] + int(0.30 * med_h))
                 ccs = E.merge_vertical_components(bw[y0:y1, x0:x1], x0, y0, med_h)
                 ccs = [c for c in ccs if c["h"] >= 0.45 * med_h and c["w"] >= 0.14 * med_h]
-                if gw_acc and len(ccs) == len(gw_acc):
+                if gw_acc and _word_alignment_clean(gw_acc, ccs, med_h, raw_w, w["text"]):
                     for idx, (ch, cc) in enumerate(zip(gw_acc, ccs)):
-                        if ch in ACCENT_MAP:
+                        # Reject skinny vertical letters/punctuation (`w/h < 0.46`, e.g., italic `t` / `;` shifts)
+                        if ch in ACCENT_MAP and cc["w"] >= 0.46 * cc["h"]:
                             p2, g6 = E.make_2ch_patch(gray, cc, med_h, ly0, ly1)
                             acc_items.append({
                                 "page": page_num, "word": gw_acc, "char_idx": idx, "draft_char": ch,
                                 "box": [cc["x"], cc["y"], cc["w"], cc["h"]], "patch": p2, "geo": g6,
                             })
-                if gw_un and len(ccs) == len(gw_un):
+                if gw_un and _word_alignment_clean(gw_un, ccs, med_h, raw_w, w["text"]):
                     for idx, (ch, cc) in enumerate(zip(gw_un, ccs)):
                         # Skip wide 3-legged `m` boxes (`w/h > 1.35`, e.g., italic 'maximum') misaligned onto `u`/`n`.
                         if ch in ("u", "n") and cc["w"] <= 1.35 * cc["h"]:
