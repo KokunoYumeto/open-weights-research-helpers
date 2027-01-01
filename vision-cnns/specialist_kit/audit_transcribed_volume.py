@@ -577,7 +577,7 @@ def main() -> None:
     ap.add_argument("--accent-thresh", type=float, default=0.96, help="Min CNN confidence to flag accent disagreement")
     ap.add_argument("--un-thresh", type=float, default=0.96, help="Min CNN confidence to flag u/n disagreement")
     ap.add_argument("--zero-thresh", type=float, default=0.65, help="Min oldstyle_0 prob to flag math o -> 0")
-    ap.add_argument("--deriv-thresh", type=float, default=0.92, help="Min CNN prob on BOTH num & den for derivative-fraction flags")
+    ap.add_argument("--deriv-thresh", type=float, default=0.94, help="Min CNN prob on BOTH num & den for derivative-fraction flags")
     ap.add_argument("--fraktur-thresh", type=float, default=None, help="Min Fraktur prob to flag missed \\mathfrak/\\mathcal pages (default: 0.94 for v2, 0.96 for v1)")
     ap.add_argument("--fraktur-model", type=str, default="", help="Override Fraktur model dir name under models/ (default: auto)")
     ap.add_argument("--workers", type=int, default=6)
