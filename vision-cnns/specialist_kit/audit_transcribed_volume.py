@@ -192,14 +192,17 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
     math_o_contexts = []
     if check_didot_0o:
         for mb in re.findall(r"\\\(.*?\\\)|\\\[.*?\\\]", tex, flags=re.S):
-            # Strip prose-inside-math (`\text{...}`, `\textrm{...}`, `\mbox{...}`), French ordinals
-            # (`1\textsuperscript{o}`, `1^{\text{o}}`, `2^{\mathrm{o}}`, `4^{o}`, `3^o`), and styled `\mathfrak{o}`
-            # before scanning for isolated math `o` (preserving `e^{o}`, `F(o)`, `= o`, etc.).
-            cleaned = re.sub(r"\\textsuperscript\s*\{\s*o\s*\}", " ", mb)
+            # Strip prose-inside-math (`\text{...}`, `\textrm{...}`, `\mbox{...}`), equation tags (`\tag{o}`, `\tag{\(o''\)}`),
+            # primed alphabetical labels (`o'`, `o''`, `(o'')`), French ordinals (`1\textsuperscript{o}`, `1^{\text{o}}`,
+            # `2^{\mathrm{o}}`, `4^{o}`, `3^o`), and styled `\mathfrak{o}` before scanning for isolated math `o`
+            # (preserving `e^{o}`, `F(o)`, `= o`, etc.).
+            cleaned = re.sub(r"\\tag\s*\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}", " ", mb)
+            cleaned = re.sub(r"\\textsuperscript\s*\{\s*o\s*\}", " ", cleaned)
             cleaned = re.sub(r"\\(?:text|textrm|mbox)\s*\{[^{}]*\}", " ", cleaned)
             cleaned = re.sub(r"\^\s*\{\s*\\(?:text|mathrm|rm|textrm)\s*\{\s*o\s*\}\s*\}", " ", cleaned)
             cleaned = re.sub(r"(?<=[0-9])\s*\^\s*\{\s*o\s*\}|(?<=[0-9])\s*\^\s*o(?![A-Za-zÀ-ÖØ-öø-ÿ])", " ", cleaned)
             cleaned = re.sub(r"\\(?:mathfrak|mathcal|mathscr|mathbb|mathsf|mathbf)\s*\{\s*o\s*\}", " ", cleaned)
+            cleaned = re.sub(r"(?<![A-Za-zÀ-ÖØ-öø-ÿ0-9])o\s*(?:'+|\\prime\b|\^\s*\{\s*(?:'+|\\prime)\s*\})", " ", cleaned)
             cleaned = re.sub(r"\\[A-Za-z]+", " ", cleaned)
             for m in re.finditer(r"(?<![A-Za-zÀ-ÖØ-öø-ÿ0-9])o(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])", cleaned):
                 ctx = cleaned[max(0, m.start() - 20) : min(len(cleaned), m.end() + 20)].replace("\n", " ").strip()
@@ -470,14 +473,16 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
             (w["x0"] - 2, w["y0"] - 2, w["x1"] + 2, w["y1"] + 2)
             for ln in tsv_lines
             for w in ln["words"]
-            if w["conf"] >= 45 and re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ'-]{4,}", w["text"].strip(",.;:()[]"))
+            if w["conf"] >= 45 and re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿŒœ'-]{4,}", w["text"].strip(",.;:()[]"))
         ]
         v_xs, v_gs, v_bxs = [], [], []
         for i in range(1, num_cc):
             x, y, w1, h1, ar = [int(v) for v in st_cc[i]]
             if y < int(0.08 * H) or (y + h1) > int(0.93 * H):
                 continue
-            if ar < 25 or not (0.45 * med_h <= h1 <= 1.20 * med_h) or not (0.30 * med_h <= w1 <= 1.55 * med_h):
+            # Cap at 1.05*med_h to exclude capital italic `V` (e.g. Roman numeral `IV.` at 1.12*med_h on S2 V01 p0411)
+            # while keeping all lowercase x-height & subscript Didot `v`/`w` (`0.48-0.90*med_h`).
+            if ar < 25 or not (0.45 * med_h <= h1 <= 1.05 * med_h) or not (0.30 * med_h <= w1 <= 1.55 * med_h):
                 continue
             # Reject tall narrow radicals `\sqrt{}` (`w/h <= 0.62`, e.g., 25x43) vs real Didot `v`/`w` (`w/h >= 0.74`).
             if w1 < 0.66 * h1:
