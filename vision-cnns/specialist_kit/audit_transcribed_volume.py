@@ -259,6 +259,17 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
                         break
             prev_tail = re.sub(r"[^A-Za-zÀ-ÖØ-öø-ÿ]", "", prev_last_raw).lower()
             prev_hyphen = prev_last_raw.rstrip().endswith(("-", "‐", "—", "–"))
+            next_first_raw = ""
+            if li + 1 < len(tsv_lines):
+                for nw_tok in tsv_lines[li + 1]["words"]:
+                    if re.search(r"[A-Za-zÀ-ÖØ-öø-ÿ]", nw_tok["text"]):
+                        next_first_raw = nw_tok["text"]
+                        break
+            next_head = re.sub(r"[^A-Za-zÀ-ÖØ-öø-ÿ]", "", next_first_raw).lower()
+            last_alpha_wi = -1
+            for _wi, _w in enumerate(ln["words"]):
+                if re.search(r"[A-Za-zÀ-ÖØ-öø-ÿ]", _w["text"]):
+                    last_alpha_wi = _wi
             seen_alpha = False
             for wi, w in enumerate(ln["words"]):
                 is_first_alpha = not seen_alpha
@@ -269,12 +280,20 @@ def _extract_page_candidates(args: tuple) -> dict[str, Any]:
                 raw_w = re.sub(r"^[^A-Za-zÀ-ÖØ-öø-ÿ]+|[^A-Za-zÀ-ÖØ-öø-ÿ]+$", "", w["text"])
                 if len(raw_w) < 4:
                     continue
+                rl = raw_w.lower()
                 # Skip line-wrapped hyphenated suffixes at left margin (even after a stray margin speck like ':'
                 # in V12 p0463 'don- / : nons' -> 'donnons', or 'perpendiculaire- / ment' on V11 p0255).
                 if is_first_alpha:
-                    rl = raw_w.lower()
                     if (prev_tail and (prev_tail + rl) in all_prose_lower) or (
                         prev_hyphen and rl not in all_prose_lower and any(len(pw) > len(rl) and pw.endswith(rl) for pw in all_prose_lower)
+                    ):
+                        continue
+                # Symmetric guard: skip line-wrapped hyphenated prefixes at right margin (e.g., Mobius V04 p0461
+                # 'ange- / bracht' matching 'Auge' via u<->n folding).
+                if wi == last_alpha_wi:
+                    has_trail_hyph = w["text"].rstrip().endswith(("-", "‐", "—", "–"))
+                    if (next_head and (rl + next_head) in all_prose_lower and (has_trail_hyph or rl not in all_prose_lower)) or (
+                        has_trail_hyph and rl not in all_prose_lower and any(len(pw) > len(rl) and pw.startswith(rl) for pw in all_prose_lower)
                     ):
                         continue
                 acc_cands = by_acc_key.get(re.sub(r"[^a-z]", "", E.strip_accents(raw_w).lower()))
