@@ -815,7 +815,7 @@ def main() -> None:
             v_idx = np.flatnonzero((pr.argmax(1) == 0) & (pr[:, 0] >= 0.96))
             om_idx = np.flatnonzero((pr.argmax(1) == 4) & (pr[:, 4] >= 0.90))
             nu_idx = np.flatnonzero((pr.argmax(1) == 2) & (pr[:, 2] >= 0.92))
-            if mt["tex_omega"] > 0 and len(w_idx) > mt["tex_w"]:
+            if mt["tex_omega"] > 0 and len(w_idx) > mt["tex_w"] and len(om_idx) < mt["tex_omega"]:
                 top = w_idx[np.argsort(-pr[w_idx, 1])][0]
                 rec = {"page": pg, "kind": "w_misread_as_omega", "cnn_w": int(len(w_idx)), "cnn_omega": int(len(om_idx)), "p_top": round(float(pr[top, 1]), 4), **mt}
                 flags_json["didot_vw_flags"].append(rec)
