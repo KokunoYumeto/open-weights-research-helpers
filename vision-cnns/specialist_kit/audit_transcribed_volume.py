@@ -7,7 +7,8 @@ real OCR/transcription errors at $0 API cost:
   2. `turn_un_iso_v1`         : catches `u` <-> `n` misreads and original turned metal type (p >= 0.96).
   3. `cauchy_didot_0o_iso_v1` : verifies every isolated math `o` candidate (e.g. `= o`, `o/o`, `, o,`)
                                 against Gauthier-Villars oldstyle `0` vs Roman `o`.
-  4. `partial_delta_d_v21`    : verifies derivative fraction bars (`--math-deriv`, `\partial`/`\delta`/`d`).
+  4. `partial_delta_d_v22`    : verifies derivative fraction bars (`--math-deriv`, `\partial`/`\delta`/`d`;
+                                falls back cleanly to `v21` -> `v2` if absent).
   5. `cauchy_didot_vw_greek_v1`: catches 1882 Gauthier-Villars Didot italic `v -> \nu` and `w -> \omega`
                                 misreads (`--didot-vw`, 1-ch isolated ink).
   6. `fraktur_vs_roman_v2`    : cross-publisher (EN/DE/FR) missed Fraktur (`\mathfrak{A-Za-z}`) and
@@ -755,10 +756,13 @@ def main() -> None:
                 })
         print(f"[{time.time()-t0:.1f}s] cauchy_didot_0o_iso_v1 scored {len(mo_all)} candidates across {len(pages_with_math_o)} math-'o' pages -> {len(flags_json['didot_0o_flags'])} confirmed oldstyle_0 (p>={args.zero_thresh})", flush=True)
 
-    # Score Pass D: Wave 2.1 partial_delta_d_v21 (with math_d enabled!) or fallback to v2 on self-similar derivative fraction bars
-    pd_dir = MODELS_ROOT / "partial_delta_d_v21"
+    # Score Pass D: Wave 2.2 partial_delta_d_v22 (fallback v21 -> v2) on self-similar derivative fraction bars
     pd_ops: tuple[str, ...] = ("partial", "delta", "math_d")
-    if not (pd_dir / "round2" / "net_2.pt").exists():
+    if (MODELS_ROOT / "partial_delta_d_v22" / "round2" / "net_2.pt").exists():
+        pd_dir = MODELS_ROOT / "partial_delta_d_v22"
+    elif (MODELS_ROOT / "partial_delta_d_v21" / "round2" / "net_2.pt").exists():
+        pd_dir = MODELS_ROOT / "partial_delta_d_v21"
+    else:
         pd_dir = MODELS_ROOT / "partial_delta_d_v2"
         pd_ops = ("partial", "delta")
     if args.math_deriv and deriv_all and (pd_dir / "round2" / "net_2.pt").exists():
